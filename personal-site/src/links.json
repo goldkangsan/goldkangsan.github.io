@@ -1,0 +1,61 @@
+{
+  "study": [
+    "https://github.com/goldkangsan/CARLA",
+    "https://github.com/goldkangsan/undergraduate-project-competition",
+    "https://github.com/goldkangsan/programming-for-data-analysis",
+    "https://github.com/goldkangsan/insightgraphy-industry-project",
+    "https://github.com/goldkangsan/human-factors-engineering",
+    "https://github.com/goldkangsan/anime-action-scene",
+    "https://github.com/goldkangsan/carebridge-prototype",
+    "https://github.com/goldkangsan/goldkangsan/tree/main/projects/wrtn-campus-leader",
+    "https://github.com/goldkangsan/goldkangsan/tree/main/projects/field-camp"
+  ],
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/kangsan-keum-6b4560302/",
+    "github": "https://github.com/goldkangsan",
+    "email": "mailto:juniorgold9@gmail.com",
+    "cv": "./cv/kangsan-keum-cv.pdf"
+  },
+  "images": {
+    "carla": "./work/carla.gif",
+    "cover": "./work/library.png",
+    "time": "./work/times.png",
+    "car": "./work/old.png",
+    "car2": "./work/new.png",
+    "chart": "./work/bus.png",
+    "bus": "./work/lastbus.png",
+    "r": "./work/happy.png",
+    "books": "./work/books.png",
+    "truck": "./work/truck.gif",
+    "wrtn": "./work/wrtn.png",
+    "persona": "./work/persona.png",
+    "kubig": "./work/poses.png",
+    "kubig2": "./work/frames.png",
+    "field": "./work/field.png",
+    "original": "./work/cost.png",
+    "care": "./work/care.png",
+    "refuse": "./work/fallback.png",
+    "careplan": "./work/plan.png",
+    "profile": "./assets/profile-photo.jpeg",
+    "map01": "./work/map01.png",
+    "map07": "./work/map07.png",
+    "map10": "./work/map10.png",
+    "map11": "./work/map11.png"
+  },
+  "demo": "https://carebridge-prototype-gilt.vercel.app",
+  "ride": "Pilot_Sub4.py",
+  "brand": {
+    "delivery": "배달특급",
+    "club": "InsightGraphy",
+    "kubig": "KUBIG",
+    "library": "KLIB2",
+    "care": "CareBridge",
+    "lab": "LET",
+    "first": "Kangsan Keum",
+    "start": "01:24",
+    "end": "01:19",
+    "route": "5500-2",
+    "motion": "walkthrough.mp4"
+  },
+  "labName": "Interactive Computing Laboratory (ICLab)"
+}

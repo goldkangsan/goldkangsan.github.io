@@ -1,0 +1,472 @@
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_RIGHT
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.pdfgen import canvas
+from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "public" / "cv" / "kangsan-keum-cv.pdf"
+
+
+PAGE_W, PAGE_H = A4
+LEFT_MARGIN = 22 * mm
+RIGHT_MARGIN = 22 * mm
+TOP_MARGIN = 24 * mm
+BOTTOM_MARGIN = 18 * mm
+CONTENT_W = PAGE_W - LEFT_MARGIN - RIGHT_MARGIN
+LABEL_W = 42 * mm
+GAP_W = 8 * mm
+BODY_W = CONTENT_W - LABEL_W - GAP_W
+
+
+class NumberedCanvas(canvas.Canvas):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._saved_page_states = []
+
+    def showPage(self):
+        self._saved_page_states.append(dict(self.__dict__))
+        self._startPage()
+
+    def save(self):
+        page_count = len(self._saved_page_states)
+        for state in self._saved_page_states:
+            self.__dict__.update(state)
+            self._draw_page_number(page_count)
+            super().showPage()
+        super().save()
+
+    def _draw_page_number(self, page_count):
+        self.setFont("Times-Roman", 8.5)
+        self.setFillColor(colors.black)
+        self.drawRightString(PAGE_W - RIGHT_MARGIN, 10 * mm, f"Page {self._pageNumber} of {page_count}")
+
+
+def make_styles():
+    base = getSampleStyleSheet()
+    return {
+        "name": ParagraphStyle(
+            "name",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=22,
+            leading=24,
+            textColor=colors.black,
+            spaceAfter=0,
+        ),
+        "contact": ParagraphStyle(
+            "contact",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=10.2,
+            leading=12,
+            alignment=TA_RIGHT,
+            textColor=colors.black,
+        ),
+        "section": ParagraphStyle(
+            "section",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=10.8,
+            leading=11.2,
+            textTransform="uppercase",
+            textColor=colors.black,
+        ),
+        "body": ParagraphStyle(
+            "body",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=10.1,
+            leading=12.3,
+            textColor=colors.black,
+            spaceAfter=2,
+        ),
+        "small": ParagraphStyle(
+            "small",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=9.3,
+            leading=11.4,
+            textColor=colors.black,
+            spaceAfter=2,
+        ),
+        "small_italic": ParagraphStyle(
+            "small_italic",
+            parent=base["Normal"],
+            fontName="Times-Italic",
+            fontSize=9.4,
+            leading=11.4,
+            textColor=colors.black,
+            spaceAfter=3,
+        ),
+        "entry": ParagraphStyle(
+            "entry",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=10.4,
+            leading=12.4,
+            textColor=colors.black,
+        ),
+        "date": ParagraphStyle(
+            "date",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=9.6,
+            leading=11.2,
+            alignment=TA_RIGHT,
+            textColor=colors.black,
+        ),
+        "role": ParagraphStyle(
+            "role",
+            parent=base["Normal"],
+            fontName="Times-Italic",
+            fontSize=9.7,
+            leading=11.4,
+            textColor=colors.black,
+            spaceAfter=2,
+        ),
+        "bullet": ParagraphStyle(
+            "bullet",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=9.7,
+            leading=11.6,
+            leftIndent=13,
+            firstLineIndent=-8,
+            bulletIndent=0,
+            textColor=colors.black,
+            spaceAfter=1.8,
+        ),
+    }
+
+
+S = make_styles()
+
+
+def P(text, style="body"):
+    return Paragraph(text, S[style])
+
+
+def safe(text):
+    return escape(text)
+
+
+def linked(text, href):
+    t = safe(text)
+    h = safe(href)
+    return f'<link href="{h}"><font color="black">{t}</font></link>'
+
+
+def bullet(text):
+    return Paragraph(f"<bullet>&bull;</bullet>{text}", S["bullet"])
+
+
+def entry(title_html, date, role=None, bullets=None, after=7):
+    left_w = BODY_W - 33 * mm
+    date_w = 33 * mm
+    title_row = Table(
+        [[Paragraph(title_html, S["entry"]), Paragraph(safe(date), S["date"])]],
+        colWidths=[left_w, date_w],
+        hAlign="LEFT",
+    )
+    title_row.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]
+        )
+    )
+    flow = [title_row]
+    if role:
+        flow.append(P(safe(role), "role"))
+    for item in bullets or []:
+        flow.append(bullet(item))
+    flow.append(Spacer(1, after))
+    return flow
+
+
+def section(label, flowables):
+    content = []
+    for item in flowables:
+        if isinstance(item, list):
+            content.extend(item)
+        else:
+            content.append(item)
+    label_html = safe(label.upper()).replace("\n", "<br/>")
+    tbl = Table(
+        [[P(label_html, "section"), content]],
+        colWidths=[LABEL_W, BODY_W],
+        hAlign="LEFT",
+    )
+    tbl.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]
+        )
+    )
+    return tbl
+
+
+def header():
+    contact = "<br/>".join(
+        [
+            linked("juniorgold9@gmail.com", "mailto:juniorgold9@gmail.com"),
+            linked("linkedin.com/in/kangsan-keum-6b4560302", "https://www.linkedin.com/in/kangsan-keum-6b4560302/"),
+            linked("github.com/goldkangsan", "https://github.com/goldkangsan"),
+        ]
+    )
+    tbl = Table(
+        [[P("KANGSAN KEUM", "name"), Paragraph(contact, S["contact"])]],
+        colWidths=[CONTENT_W * 0.55, CONTENT_W * 0.45],
+        hAlign="LEFT",
+    )
+    tbl.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]
+        )
+    )
+    return [tbl, Spacer(1, 31)]
+
+
+def build_story():
+    story = []
+    story.extend(header())
+
+    story.append(
+        section(
+            "Education",
+            [
+                entry(
+                    "<b>Seoul National University</b>, Seoul, Korea",
+                    "Sep 2026 - Present",
+                    "M.S. student in Industrial Engineering, LET Lab",
+                    ["Focus: automotive HCI, human factors, vehicle UX/HMI, motion sickness, comfort, and multimodal cues."],
+                    after=6,
+                ),
+                entry(
+                    "<b>Korea University</b>, Seoul, Korea",
+                    "Mar 2020 - Aug 2026",
+                    "B.S. in Industrial & Management Engineering",
+                    [],
+                    after=6,
+                ),
+                entry(
+                    "<b>California State University, Los Angeles</b>, Los Angeles, CA",
+                    "Aug 2024 - May 2025",
+                    "Exchange student, Industrial Technology",
+                    [],
+                    after=2,
+                ),
+            ],
+        )
+    )
+    story.append(Spacer(1, 16))
+
+    story.append(
+        section(
+            "Research Interests",
+            [
+                P(
+                    "Automotive HCI, passenger comfort and motion sickness, driver behavior, "
+                    "non-driving tasks, visual and auditory motion cues, "
+                    "driving simulator experiments; telemetry and eye-tracking analysis.",
+                    "body",
+                )
+            ],
+        )
+    )
+    story.append(Spacer(1, 18))
+
+    import json
+    repos = json.loads((ROOT / "src" / "links.json").read_text())["study"]
+    projects = [
+        ("CARLA driving scenarios", repos[0], "Four driving routes, recorded pilot and event-level measurement protocol."),
+        ("University library reservation interface", repos[4], "Figma prototypes and paired usability evaluation with 30 students."),
+        ("Healthcare referral prototype", repos[6], "Team prototype for tracking referrals through the first appointment."),
+        ("Generative AI in student report writing", repos[7], "Three interviews, 58 survey responses and a 14-step user journey map."),
+    ]
+    portfolio = []
+    for title, link, description in projects:
+        portfolio.extend([
+            P(f'<b>{linked(title,link)}</b>', "body"),
+            P(safe(description), "small_italic"),
+            Spacer(1, 4),
+        ])
+    story.append(section("Project\nLinks", portfolio))
+    story.append(Spacer(1, 17))
+
+    story.append(
+        section(
+            "Selected Research & Projects",
+            [
+                entry(
+                    "<b>Hyundai Mobis / SNU LET Lab Project</b>, Seoul, Korea",
+                    "2026 - Present",
+                    "Research proposal and study-design support",
+                    [
+                        "Helped design a study of motion sickness during in-vehicle screen use.",
+                        "Compared visual and auditory motion cues and selected measures of discomfort. ",
+                    ],
+                    after=8,
+                ),
+                entry(
+                    "<b>Samsung Electronics / IDSQ Lab Project</b>, Korea University",
+                    "Jan 2024 - Jul 2024",
+                    "Undergraduate researcher; Advisor: Prof. Sangwon Lee",
+                    [
+                        "Supported Smart TV usability tests and semi-structured interviews with 20 participants in 90-minute sessions.",
+                        "Organized observations, interview notes, and task feedback into comparison-ready summaries for interface improvement.",
+                        "Connected task-based UX factors, SUS-style evaluation, eye-tracking preprocessing, and quantitative satisfaction-modeling logic.",
+                    ],
+                    after=2,
+                ),
+            ],
+        )
+    )
+
+    story.append(PageBreak())
+
+    story.append(
+        section(
+            "Selected Research & Projects",
+            [
+                entry(
+                    "<b>KAIST Interactive Computing Laboratory</b>, Daejeon / Seoul, Korea",
+                    "Jul 2025 - Feb 2026",
+                    "Undergraduate research intern; Advisor: Prof. Uichin Lee",
+                    [
+                        "Built CARLA-based driving-simulation scenarios to study alcohol-impaired driving behavior under continuous and discrete control demands.",
+                        "Defined event-level behavioral metrics such as lane deviation, response latency, turn-signal lead time, wiper activation correctness, headway, and jerk.",
+                    ],
+                    after=8,
+                ),
+                entry(
+                    "<b>California State University, Los Angeles Experience Lab</b>, Los Angeles, CA",
+                    "Aug 2024 - May 2025",
+                    "Undergraduate research intern; Advisor: Prof. David Krum",
+                    [
+                        "Conducted a VR-based experimental study on locomotion conditions and motion sickness in an HMD-based Mars exploration environment.",
+                        "Participated in the InART Journal Club, reviewing HCI research papers with attention to experimental design, measures, and UX implications.",
+                    ],
+                    after=3,
+                ),
+            ],
+        )
+    )
+    story.append(Spacer(1, 15))
+
+    story.append(
+        section(
+            "Work Experience",
+            [
+                entry(
+                    "<b>Sopoong Connect</b>, ValueUP Team, Seoul, Korea",
+                    "Mar 2026 - Jun 2026",
+                    "Project Manager Intern",
+                    [
+                        "Researched 150+ Physical AI, robotics, and humanoid startups across patents, CES/MWC materials, and venture databases.",
+                        "Authored a smart-farm industry and policy report, framing the market gap around connecting and operating infrastructure rather than isolated devices.",
+                        "Standardized 1,300+ fragmented company records into a reusable taxonomy and supported recurring classification with Gemini API automation.",
+                    ],
+                    after=4,
+                )
+            ],
+        )
+    )
+    story.append(Spacer(1, 15))
+
+    story.append(
+        section(
+            "Leadership & Activities",
+            [
+                entry(
+                    "<b>KUBIG</b>, Korea University Data Science &amp; AI Society",
+                    "Jul 2025 - Jun 2026",
+                    "22nd term member",
+                    [
+                        "Helped organize academic exchange activities and structured data-collection/preprocessing criteria for AI-agent project work.",
+                    ],
+                    after=6,
+                ),
+                entry(
+                    "<b>InsightGraphy</b>, SKY Inter-University Presentation Society",
+                    "Sep 2023 - Jul 2024",
+                    "President, 24th term",
+                    [
+                        "Led annual operations and delivered 50+ presentations while coordinating user-research-based UI improvement projects.",
+                    ],
+                    after=6,
+                ),
+                entry(
+                    "<b>Wrtn Technologies</b>, Seoul, Korea",
+                    "Mar 2024 - Jul 2024",
+                    "Generative AI Campus Leader; Outstanding Campus Leader",
+                    [
+                        "Conducted interviews and surveys on GenAI use cases and presented real-world application scenarios as the only student speaker at a 200+ user conference.",
+                    ],
+                    after=2,
+                ),
+            ],
+        )
+    )
+    story.append(Spacer(1, 15))
+
+    story.append(
+        section(
+            "Skills",
+            [
+                P(
+                    "<b>Methods:</b> driving simulator studies, task-based UX evaluation, semi-structured interviews, usability testing, eye tracking, telemetry parsing, motion-sickness and workload measures, within-subject experiment design.",
+                    "body",
+                ),
+                P(
+                    "<b>Tools:</b> Python, R, SQL, JavaScript/React, CARLA, Figma, ProtoPie, Tableau, SPSS, SAS, Gemini API.",
+                    "body",
+                ),
+                P("<b>Languages:</b> Korean (native), English (OPIc AL).", "body"),
+            ],
+        )
+    )
+
+    return story
+
+
+def main():
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    doc = SimpleDocTemplate(
+        str(OUT),
+        pagesize=A4,
+        rightMargin=RIGHT_MARGIN,
+        leftMargin=LEFT_MARGIN,
+        topMargin=TOP_MARGIN,
+        bottomMargin=BOTTOM_MARGIN,
+        title="Kangsan Keum CV",
+        author="Kangsan Keum",
+    )
+    doc.build(build_story(), canvasmaker=NumberedCanvas)
+    print(OUT)
+
+
+if __name__ == "__main__":
+    main()

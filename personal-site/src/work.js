@@ -1,0 +1,110 @@
+import { study as repos, brand as b, demo, labName, ride } from "./links.json";
+
+export const work = [
+  {
+    id: "carla", title: "Measuring driver response to sudden stops in CARLA",
+    venue: "KAIST · " + labName, date: "2025–26", type: "Research",
+    intro: "I built four driving scenarios for a pilot study. We compared how each driver reacted to the same traffic events when sober and after drinking alcohol.",
+    question: "When the vehicle ahead stops, how long does it take the driver to brake?",
+    body: [
+      "I scripted traffic events in CARLA and defined how to match each event to the driver’s steering and pedal inputs. The four routes include a lane change, rain, highway driving and a motorcycle stopping at a crosswalk.",
+      "The client marks a stop when the lead vehicle slows from above 2.0 m/s to below 0.3 m/s between samples. A driver may already be braking at that point. To measure response to braking, I use the lead vehicle’s speed trace to locate the start of deceleration, then check the driver’s brake input.",
+      "The clip shows the scenario and the recorded controls. It does not identify the driver’s condition."
+    ],
+    figures: [["carla", "A driver follows a scripted motorcycle in CARLA and stops near a crosswalk.", "Sub4 · 8-second simulator recording, November 2025."]],
+    links: [["Code & protocol", repos[0]], ["Sub4 source", repos[0] + "/blob/main/" + ride]],
+    action: "Study design"
+  },
+  {
+    id: "library", title: "Finding a seat in a university library",
+    venue: "Korea University · Human factors", date: "2024", type: "Research",
+    intro: "I redesigned the seat map and reservation flow in Figma. In a paired study, 30 students completed all three tasks faster with the redesign.",
+    question: "Does showing the actual desk layout help students reserve the seat they want?",
+    body: [
+      "I helped conduct user research, mapped the booking steps and designed the revised screens. We asked each student to reserve a reading room seat and book a study room using both the standard and quick paths. They used both designs in Figma.",
+      "The redesign shortened all four timed steps and reduced seat selection errors (p < .001 for each comparison). Within the redesign, the difference between the two study room booking paths was inconclusive (p = .189).",
+      "The team changed several interface elements at once. The study estimates their combined effect. The confidence intervals in the figure were reconstructed from the team’s reported test statistics."
+    ],
+    figures: [["cover", "Original and revised library seat maps", "Seat reservation study · Original and revised layouts."], ["time","Mean differences with 95% confidence intervals for each timed step","Paired comparisons across 30 students. The original slides did not specify the time unit."], ["car","Original seating grid","Original · Seats arranged by number."],["car2","Redesigned layout in Figma","Redesign · Seats arranged around desks."]],
+    links: [["Study & statistics",repos[4]],["29 slides",repos[4]+"/tree/main/study"],["Figma screens",repos[4]+"/tree/main/figures/prototype"]],
+    action: "Study results"
+  },
+  {
+    id:"care",title:b.care + ": following a referral through the first visit",
+    venue:"Seoul National University · Healthcare services",date:"2026",type:"Research",
+    intro:"Our team built a prototype that lets patients and two clinics track a referral from the initial request to the first appointment.",
+    question:"After a clinic accepts a referral, who checks whether the patient received care?",
+    body:["The referring clinic confirms required treatments and patient preferences. A receiving clinic can accept, decline or request more information. A scheduling conflict lets the coordinator propose another date. Missing treatment capability requires a new search.",
+    "We designed a within-participant evaluation for 20 adults, balancing case and interface order across four groups. Planned measures include completion time, missed steps, workload and usability. The demo uses fictional cases."],
+    figures:[["care","Three views of a referral case","Referring clinic, patient and receiving clinic."],["refuse","Different follow-up actions after a declined referral","The next action depends on the reason for declining."],["careplan","Study design with two interfaces and two cases","Proposed evaluation · 20 participants."]],
+    links:[["Live demo",demo],["Code & study plan",repos[6]]],action:"Project details"
+  },
+  {
+    id:"delivery",title:"A neighborhood map for restaurants and food trucks",
+    venue:b.club+" · "+b.delivery,date:"2024",type:"Design",
+    intro:"I designed an interactive Figma map that lets residents switch food categories and check when a food truck will return.",
+    question:"How can someone compare places nearby when some vendors only visit on certain days?",
+    body:["Our team developed two personas for a local food delivery service. I designed the neighborhood prototype in Figma, keeping the map centered as people switch categories and attaching a schedule to each truck.",
+    "The archived walkthrough follows the original presentation. The prototype uses example locations and schedules."],
+    figures:[["map01","Neighborhood home screen","Home · Enter the neighborhood map."],["map07","Restaurants in the selected category","Filters · Compare restaurants without losing the current area."],["map10","Food trucks on the map","Map · Locate mobile vendors."],["map11","Schedule for an individual food truck","Schedule · Check the next visit."],["truck","Map prototype walkthrough","Animated Figma walkthrough."]],
+    links:[["11 screens",repos[3]+"/tree/main/screens"],["Team slides",repos[3]+"/tree/main/slides"],["Video",repos[3]+"/blob/main/demo/"+b.motion]]
+  },
+  {
+    id:"wrtn",title:"How students use generative AI to write reports",
+    venue:"Wrtn · Campus Leader",date:"2024",type:"Design",
+    intro:"I interviewed three students and helped turn the interviews and a 58-person survey into a 14-step journey map.",
+    question:"When do students go back to a search engine after asking a chatbot?",
+    body:["We used interviews to trace the process of choosing a topic, finding references and revising a report. The survey covered students and job seekers in their twenties. Assignments were the most common reason for using generative AI, while respondents still preferred search portals to look up information.",
+    "I helped map a student’s report-writing task in Figma. In the scenario, the student has to verify that a recommended paper exists and check the summary against the source. The five parts in the public write-up group the 14 steps of this single journey."],
+    figures:[["wrtn","Fourteen steps from topic selection to citation checks","Original Figma journey map · 14 steps."],["persona","Student persona and report-writing assignment","Team persona · A student preparing a written assignment."]],
+    links:[["Case study",repos[7]],["Original slides",repos[7]+"/slides"]]
+  },
+  {
+    id:"field",title:"When to reorder crude oil under supply delays",
+    venue:"FIELD CAMP · Team Excellence Award",date:"2023",type:"Analysis",
+    intro:"I modeled oil inventories under uncertain delivery times. In the higher-variability scenario, ordering one period earlier reduced the risk of a shortage from 42.7% to 18.0%.",
+    question:"What is the cost of keeping an extra period of demand in reserve?",
+    body:["Our team compared two reorder points, 44 and 51 units, for Saudi crude. We held average lead time fixed while changing shipping variability, oil prices and storage costs to reflect prewar and wartime conditions.",
+    "I reran the two policies 1,000 times per condition. Ordering earlier raised mean costs by 3.8% in the prewar scenario and lowered them by 2.1% in the wartime scenario. The replay accounts for deliveries that arrive together in one period."],
+    figures:[["field","Shortage risk before and after the supply disruption","New simulation · 4,000 runs across two policies and two scenarios."],["original","Original cost example from the competition","Team presentation · slide 35, August 2023."]],
+    links:[["Python & results",repos[8]],["10 slides",repos[8]+"/slides"]]
+  },
+  {
+    id:"bus",title:"Catching the last bus with a short taxi ride",
+    venue:"Undergraduate Project Competition",date:"2024",type:"Analysis",
+    intro:"Our route model found a five-minute saving at the same fare. Riding two stops farther added three minutes on the bus and saved eight minutes of walking.",
+    question:"At midnight, where should you leave a taxi to catch the last bus home?",
+    body:["I presented our team’s model for selecting a route and boarding and exit stops. We combined taxi fares, bus times and walking time, subject to a maximum taxi fare and a walking limit.",
+    `In the route ${b.route} example, the two options reached the destination at ${b.start} and ${b.end}. Both allowed two minutes to transfer. A three-minute delay in finding a taxi would have missed the bus.`],
+    figures:[["chart","Timeline comparing two stops","Recalculated from the 2024 stop data, including the two-minute wait."],["bus","Competition results for two routes","Team presentation · slide 10."]],
+    links:[["Model & data",repos[1]],["12 slides",repos[1]+"/tree/main/docs/slides"]]
+  },
+  {
+    id:"animation",title:"Transferring human motion to animated characters",
+    venue:b.kubig+" · Multimodal team",date:"2026",type:"Computing",
+    intro:"Our team compared 2D pose and 3D body guidance by inspecting motion jitter and changes in character appearance across video frames.",
+    question:"Can a character follow a motion clip while keeping its appearance?",
+    body:["We ran three pretrained models using a reference image and a motion sequence. In the examples, Champ showed frame-to-frame jitter, while facial features changed in some longer UniAnimate clips. Inputs differed across demonstrations, limiting comparisons across models."],
+    figures:[["kubig","2D and 3D motion guidance","Pose and body guidance for character animation."],["kubig2","Reference and generated character frames","Appearance over time in a UniAnimate example."]],
+    links:[["Code",repos[5]],["Result videos",repos[5]+"/tree/main/results"]]
+  },
+  {
+    id:"goodreads",title:"Missing book descriptions on Goodreads",
+    venue:"Korea University · Data analysis in R",date:"2020",type:"Computing",
+    intro:"I checked 1,413 records from my R scraper. Descriptions were missing in 533 rows (37.7%), while the other five fields were complete.",
+    question:"How much of the search result could support an analysis of book descriptions?",
+    body:["I used R to extract six fields from individual book pages. A later check of the saved Harry Potter search found 1,393 distinct titles. Without book IDs, different editions are difficult to distinguish from duplicate works.",
+    "The archive includes the collection script and a Python check of the saved CSV. Missing descriptions could reflect either the source pages or failed extraction."],
+    figures:[["books","Counts of records with and without book descriptions","880 of 1,413 rows include a description."]],
+    links:[["R code & audit",repos[2]+"/tree/main/goodreads"]]
+  },
+  {
+    id:"happiness",title:"Regional trends in the World Happiness Report",
+    venue:"Korea University · Data analysis in R",date:"2020",type:"Analysis",
+    intro:"I compared regional happiness scores across six annual reports, matching countries across adjacent years to measure change.",
+    question:"Which regions saw the largest year-to-year changes?",
+    body:["I gave each country equal weight and calculated the change in its reported score from 2018 to 2019. Central and Eastern Europe had the largest mean increase, and South Asia had the largest mean decrease. The 2020 comparison uses the countries included that year."],
+    figures:[["r","Regional mean change in happiness scores","Original R report · 2018 to 2019."]],
+    links:[["Report & figures",repos[2]],["R Markdown",repos[2]+"/blob/main/happiness.Rmd"]]
+  }
+];
