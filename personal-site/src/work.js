@@ -26,7 +26,7 @@ export const work = [
       "The team changed several interface elements at once. The study estimates their combined effect. The confidence intervals in the figure were reconstructed from the team’s reported test statistics."
     ],
     figures: [["cover", "Original and revised library seat maps", "Seat reservation study · Original and revised layouts."], ["time","Mean differences with 95% confidence intervals for each timed step","Paired comparisons across 30 students. The original slides did not specify the time unit."], ["car","Original seating grid","Original · Seats arranged by number."],["car2","Redesigned layout in Figma","Redesign · Seats arranged around desks."]],
-    links: [["Study & statistics",repos[4]],["29 slides",repos[4]+"/tree/main/study"],["Figma screens",repos[4]+"/tree/main/figures/prototype"]],
+    links: [["Compare screens","./demos/library/index.html"],["Study & statistics",repos[4]],["29 slides",repos[4]+"/tree/main/study"],["Figma screens",repos[4]+"/tree/main/figures/prototype"]],
     action: "Study results"
   },
   {
@@ -47,7 +47,7 @@ export const work = [
     body:["Our team developed two personas for a local food delivery service. I designed the neighborhood prototype in Figma, keeping the map centered as people switch categories and attaching a schedule to each truck.",
     "The archived walkthrough follows the original presentation. The prototype uses example locations and schedules."],
     figures:[["map01","Neighborhood home screen","Home · Enter the neighborhood map."],["map07","Restaurants in the selected category","Filters · Compare restaurants without losing the current area."],["map10","Food trucks on the map","Map · Locate mobile vendors."],["map11","Schedule for an individual food truck","Schedule · Check the next visit."],["truck","Map prototype walkthrough","Animated Figma walkthrough."]],
-    links:[["11 screens",repos[3]+"/tree/main/screens"],["Team slides",repos[3]+"/tree/main/slides"],["Video",repos[3]+"/blob/main/demo/"+b.motion]]
+    links:[["Try prototype","./demos/delivery/index.html"],["11 screens",repos[3]+"/tree/main/screens"],["Team slides",repos[3]+"/tree/main/slides"],["Video",repos[3]+"/blob/main/demo/"+b.motion]]
   },
   {
     id:"wrtn",title:"How students use generative AI to write reports",

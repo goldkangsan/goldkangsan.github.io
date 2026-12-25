@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배달특급 — 우리동네 | 금강산</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7fa;color:#0c2742;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+main{max-width:1040px;margin:auto;padding:36px 5%;display:grid;grid-template-columns:minmax(0,1fr) min(42%,42vh,393px);gap:9%;align-items:center;min-height:100svh}
+h1,h2,p{margin:0}
+small{color:#17615d;font-weight:650}
+h1{font-size:clamp(36px,4.2vw,52px);line-height:1.2;letter-spacing:-.06em;margin:15px 0}
+p{color:#38546a}
+nav{display:grid;gap:7px;margin:30px 0}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:0;text-align:left;padding:0}
+nav button{border-bottom:1px solid #c7d5df;padding:9px 0;font-weight:560}
+nav button[aria-pressed=true]{color:#0049ac;border-color:currentColor;font-weight:750}
+nav button[aria-pressed=true]:after{content:"→";float:right}
+.panel{min-height:150px}
+h2{font-size:22px;margin-bottom:6px}
+#hint{font-size:16px}
+#device{position:relative;background:white;border-radius:7% / 3.4%;overflow:hidden;box-shadow:0 0 0 5px #13293b,0 18px 40px #223e5621;user-select:none}
+img{width:100%;height:auto;display:block}
+#touches button{position:absolute;border:1px dashed #0067c4;border-radius:6px;background:#0b68ff0c}
+#touches button:hover,#touches button:focus-visible{background:#0b68ff26}
+#touches.hide button:not(:focus-visible){border-color:transparent;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid #008991;outline-offset:2px}
+#touches button:focus-visible{outline-offset:-3px}
+footer{margin-top:22px;font-size:13px;color:#53697b}
+.commands{display:flex;align-items:center;justify-content:space-between;margin:17px 0 12px;gap:8px;font-size:15px}
+.commands button{padding:6px 0;font-weight:650;color:#014c9e}
+.commands button:disabled{color:#687d91;cursor:default}
+#count{font-variant-numeric:tabular-nums;color:#506d86}
+label{font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+input{accent-color:#0049ac}
+@media(max-width:730px){
+main{padding:21px 5%;display:flex;flex-direction:column;gap:18px;align-items:center;min-height:0}
+article{display:contents}
+header,nav,.panel,footer{width:100%;max-width:460px}
+h1{font-size:26px;margin:2px 0 4px}
+header p{font-size:14px}
+nav{display:flex;gap:15px;overflow:auto;margin:0;font-size:14px}
+nav button{white-space:nowrap;padding:5px 0}
+nav button:after{display:none}
+.panel{display:contents}
+#explain{width:100%;max-width:460px;min-height:75px}
+h2{font-size:18px;margin-bottom:1px}
+#hint{font-size:14px}
+aside{width:min(88%,34vh,310px);order:2}
+footer{order:3;margin:0;max-width:390px}
+.commands{margin-bottom:2px}
+}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+<small>배달특급 × InsightGraphy　/　2024.03</small>
+<h1>우리동네</h1>
+<p>화면에서 파란 점선 안을 눌러 보세요.</p>
+</header>
+<nav aria-label="시작할 위치"></nav>
+<section class="panel">
+<div id="explain" aria-live="polite"><h2 id="title"></h2><p id="hint"></p></div>
+</section>
+<footer>금강산 · Figma 프로토타입 디자인<br>2024년 시연 화면을 연결한 데모입니다. 지도와 가게 정보는 당시 예시입니다.</footer>
+</article>
+<aside>
+<div id="device"><img id="frame" width="393" height="852" alt=""><div id="touches"></div></div>
+<div class="commands"><button id="prev">← 이전</button><span id="count"></span><button id="next">다음 →</button></div>
+<label><input type="checkbox" id="tips" checked>누를 수 있는 곳 표시</label>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const home=['우리동네 홈',1,4,755,380,90];
+const back=['지도 접기',5,0,45,58,52];
+const layout=[['한식',7,7,95,54,42],['양식',8,85,95,61,42],['이동식 트럭',10,308,93,84,44],back];
+const steps=[
+ ['우리동네 홈','안양시 동네소식에서 혜택을 펼치거나, 아래 지도를 눌러 오늘 먹을 메뉴를 찾아보세요.',[['안양시 동네소식',2,21,90,353,60],['우리동네 맛집 소식',5,29,540,346,219],['전통시장으로 내려가기',3,26,761,348,42]]],
+ ['경기도와 안양시 혜택','지역별로 나뉜 혜택을 확인하고 상단의 동네소식을 다시 누르면 홈으로 돌아갑니다.',[['동네소식 닫기',1,20,91,352,58],home]],
+ ['전통시장','반찬 쇼핑, 시장 맛집, 할인 품목을 지나 아래로 더 내려가면 동네 게시판이 보입니다.',[['맛집 소식 지도',5,29,192,346,210],['커뮤니티까지 내려가기',4,22,422,351,299],home]],
+ ['우리동네 커뮤니티','인기 글, 동네 맛집, 가맹점 홍보를 게시판별로 모았습니다. 위쪽 동네소식을 눌러 혜택도 살펴보세요.',[['안양시 동네소식',2,20,87,351,60],['전통시장으로 돌아가기',3,18,165,357,284],home]],
+ ['우리동네 맛집 소식','챗봇 아이콘을 누르면 질문이 보입니다. 지도를 한 번 더 누르면 음식 종류를 고를 수 있습니다.',[['챗봇 질문 보기',6,174,567,60,58],['맛집 지도 열기',7,15,110,357,451],['홈',1,0,43,58,57],home]],
+ ['챗봇 미리보기','“음식 추천을 원하시나요?”라는 안내가 카드 위에 나타납니다. 아이콘을 다시 눌러 접어 보세요.',[['챗봇 접기',5,173,566,60,60],['맛집 지도 열기',7,16,110,355,451],['홈',1,1,43,57,57],home]],
+ ['한식 지도','빨간 핀 세 개를 확인한 뒤 양식으로 바꾸면 같은 동네에서 다른 가게가 보입니다.',layout],
+ ['양식 지도','초록색 핀으로 바뀌었습니다. 오른쪽 위 전체보기를 눌러 어떤 기준으로 가게를 찾을 수 있는지 확인해 보세요.',[...layout,['전체보기 펼치기',9,212,180,103,41]]],
+ ['전체보기','우리 동네 맛집, 새로 오픈한 가게, 요즘 핫한 가게를 제안했습니다. 메뉴를 닫거나 맨 오른쪽 이동식 트럭으로 넘어가 보세요.',[...layout,['전체보기 닫기',8,211,183,105,89]]],
+ ['이동식 트럭','가장 위의 노란 타코야키 트럭을 누르면 도착 일정이 표시됩니다.',[...layout,['타코야키 트럭 일정',11,110,440,90,72]]],
+ ['타코야키 트럭의 도착 시간','노란 말풍선에 방문 요일과 저녁 7시가 함께 표시됩니다. 트럭을 다시 누르면 일정이 닫힙니다.',[...layout,['일정 닫기',10,110,418,145,95]]]
+];
+const chapters=[['동네 소식',1],['시장과 게시판',3],['맛집 지도',5],['트럭',10]];
+const nav=document.querySelector('nav');
+function button(label,to){
+ const b=document.createElement('button');
+ b.type='button'; b.textContent=label; b.addEventListener('click',()=>show(to));
+ return b;
+}
+for(const [title,to] of chapters)nav.append(button(title,to));
+let pos=1;
+function show(num){
+ if(!steps[num-1])return;
+ pos=num;
+ const [title,hint,links]=steps[num-1];
+ $('title').textContent=title;
+ $('hint').textContent=hint;
+ $('count').textContent=num+' / '+steps.length;
+ $('prev').disabled=num===1;
+ $('next').disabled=num===steps.length;
+ const height=num===4?725:852;
+ $('frame').height=height;
+ $('frame').alt=title;
+ $('frame').src='./screens/'+String(num).padStart(2,'0')+'.png';
+ $('touches').replaceChildren();
+ for(const [label,to,x,y,w,h] of links){
+  if(to===num)continue;
+  const b=button('',to);
+  b.setAttribute('aria-label',label); b.title=label;
+  const pct=(a,total)=>100*a/total+'%';
+  Object.assign(b.style,{left:pct(x,393),top:pct(num===4?Math.min(y,635):y,height),width:pct(w,393),height:pct(h,height)});
+  $('touches').append(b);
+ }
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',num>=chapters[i][1]&&num<(chapters[i+1]?.[1]??12)));
+}
+$('prev').onclick=()=>show(pos-1);
+$('next').onclick=()=>show(pos+1);
+$('tips').onchange=()=>$('touches').classList.toggle('hide',!$('tips').checked);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight')show(pos+1);
+ if(e.key==='ArrowLeft')show(pos-1);
+ if(e.key==='Escape')show(1);
+});
+show(1);
+</script>
+</body>
+</html>
