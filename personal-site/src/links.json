@@ -17,6 +17,10 @@
     "cv": "./cv/kangsan-keum-cv.pdf"
   },
   "images": {
+    "roboticsScouting": "./work/robotics-cup/scouting.jpg",
+    "roboticsKickoff": "./work/robotics-cup/kickoff.jpg",
+    "roboticsCall": "./work/robotics-cup/call.webp",
+    "roboticsReflection": "./work/robotics-cup/reflection.png",
     "carla": "./work/carla.gif",
     "cover": "./work/library.png",
     "time": "./work/times.png",

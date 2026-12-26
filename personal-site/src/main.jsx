@@ -3,7 +3,7 @@ import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
 import {brand, contact, images, labs} from "./links.json";
-import {work} from "./work";
+import {work, sopoong} from "./work";
 import scholarships from "./scholarships.json";
 import "@fontsource-variable/inter-tight";
 import conference from "./conference.json";
@@ -16,13 +16,6 @@ const gallery = route==="/projects";
 const onProjects = gallery || Boolean(study);
 const name = brand.first;
 const nav = {about:"About",research:"Research",projects:"Projects",cv:"CV"};
-const sopoong = {
-  company: "Sopoong Connect",
-  team: "ValueUP Team",
-  role: "Project Manager Intern",
-  dates: "Mar 2026 – Jun 2026",
-  program: "KAIST’s 2026 K-Robotics Startup Cup",
-};
 const experience = [
   ["Seoul National University", "Passenger comfort", <External href={labs.let}>LET Lab</External>, "I help design studies of how visual and auditory cues affect motion sickness while passengers read or use a display. I compare when to present a cue and how to measure discomfort during the ride."],
   [sopoong.company, sopoong.program, <b>{sopoong.role} · {sopoong.dates}</b>,
@@ -244,14 +237,14 @@ function CaseStudy({item,standalone=false}) {
           <h1>{item.title}</h1>
           <dl className="study-meta">
             <div><dt>Affiliation</dt><dd><Venue item={item}/></dd></div>
-            <div><dt>Focus</dt><dd>{item.focus}</dd></div>
-            <div><dt>Period</dt><dd>{item.date}</dd></div>
+            <div><dt>{item.role?"Role":"Focus"}</dt><dd>{item.role || item.focus}</dd></div>
+            <div><dt>Period</dt><dd>{item.period || item.date}</dd></div>
           </dl>
           <p>{item.intro}</p>
         </> : <h2 id="project-title">{item.title}</h2>}
         <p className="question">{item.question}</p>
         <figure>
-          <div className="plate">{src.endsWith(".gif") ? <Clip key={src} src={src} alt={alt}/> : <img src={src} alt={alt}/>}</div>
+          <div className={"plate "+item.id}>{src.endsWith(".gif") ? <Clip key={src} src={src} alt={alt}/> : <img src={src} alt={alt}/>}</div>
           <figcaption aria-live="polite">
             {item.figures.length>1&&<div className="controls"><button type="button" onClick={()=>next(-1)} aria-label="Previous figure"><ChevronLeft/></button>{idx+1} / {item.figures.length}<button type="button" onClick={()=>next(1)} aria-label="Next figure"><ChevronRight/></button></div>}
             <span>{caption}</span>
@@ -259,6 +252,19 @@ function CaseStudy({item,standalone=false}) {
           </figcaption>
         </figure>
         {item.body.map(line=><p key={line}>{line}</p>)}
+        {item.materials&&<section className="project-materials" aria-label="Project materials">
+          {item.materials.map(({image,title,alt,caption,credit,source})=>
+            <figure key={image}>
+              <h3>{title}</h3>
+              <External href={images[image]} aria-label={"Open "+title+" in a new tab"}>
+                <img src={images[image]} alt={alt} loading="lazy"/>
+              </External>
+              <figcaption>
+                {caption}
+                <small>{source ? <External href={source}>{credit}</External> : credit}</small>
+              </figcaption>
+            </figure>)}
+        </section>}
         <div className="resources">{item.links.map(([s,u])=><External href={u} key={u}>{s}<ArrowUpRight/></External>)}</div>
   </div>
 }
@@ -285,7 +291,9 @@ function Experience(){
       const isSopoong = organization===sopoong.company;
       return <details key={organization} id={isSopoong?"sopoong":undefined} open={isSopoong}>
         <summary><span>{organization}</span><b>{topic}</b><ChevronRight size={16}/></summary>
-        <p>{affiliation}{isSopoong?<br/>:" · "}{detail}</p>
+        <p>{affiliation}{isSopoong?<br/>:" · "}{detail}
+          {isSopoong&&<>{" "}<a href={`/project/${sopoong.id}/`}>View project <ArrowUpRight size={14}/></a></>}
+        </p>
       </details>
     })}
   </div>
@@ -374,7 +382,7 @@ function App(){
     <a className="skip" href={location.pathname+"#content"}>Skip to content</a>
     <Sidebar/>
     <main id="content">
-      {study ? <article className="case study">
+      {study ? <article className={"case study "+study.id}>
         <a className="back-gallery" href="/projects/"><ArrowRight size={15}/> Projects</a>
         <CaseStudy item={study} standalone/>
       </article> : gallery ? <Projects/> : <>

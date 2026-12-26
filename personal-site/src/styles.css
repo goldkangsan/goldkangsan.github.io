@@ -458,3 +458,22 @@ footer small{margin:0;font-size:12px}
 @media(prefers-reduced-motion:reduce){
  .project-card a:is(:hover,:focus-visible){transform:none}
 }
+
+.preview.robotics-cup {background:var(--wash)}
+.preview.robotics-cup img {width:100%;max-height:100%}
+.study .plate.robotics-cup>img {height:auto}
+.project-materials {margin-top:34px;display:grid;grid-template-columns:34% minmax(0,1fr);gap:24px}
+.project-materials figure {min-width:0}
+@media(min-width:701px){
+  .project-materials figure:first-child {grid-row:span 2}
+  .study.robotics-cup .study-meta div:last-child {flex-basis:21%}
+}
+.project-materials h3 {font-size:18px;margin:0 0 14px}
+.project-materials img {display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--line)}
+.project-materials figcaption {display:block;font-size:14px;line-height:1.52;color:var(--copy);margin-top:12px}
+.project-materials small {display:block;margin-top:6px;font-size:12px}
+.experience p a[href*="/project/"] {white-space:nowrap}
+@media(max-width:700px) {
+  .project-materials {grid-template-columns:minmax(0,1fr);margin-top:26px}
+  .project-materials img {max-width:370px;margin:auto}
+}

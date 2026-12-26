@@ -2,7 +2,49 @@ import links from "./links.json" with {type:"json"};
 
 const { study: repos, brand: b, demo, labName, labs, ride }=links;
 
+export const sopoong = {
+  id: "robotics-cup",
+  company: "Sopoong Connect",
+  team: "ValueUP Team",
+  role: "Project Manager Intern",
+  dates: "Mar 2026 – Jun 2026",
+  program: "KAIST’s 2026 K-Robotics Startup Cup",
+};
+const cupCall = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176723";
+
 export const work = [
+  {
+    id: sopoong.id,
+    shortTitle: "K-Robotics Startup Cup",
+    title: sopoong.program,
+    venue: sopoong.company+" · "+sopoong.team,
+    role: sopoong.role,
+    date: "2026", period: sopoong.dates, type: "Industry",
+    intro: "At Sopoong Connect, I scouted robotics startups and helped review applications and pitches. Of 69 teams that applied, 10 advanced to the final.",
+    question: "What would you search for besides “robotics”?",
+    figures: [
+      ["roboticsKickoff", "Startup teams and organizers gathered in front of the KAIST stage at kickoff.", "Kickoff at KAIST · Photo from my internship presentation, slide 9."]
+    ],
+    body: [
+      "A company building warehouse robots might advertise faster order picking. I classified robotics and physical AI technologies by function so I could search for the capabilities behind the product, from object detection to navigation.",
+      "I used those search terms to identify teams to invite. After the written reviews and pitch evaluations, I helped organize the kickoff for the 10 finalists. The final took place in Daejeon on June 10."
+    ],
+    materials: [
+      {image:"roboticsCall", title:"Call for teams",
+       alt:"2026 K-Robotics Startup Cup recruitment poster with the April 5 deadline and June 10 final.",
+       caption:"Applications ran from March 16 to April 5. The call was open to aspiring founders and early-stage robotics companies.",
+       credit:"Sopoong Connect · K-Startup (KISED) · KOGL Type 1", source:cupCall},
+      {image:"roboticsScouting", title:"How I searched for teams",
+       alt:"피지컬 AI 산업 키워드 리서치 장표. 인식, 제어, 하드웨어 등 기술 분류별로 한영 검색어와 참고 문헌을 나눈 표.",
+       caption:"I paired Korean and English search terms with references. For example, I listed object detection under computer vision and SLAM (simultaneous localization and mapping) under localization.",
+       credit:"My scouting worksheet · Internship presentation, slide 9"},
+      {image:"roboticsReflection", title:"Internship retrospective",
+       alt:"회고 9쪽 발췌. 프로그램의 시작과 끝을 모두 경험하며 여러 기관의 소통과 분야별 생태계를 이해하는 기획의 중요성을 배웠다.",
+       caption:"I joined as an engineering student interested in robotics. Looking back, I wrote about the time it took to coordinate the different organizations and the value of understanding the industry before planning recruitment.",
+       credit:"June 19, 2026 · Slide 9, excerpt in Korean"}
+    ],
+    links: [["Call for applications", cupCall],["Finals preview", "https://zdnet.co.kr/view/?no=20260605082447"]]
+  },
   {
     id: "carla",
     shortTitle: "CARLA",
