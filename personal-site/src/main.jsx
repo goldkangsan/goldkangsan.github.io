@@ -290,7 +290,9 @@ function Experience(){
     {experience.map(([organization,topic,affiliation,detail])=>{
       const isSopoong = organization===sopoong.company;
       return <details key={organization} id={isSopoong?"sopoong":undefined} open={isSopoong}>
-        <summary><span>{organization}</span><b>{topic}</b><ChevronRight size={16}/></summary>
+        <summary>
+          <span>{isSopoong?<External href={sopoong.url}>{organization}</External>:organization}</span>
+          <b>{topic}</b><ChevronRight size={16}/></summary>
         <p>{affiliation}{isSopoong?<br/>:" · "}{detail}
           {isSopoong&&<>{" "}<a href={`/project/${sopoong.id}/`}>View project <ArrowUpRight size={14}/></a></>}
         </p>
@@ -343,7 +345,7 @@ function CV(){
     <div className="cv-oral"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b>{conference.title}</b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
     <dl>
       <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External></dd></div>
-      <div><dt>{sopoong.dates}</dt><dd><b>{sopoong.company}</b><br/>
+      <div><dt>{sopoong.dates}</dt><dd><b><External href={sopoong.url}>{sopoong.company}</External></b><br/>
         {sopoong.role} · {sopoong.team}<br/>
         I consolidated 1,300+ company records and automated industry classification with the Gemini API.
       </dd></div>

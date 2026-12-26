@@ -4,6 +4,7 @@ const { study: repos, brand: b, demo, labName, labs, ride }=links;
 
 export const sopoong = {
   id: "robotics-cup",
+  url: links.sopoongUrl,
   company: "Sopoong Connect",
   team: "ValueUP Team",
   role: "Project Manager Intern",
@@ -17,7 +18,7 @@ export const work = [
     id: sopoong.id,
     shortTitle: "K-Robotics Startup Cup",
     title: sopoong.program,
-    venue: sopoong.company+" · "+sopoong.team,
+    venue: sopoong.company+" · "+sopoong.team, venueUrl: sopoong.url,
     role: sopoong.role,
     date: "2026", period: sopoong.dates, type: "Industry",
     intro: "At Sopoong Connect, I scouted robotics startups and helped review applications and pitches. Of 69 teams that applied, 10 advanced to the final.",

@@ -396,7 +396,7 @@ def build_story():
             "Work Experience",
             [
                 entry(
-                    "<b>Sopoong Connect</b>, ValueUP Team, Seoul, Korea",
+                    f"<b>{linked('Sopoong Connect', links['sopoongUrl'])}</b>, ValueUP Team, Seoul, Korea",
                     "Mar 2026 - Jun 2026",
                     "Project Manager Intern",
                     [
