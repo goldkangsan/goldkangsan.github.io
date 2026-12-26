@@ -89,7 +89,8 @@ h3 a {color:inherit;text-decoration:none}
 .motion:focus-visible {outline-offset:-3px;outline-color:white}
 .paused {position:absolute;visibility:hidden}
 .experience {margin-top:36px}
-.experience h3 {font-size:13px;margin-bottom:15px;letter-spacing:.045em}
+.experience h3,#cv h3 {font-size:13px;margin-bottom:15px;letter-spacing:.045em}
+#cv h3 {margin-top:24px;text-transform:uppercase}
 .experience details {border-top:1px solid var(--line)}
 .experience details:last-of-type {border-bottom:1px solid var(--line)}
 .experience summary {display:grid;grid-template-columns:31% 1fr 16px;align-items:center;gap:14px;font-size:14px;padding:13px 0}

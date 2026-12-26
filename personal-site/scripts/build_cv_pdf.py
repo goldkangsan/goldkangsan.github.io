@@ -257,6 +257,7 @@ def build_story():
     import json
     links = json.loads((ROOT / "src" / "links.json").read_text())
     labs = links["labs"]
+    scholarships = json.loads((ROOT / "src" / "scholarships.json").read_text(encoding="utf-8"))
     story = []
     story.extend(header())
 
@@ -445,6 +446,22 @@ def build_story():
         )
     )
     story.append(Spacer(1, 15))
+
+    story.append(
+        section(
+            "Scholarships",
+            [
+                entry(
+                    f"<b>{safe(award['title'])}</b>",
+                    str(award["year"]),
+                    role=" · ".join(filter(None, [award["issuer"], award.get("program")])),
+                    after=4,
+                )
+                for award in scholarships
+            ],
+        )
+    )
+    story.append(Spacer(1, 12))
 
     story.append(
         section(
