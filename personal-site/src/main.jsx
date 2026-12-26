@@ -84,43 +84,25 @@ function Sidebar(){
 }
 
 function Portrait({className}) {
-  const pixels = useRef(null);
-  const [split, setSplit] = useState(90);
-  const [loaded, setLoaded] = useState(false);
-
-  // Resample the site's original headshot at a deliberately low resolution.
-  // Only the visible part above the divider uses the navy palette.
-  function makePixels(event) {
-    const canvas = pixels.current;
-    const ctx = canvas?.getContext("2d");
-    if (!ctx) return;
-    ctx.drawImage(event.currentTarget, 0, 0, canvas.width, canvas.height);
-    const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const stops = [[0,14,29,58], [53,31,56,97], [100,62,94,144],
-      [145,124,158,204], [183,179,206,238], [206,219,232,249], [255,249,252,255]];
-    const d = frame.data;
-    for (let i=0; i<d.length; i+=4) {
-      const value = .30*d[i] + .58*d[i+1] + .12*d[i+2];
-      const k = stops.findIndex(p=>p[0]>=value);
-      const low=stops[Math.max(0,k-1)], high=stops[k<0?stops.length-1:k];
-      const fraction=(value-low[0])/(high[0]-low[0] || 1);
-      for (let j=1; j<=3; j++) d[i+j-1]=low[j]+(high[j]-low[j])*fraction;
-    }
-    ctx.putImageData(frame,0,0);
-    setLoaded(true);
+  function framePhoto(event) {
+    const frame = event.currentTarget;
+    const box = frame.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width;
+    const y = (event.clientY - box.top) / box.height;
+    frame.style.setProperty("--pan-x", (x - .5) * 6 + "%");
+    frame.style.setProperty("--pan-y", (y - .5) * 6 + "%");
+    frame.dataset.framing = "true";
   }
 
-  return <div className={"portrait-switch "+className} style={{"--split":split+"%"}}>
-    <img src={images.profile} alt={name} width="700" height="900" onLoad={makePixels}/>
-    <canvas aria-hidden="true" ref={pixels} width="39" height="47" hidden={!loaded}/>
-    {loaded && <>
-      <span className="divider" aria-hidden="true"/>
-      <input type="range" min="0" max="100" step="1" value={100-split}
-        aria-label="Reveal original portrait" aria-valuetext={(100-split)+"% original portrait"}
-        title="Drag to reveal the photo · Space to switch"
-        onChange={e=>setSplit(100-Number(e.target.value))}
-        onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSplit(split>40?0:90)}}}/>
-    </>}
+  function resetPhoto(event) {
+    delete event.currentTarget.dataset.framing;
+  }
+
+  return <div className={"campus-portrait "+className}
+    onPointerEnter={framePhoto} onPointerMove={framePhoto}
+    onPointerLeave={resetPhoto} onPointerCancel={resetPhoto}
+    onPointerUp={event=>{if(event.pointerType!=="mouse")resetPhoto(event)}}>
+    <img src={images.profile} alt={name} width="850" height="1020" draggable={false}/>
   </div>
 }
 

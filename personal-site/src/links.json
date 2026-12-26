@@ -36,7 +36,7 @@
     "care": "./work/care.png",
     "refuse": "./work/fallback.png",
     "careplan": "./work/plan.png",
-    "profile": "./assets/profile-photo.jpeg",
+    "profile": "./assets/profile-photo.jpeg?v=campus",
     "map01": "./work/map01.png",
     "map07": "./work/map07.png",
     "map10": "./work/map10.png",
