@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from "react";
 import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
   FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
-import {brand, contact, images, labName, study} from "./links.json";
+import {brand, contact, images, labs} from "./links.json";
 import {work} from "./work";
 import "@fontsource-variable/inter-tight";
 import conference from "./conference.json";
@@ -12,9 +12,9 @@ import "./styles.css";
 const name = brand.first;
 const nav = {about:"About",research:"Research",projects:"Projects",cv:"CV"};
 const methods = [
-  ["Seoul National University", "Passenger comfort", "I help design studies of how visual and auditory cues affect motion sickness while passengers read or use a display. I compare when to present a cue and how to measure discomfort during the ride."],
-  ["Korea University", "Smart TV usability", "I supported task-based usability tests and interviews, summarized where people struggled with the remote, and preprocessed eye-tracking records for comparison across tasks."],
-  ["Cal State LA", "Motion sickness in virtual reality", "During my exchange year, I studied how movement in a head-mounted display affects discomfort. I compared ways of moving through a simulated environment."]
+  ["Seoul National University", "Passenger comfort", <External href={labs.let}>LET Lab</External>, "I help design studies of how visual and auditory cues affect motion sickness while passengers read or use a display. I compare when to present a cue and how to measure discomfort during the ride."],
+  ["Korea University", "Smart TV usability", <External href={labs.idsq}>ID Square Lab</External>, "I supported task-based usability tests and interviews, summarized where people struggled with the remote, and preprocessed eye-tracking records for comparison across tasks."],
+  ["Cal State LA", "Motion sickness in virtual reality", <External href={labs.experience}>Experience Lab</External>, "During my exchange year, I studied how movement in a head-mounted display can affect discomfort."]
 ];
 const socials = [["Email", Mail, contact.email],["GitHub", Github,contact.github],["LinkedIn", Linkedin,contact.linkedin],["CV", FileText,contact.cv]];
 
@@ -139,7 +139,7 @@ function News({expanded,onExpand}) {
       </div>
       <div><time dateTime="2026-09">Sep 2026</time><span>Started my master’s at Seoul National University. <span aria-hidden="true">🌱</span></span></div>
       <div><time dateTime="2026-08">Aug 2026</time><span>Graduated from Korea University. <span aria-hidden="true">🎓</span></span></div>
-      <div><time dateTime="2026-02">Feb 2026</time><span>Completed my research internship at KAIST ICLab. <span aria-hidden="true">🚗</span></span></div>
+      <div><time dateTime="2026-02">Feb 2026</time><span>Completed my research internship at KAIST <External href={labs.ic}>ICLab</External>. <span aria-hidden="true">🚗</span></span></div>
       <div><time dateTime="2023-08">Aug 2023</time><span>Our team received an Excellence Award at <a href="#field">FIELD CAMP</a>. <span aria-hidden="true">🏆</span></span></div>
     </div>
   </div>
@@ -160,7 +160,7 @@ function Intro(){
       </a>
     </div>
     <Portrait className="mobile-portrait"/>
-    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/">Seoul National University</External>, where I work in the <strong>{brand.lab} Lab</strong>. I earned my bachelor’s degree at <a href="#library">Korea University</a> and built <a href="#carla">driving scenarios at KAIST</a> as a research intern.</p>
+    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/">Seoul National University</External>, where I work in the <External href={labs.let}>{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#library">Korea University</a>, where I studied smart TV usability with <External href={labs.idsq}>ID Square Lab</External>. As a research intern at KAIST’s <External href={labs.ic}>ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
     <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a sound or a visual cue help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="#news" onClick={()=>setExpanded(true)}>how drivers use conversational AI</a> and which tasks they still find difficult.</p>
     <ul className="topics"><li>Automotive HCI</li><li>Motion sickness</li><li>Human factors</li></ul>
     <p className="extra">I also design maps. Try finding a <a href="./demos/library/index.html">library seat</a> 📚 or checking the schedule for a <a href="./demos/delivery/index.html">food truck</a> 🌮.</p>
@@ -197,11 +197,17 @@ function Thumbnail({item}) {
     <img src={images[id]} alt={alt} loading={item.id==="library"?"eager":"lazy"}/>}
   </a>
 }
+function Venue({item}) {
+  return item.venueUrl
+    ? <External href={item.venueUrl}>{item.venue}</External>
+    : item.venue;
+}
+
 function Work({item}){
   return <article className="entry">
     <Thumbnail item={item}/>
     <div>
-      <div className="venue">{item.venue} <span>·</span> {item.date}</div>
+      <div className="venue"><Venue item={item}/> <span>·</span> {item.date}</div>
       <h3><a href={"#"+item.id}>{item.title}</a></h3>
       <p>{item.intro}</p>
       <div className="resources"><a className="open-study" href={"#"+item.id}>{item.action || "View project"} <ArrowRight/></a>
@@ -226,7 +232,7 @@ function Detail({item,close}) {
     onKeyDown={e=>{if(e.key==="ArrowLeft")next(-1);if(e.key==="ArrowRight")next(1)}}
     onClick={e=>{if(e.target===dialog.current)close()}}>
     <div className="case">
-      <div className="toolbar"><span>{item.venue} · {item.date}</span><button aria-label="Close project" onClick={close}><X size={21}/></button></div>
+      <div className="toolbar"><span><Venue item={item}/> · {item.date}</span><button aria-label="Close project" onClick={close}><X size={21}/></button></div>
       <div className="case-main">
         <h2 id="project-title">{item.title}</h2>
         <p className="question">{item.question}</p>
@@ -247,7 +253,7 @@ function Detail({item,close}) {
 
 function Experience(){
   return <div className="experience"><h3>Lab &amp; industry work</h3>
-    {methods.map(([lab,topic,detail])=><details key={lab}><summary><span>{lab}</span><b>{topic}</b><ChevronRight size={16}/></summary><p>{detail}</p></details>)}
+    {methods.map(([lab,topic,link,detail])=><details key={lab}><summary><span>{lab}</span><b>{topic}</b><ChevronRight size={16}/></summary><p>{link} · {detail}</p></details>)}
   </div>
 }
 
@@ -270,9 +276,9 @@ function CV(){
     <External className="cvfile" href={contact.cv}><FileText size={16}/> CV (PDF) <ArrowUpRight size={15}/></External></div>
     <div className="cv-oral"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b>{conference.title}</b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
     <dl>
-      <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · {brand.lab} Lab</dd></div>
-      <div><dt>Jul 2025 – Feb 2026</dt><dd><b>KAIST</b><br/>Undergraduate research intern · ICLab</dd></div>
-      <div><dt>Aug 2024 – May 2025</dt><dd><b>Cal State LA</b><br/>Exchange student · Industrial Technology</dd></div>
+      <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External></dd></div>
+      <div><dt>Jul 2025 – Feb 2026</dt><dd><b>KAIST</b><br/>Undergraduate research intern · <External href={labs.ic}>ICLab</External></dd></div>
+      <div><dt>Aug 2024 – May 2025</dt><dd><b>Cal State LA</b><br/>Exchange student · Industrial Technology · <External href={labs.experience}>Experience Lab</External></dd></div>
       <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering</dd></div>
     </dl>
   </section>

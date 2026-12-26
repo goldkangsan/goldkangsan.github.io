@@ -167,7 +167,7 @@ def bullet(text):
     return Paragraph(f"<bullet>&bull;</bullet>{text}", S["bullet"])
 
 
-def entry(title_html, date, role=None, bullets=None, after=7):
+def entry(title_html, date, role=None, bullets=None, after=7, role_lab=None):
     left_w = BODY_W - 33 * mm
     date_w = 33 * mm
     title_row = Table(
@@ -188,7 +188,11 @@ def entry(title_html, date, role=None, bullets=None, after=7):
     )
     flow = [title_row]
     if role:
-        flow.append(P(safe(role), "role"))
+        role_html = safe(role)
+        if role_lab:
+            label, url = role_lab
+            role_html = role_html.replace(safe(label), linked(label, url))
+        flow.append(P(role_html, "role"))
     for item in bullets or []:
         flow.append(bullet(item))
     flow.append(Spacer(1, after))
@@ -250,6 +254,9 @@ def header():
 
 
 def build_story():
+    import json
+    links = json.loads((ROOT / "src" / "links.json").read_text())
+    labs = links["labs"]
     story = []
     story.extend(header())
 
@@ -262,6 +269,7 @@ def build_story():
                     "Sep 2026 - Present",
                     "M.S. student in Industrial Engineering, LET Lab",
                     ["Focus: automotive HCI, human factors, vehicle UX/HMI, motion sickness, comfort, and multimodal cues."],
+                    role_lab=("LET Lab", labs["let"]),
                     after=6,
                 ),
                 entry(
@@ -298,8 +306,7 @@ def build_story():
     )
     story.append(Spacer(1, 18))
 
-    import json
-    repos = json.loads((ROOT / "src" / "links.json").read_text())["study"]
+    repos = links["study"]
     projects = [
         ("CARLA driving scenarios", repos[0], "Four driving routes, recorded pilot and event-level measurement protocol."),
         ("University library reservation interface", repos[4], "Figma prototypes and paired usability evaluation with 30 students."),
@@ -328,7 +335,7 @@ def build_story():
             "Selected Research & Projects",
             [
                 entry(
-                    "<b>Hyundai Mobis / SNU LET Lab Project</b>, Seoul, Korea",
+                    f"<b>Hyundai Mobis / SNU {linked('LET Lab', labs['let'])} Project</b>, Seoul, Korea",
                     "2026 - Present",
                     "Research proposal and study-design support",
                     [
@@ -338,7 +345,7 @@ def build_story():
                     after=8,
                 ),
                 entry(
-                    "<b>Samsung Electronics / IDSQ Lab Project</b>, Korea University",
+                    f"<b>Samsung Electronics / {linked('IDSQ Lab', labs['idsq'])} Project</b>, Korea University",
                     "Jan 2024 - Jul 2024",
                     "Undergraduate researcher; Advisor: Prof. Sangwon Lee",
                     [
@@ -359,7 +366,7 @@ def build_story():
             "Selected Research & Projects",
             [
                 entry(
-                    "<b>KAIST Interactive Computing Laboratory</b>, Daejeon,&#160;Korea",
+                    f"<b>KAIST {linked('Interactive Computing Laboratory', labs['ic'])}</b>, Daejeon,&#160;Korea",
                     "Jul 2025 - Feb 2026",
                     "Undergraduate research intern; Advisor: Prof. Uichin Lee",
                     [
@@ -369,11 +376,11 @@ def build_story():
                     after=8,
                 ),
                 entry(
-                    "<b>California State University, Los Angeles Experience Lab</b>, Los Angeles, CA",
+                    f"<b>California State University, Los Angeles {linked('Experience Lab', labs['experience'])}</b>, Los Angeles, CA",
                     "Aug 2024 - May 2025",
                     "Undergraduate research intern; Advisor: Prof. David Krum",
                     [
-                        "Conducted a VR-based experimental study on locomotion conditions and motion sickness in an HMD-based Mars exploration environment.",
+                        "Studied the relationship between virtual locomotion and motion sickness in a Mars exploration simulation using a head-mounted display.",
                         "Participated in the InART Journal Club, reviewing HCI research papers with attention to experimental design, measures, and UX implications.",
                     ],
                     after=3,

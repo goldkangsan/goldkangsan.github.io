@@ -1,9 +1,9 @@
-import { study as repos, brand as b, demo, labName, ride } from "./links.json";
+import { study as repos, brand as b, demo, labName, labs, ride } from "./links.json";
 
 export const work = [
   {
     id: "carla", title: "Measuring driver response to sudden stops in CARLA",
-    venue: "KAIST · " + labName, date: "2025–26", type: "Research",
+    venue: "KAIST · " + labName, venueUrl: labs.ic, date: "2025–26", type: "Research",
     intro: "I built four driving scenarios for a pilot study. We compared how each driver reacted to the same traffic events when sober and after drinking alcohol.",
     question: "When the vehicle ahead stops, how long does it take the driver to brake?",
     body: [
