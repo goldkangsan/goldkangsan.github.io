@@ -400,9 +400,9 @@ def build_story():
                     "Mar 2026 - Jun 2026",
                     "Project Manager Intern",
                     [
-                        "Researched 150+ Physical AI, robotics, and humanoid startups across patents, CES/MWC materials, and venture databases.",
-                        "Authored a smart-farm industry and policy report, framing the market gap around connecting and operating infrastructure rather than isolated devices.",
-                        "Standardized 1,300+ fragmented company records into a reusable taxonomy and supported recurring classification with Gemini API automation.",
+                        "Scouted teams for <b>KAIST’s 2026 K-Robotics Startup Cup</b> by mapping robotics and physical AI technologies to search terms.",
+                        "Helped evaluate applications and pitches in a field of 69 teams and organize the kickoff for the 10 finalists.",
+                        "Consolidated 1,300+ company records across the ValueUP team and automated industry classification with the Gemini API.",
                     ],
                     after=4,
                 )
