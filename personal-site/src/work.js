@@ -1,8 +1,13 @@
-import { study as repos, brand as b, demo, labName, labs, ride } from "./links.json";
+import links from "./links.json" with {type:"json"};
+
+const { study: repos, brand: b, demo, labName, labs, ride }=links;
 
 export const work = [
   {
-    id: "carla", title: "Measuring driver response to sudden stops in CARLA",
+    id: "carla",
+    shortTitle: "CARLA",
+    focus: "Driving scenarios and response metrics",
+    title: "Measuring driver response to sudden stops in CARLA",
     venue: "KAIST · " + labName, venueUrl: labs.ic, date: "2025–26", type: "Research",
     intro: "I built four driving scenarios for a pilot study. We compared how each driver reacted to the same traffic events when sober and after drinking alcohol.",
     question: "When the vehicle ahead stops, how long does it take the driver to brake?",
@@ -16,7 +21,10 @@ export const work = [
     action: "Study design"
   },
   {
-    id: "library", title: "Finding a seat in a university library",
+    id: "library",
+    shortTitle: b.library,
+    focus: "Usability testing and Figma redesign",
+    title: "Finding a seat in a university library",
     venue: "Korea University · Human factors", date: "2024", type: "Research",
     intro: "I redesigned the seat map and reservation flow in Figma. In a paired study, 30 students completed all three tasks faster with the redesign.",
     question: "Does showing the actual desk layout help students reserve the seat they want?",
@@ -30,7 +38,10 @@ export const work = [
     action: "Study results"
   },
   {
-    id:"care",title:b.care + ": following a referral through the first visit",
+    id:"care",
+    shortTitle: b.care,
+    focus: "Referral workflow and prototype",
+   title:b.care + ": following a referral through the first visit",
     venue:"Seoul National University · Healthcare services",date:"2026",type:"Research",
     intro:"Our team built a prototype that lets patients and two clinics track a referral from the initial request to the first appointment.",
     question:"After a clinic accepts a referral, who checks whether the patient received care?",
@@ -40,7 +51,10 @@ export const work = [
     links:[["Live demo",demo],["Code & study plan",repos[6]]],action:"Project details"
   },
   {
-    id:"delivery",title:"A neighborhood map for restaurants and food trucks",
+    id:"delivery",
+    shortTitle: b.delivery,
+    focus: "Map interaction and Figma prototype",
+   title:"A neighborhood map for restaurants and food trucks",
     venue:b.club+" · "+b.delivery,date:"2024",type:"Design",
     intro:"I designed an interactive Figma map that lets residents switch food categories and check when a food truck will return.",
     question:"How can someone compare places nearby when some vendors only visit on certain days?",
@@ -50,7 +64,10 @@ export const work = [
     links:[["Try prototype","./demos/delivery/index.html"],["11 screens",repos[3]+"/tree/main/screens"],["Team slides",repos[3]+"/tree/main/slides"],["Video",repos[3]+"/blob/main/demo/"+b.motion]]
   },
   {
-    id:"wrtn",title:"How students use generative AI to write reports",
+    id:"wrtn",
+    shortTitle: "Wrtn",
+    focus: "Interviews and journey mapping",
+   title:"How students use generative AI to write reports",
     venue:"Wrtn · Campus Leader",date:"2024",type:"Design",
     intro:"I interviewed three students and helped turn the interviews and a 58-person survey into a 14-step journey map.",
     question:"When do students go back to a search engine after asking a chatbot?",
@@ -60,7 +77,10 @@ export const work = [
     links:[["Case study",repos[7]],["Original slides",repos[7]+"/slides"]]
   },
   {
-    id:"field",title:"When to reorder crude oil under supply delays",
+    id:"field",
+    shortTitle: "Crude Oil Inventory",
+    focus: "Inventory modeling and simulation",
+   title:"When to reorder crude oil under supply delays",
     venue:"FIELD CAMP · Team Excellence Award",date:"2023",type:"Analysis",
     intro:"I modeled oil inventories under uncertain delivery times. In the higher-variability scenario, ordering one period earlier reduced the risk of a shortage from 42.7% to 18.0%.",
     question:"What is the cost of keeping an extra period of demand in reserve?",
@@ -70,7 +90,10 @@ export const work = [
     links:[["Python & results",repos[8]],["10 slides",repos[8]+"/slides"]]
   },
   {
-    id:"bus",title:"Catching the last bus with a short taxi ride",
+    id:"bus",
+    shortTitle: "Last Bus",
+    focus: "Route optimization",
+   title:"Catching the last bus with a short taxi ride",
     venue:"Undergraduate Project Competition",date:"2024",type:"Analysis",
     intro:"Our route model found a five-minute saving at the same fare. Riding two stops farther added three minutes on the bus and saved eight minutes of walking.",
     question:"At midnight, where should you leave a taxi to catch the last bus home?",
@@ -80,7 +103,10 @@ export const work = [
     links:[["Model & data",repos[1]],["12 slides",repos[1]+"/tree/main/docs/slides"]]
   },
   {
-    id:"animation",title:"Transferring human motion to animated characters",
+    id:"animation",
+    shortTitle: "Character Animation", cover: 1,
+    focus: "Motion transfer and video comparison",
+   title:"Transferring human motion to animated characters",
     venue:b.kubig+" · Multimodal team",date:"2026",type:"Computing",
     intro:"Our team compared 2D pose and 3D body guidance by inspecting motion jitter and changes in character appearance across video frames.",
     question:"Can a character follow a motion clip while keeping its appearance?",
@@ -89,7 +115,10 @@ export const work = [
     links:[["Code",repos[5]],["Result videos",repos[5]+"/tree/main/results"]]
   },
   {
-    id:"goodreads",title:"Missing book descriptions on Goodreads",
+    id:"goodreads",
+    shortTitle: "Goodreads",
+    focus: "Web scraping and data validation",
+   title:"Missing book descriptions on Goodreads",
     venue:"Korea University · Data analysis in R",date:"2020",type:"Computing",
     intro:"I checked 1,413 records from my R scraper. Descriptions were missing in 533 rows (37.7%), while the other five fields were complete.",
     question:"How much of the search result could support an analysis of book descriptions?",
@@ -99,7 +128,10 @@ export const work = [
     links:[["R code & audit",repos[2]+"/tree/main/goodreads"]]
   },
   {
-    id:"happiness",title:"Regional trends in the World Happiness Report",
+    id:"happiness",
+    shortTitle: "World Happiness Report",
+    focus: "Data analysis and visualization",
+   title:"Regional trends in the World Happiness Report",
     venue:"Korea University · Data analysis in R",date:"2020",type:"Analysis",
     intro:"I compared regional happiness scores across six annual reports, matching countries across adjacent years to measure change.",
     question:"Which regions saw the largest year-to-year changes?",

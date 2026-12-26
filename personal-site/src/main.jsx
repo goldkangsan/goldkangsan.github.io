@@ -9,6 +9,10 @@ import conference from "./conference.json";
 import "./styles.css";
 
 
+const route = location.pathname.replace(/\/$/, "");
+const study = work.find(item=>route==="/project/"+item.id);
+const gallery = route==="/projects";
+const onProjects = gallery || Boolean(study);
 const name = brand.first;
 const nav = {about:"About",research:"Research",projects:"Projects",cv:"CV"};
 const methods = [
@@ -31,6 +35,7 @@ function SocialLinks() {
 function Sidebar(){
   const [active,setActive]=useState("about");
   useEffect(()=>{
+    if(onProjects) return;
     let frame;
     const locate=()=>{
       const line=Math.min(200,window.innerHeight*.32);
@@ -63,7 +68,7 @@ function Sidebar(){
   },[menu])
   return <aside>
     <div className="identity">
-      <a href="#about" className="name" onClick={()=>toggle(false)}>{name}</a>
+      <a href="/#about" className="name" onClick={()=>toggle(false)}>{name}</a>
       <Portrait className="desk-portrait"/>
     </div>
     <button className="menu-trigger" aria-expanded={menu} aria-controls="sections" onClick={()=>toggle(!menu)}
@@ -71,7 +76,7 @@ function Sidebar(){
       {menu?<X size={20}/>:<Menu size={20}/>}
     </button>
     <nav id="sections" aria-label="Sections" className={menu?"expanded":""}>
-      {Object.entries(nav).map(([id,label])=><a key={id} href={'#'+id} onClick={()=>toggle(false)} aria-current={id===active?"location":undefined}>{label}</a>)}
+      {Object.entries(nav).map(([id,label])=><a key={id} href={id==="projects"?"/projects/":"/#"+id} onClick={()=>toggle(false)} aria-current={id===(onProjects?"projects":active)?"location":undefined}>{label}</a>)}
     </nav>
     <div className="sidefoot"><SocialLinks/><small>© 2026 {name}</small></div>
   </aside>
@@ -188,15 +193,22 @@ function Clip({src,alt}){
   </div>
 }
 
+function Cover({item,figure=0}) {
+  const [id,alt]=item.figures[figure];
+  const screens={library:["car","car2"],delivery:["map01","map07","map11"]};
+  return screens[item.id]
+    ? screens[item.id].map(key=><img src={images[key]} key={key} alt="" loading="lazy"/>)
+    : <img src={images[id]} alt={alt} loading="lazy"/>;
+}
+
 function Thumbnail({item}) {
   const [id,alt]=item.figures[0];
   if(id==="carla")return <Clip src={images[id]} alt={alt}/>;
   return <a href={'#'+item.id} className={'thumb '+item.id} aria-label={"View "+item.title}>
-    {item.id==="library" ? ["car","car2"].map(key=><img src={images[key]} key={key} alt=""/>) :
-     item.id==="delivery" ? ["map01","map07","map11"].map(key=><img src={images[key]} key={key} alt="" loading="lazy"/>) :
-    <img src={images[id]} alt={alt} loading={item.id==="library"?"eager":"lazy"}/>}
+    <Cover item={item}/>
   </a>
 }
+
 function Venue({item}) {
   return item.venueUrl
     ? <External href={item.venueUrl}>{item.venue}</External>
@@ -217,24 +229,30 @@ function Work({item}){
   </article>
 }
 
-function Detail({item,close}) {
-  const dialog=useRef(null);
+function CaseStudy({item,standalone=false}) {
   const [idx,setIdx]=useState(0);
   const next=(step)=>setIdx(x=>(x+step+item.figures.length)%item.figures.length);
   useEffect(()=>{
-    const el=dialog.current;
-    el.showModal();
-    return ()=>el.close();
-  },[]);
+    if(item.figures.length<2)return;
+    function arrows(e) {
+      if(e.key==="ArrowLeft")next(-1);
+      if(e.key==="ArrowRight")next(1);
+    }
+    window.addEventListener("keydown",arrows);
+    return ()=>window.removeEventListener("keydown",arrows);
+  },[standalone,item]);
   const [key,alt,caption]=item.figures[idx];
   const src=images[key];
-  return <dialog ref={dialog} aria-labelledby="project-title" onCancel={ev=>{ev.preventDefault();close()}}
-    onKeyDown={e=>{if(e.key==="ArrowLeft")next(-1);if(e.key==="ArrowRight")next(1)}}
-    onClick={e=>{if(e.target===dialog.current)close()}}>
-    <div className="case">
-      <div className="toolbar"><span><Venue item={item}/> · {item.date}</span><button aria-label="Close project" onClick={close}><X size={21}/></button></div>
-      <div className="case-main">
-        <h2 id="project-title">{item.title}</h2>
+  return <div className="case-main">
+        {standalone ? <>
+          <h1>{item.title}</h1>
+          <dl className="study-meta">
+            <div><dt>Affiliation</dt><dd><Venue item={item}/></dd></div>
+            <div><dt>Focus</dt><dd>{item.focus}</dd></div>
+            <div><dt>Period</dt><dd>{item.date}</dd></div>
+          </dl>
+          <p>{item.intro}</p>
+        </> : <h2 id="project-title">{item.title}</h2>}
         <p className="question">{item.question}</p>
         <figure>
           <div className="plate">{src.endsWith(".gif") ? <Clip key={src} src={src} alt={alt}/> : <img src={src} alt={alt}/>}</div>
@@ -246,7 +264,21 @@ function Detail({item,close}) {
         </figure>
         {item.body.map(line=><p key={line}>{line}</p>)}
         <div className="resources">{item.links.map(([s,u])=><External href={u} key={u}>{s}<ArrowUpRight/></External>)}</div>
-      </div>
+  </div>
+}
+
+function Detail({item,close}) {
+  const dialog=useRef(null);
+  useEffect(()=>{
+    const el=dialog.current;
+    el.showModal();
+    return ()=>el.close();
+  },[]);
+  return <dialog ref={dialog} aria-labelledby="project-title" onCancel={ev=>{ev.preventDefault();close()}}
+    onClick={e=>{if(e.target===dialog.current)close()}}>
+    <div className="case">
+      <div className="toolbar"><span><Venue item={item}/> · {item.date}</span><button aria-label="Close project" onClick={close}><X size={21}/></button></div>
+      <CaseStudy item={item}/>
     </div>
   </dialog>
 }
@@ -257,17 +289,41 @@ function Experience(){
   </div>
 }
 
-function Projects(){
-  const [kind,setKind]=useState("All");
-  const extra=work.filter(x=>x.type!=="Research");
-  const shown=extra.filter(x=>kind==="All"||kind===x.type);
-  return <section id="projects">
-    <div className="project-head"><h2>Projects</h2>
-      <div className="filter" role="group" aria-label="Filter projects">
-      {["All",...new Set(extra.map(x=>x.type))].map(k=><button onClick={()=>setKind(k)} key={k} aria-pressed={kind===k}>{k}</button>)}
+const latest = [...work].sort((a,b)=>parseInt(b.date)-parseInt(a.date));
+
+function ProjectCard({item}) {
+  return <article className="project-card">
+    <a href={"/project/"+item.id+"/"} target="_blank" rel="noopener" aria-label={item.shortTitle+": "+item.title+" (opens in a new tab)"}>
+      <header>
+        <h3>{item.shortTitle}</h3>
+        <span className="category"># {item.type}</span>
+        <span className="year">{item.date}</span>
+      </header>
+      <div className={"preview "+item.id}>
+        <Cover item={item} figure={item.cover ?? 0}/>
       </div>
+      <p>{item.intro}</p>
+    </a>
+  </article>
+}
+
+function Projects({preview=false}){
+  const [kind,setKind]=useState("All");
+  const shown=preview ? latest.filter(x=>x.type!=="Research").slice(0,2)
+    : latest.filter(x=>kind==="All"||kind===x.type);
+  const Heading=preview?"h2":"h1";
+  return <section id="projects" className="gallery">
+    <div className="project-head">
+      <Heading>Projects</Heading>
+      {preview ? <a href="/projects/">All projects <ArrowRight size={16}/></a> :
+        <div className="filter" role="group" aria-label="Filter projects">
+          {["All",...new Set(work.map(x=>x.type))].map(k=>
+            <button key={k} onClick={()=>setKind(k)} aria-pressed={kind===k}>{k}</button>)}
+        </div>}
     </div>
-    <div aria-live="polite">{shown.map(x=><Work key={x.id} item={x}/>)}</div>
+    <div className="project-grid" aria-live="polite">
+      {shown.map(x=><ProjectCard key={x.id} item={x}/>)}
+    </div>
   </section>
 }
 
@@ -288,31 +344,37 @@ function App(){
   const [hash,update]=useState(location.hash);
   const item=work.find(x=>"#"+x.id===hash);
   useEffect(()=>{
+    if(onProjects)return;
     const changed=()=>update(location.hash);
     window.addEventListener("hashchange",changed);
     const target=document.getElementById(location.hash.slice(1));
     target?.scrollIntoView({behavior:"instant"});
     return ()=>window.removeEventListener("hashchange",changed);
   },[]);
-  useEffect(()=>{document.title=item?item.title+" · "+name:name+" · Automotive HCI";},[item]);
+  useEffect(()=>{if(!onProjects)document.title=item?item.title+" · "+name:name+" · Automotive HCI";},[item]);
   function close(){
     history.replaceState(null,"",location.pathname+location.search);
     update("");
   }
   return <>
-    <a className="skip" href="#about">Skip to content</a>
+    <a className="skip" href={location.pathname+"#content"}>Skip to content</a>
     <Sidebar/>
-    <main>
-      <Intro/>
-      <section id="research"><h2>Selected research</h2>
-        {work.filter(q=>q.type==="Research").map(o=><Work key={o.id} item={o}/>)}
-        <Experience/>
-      </section>
-      <Projects/>
-      <CV/>
-      <footer><div><h2>Get in touch</h2><SocialLinks/></div><a className="top" href="#about">Back to top <ArrowUp size={15}/></a></footer>
+    <main id="content">
+      {study ? <article className="case study">
+        <a className="back-gallery" href="/projects/"><ArrowRight size={15}/> Projects</a>
+        <CaseStudy item={study} standalone/>
+      </article> : gallery ? <Projects/> : <>
+        <Intro/>
+        <section id="research"><h2>Selected research</h2>
+          {work.filter(q=>q.type==="Research").map(o=><Work key={o.id} item={o}/>)}
+          <Experience/>
+        </section>
+        <Projects preview/>
+        <CV/>
+        <footer><div><h2>Get in touch</h2><SocialLinks/></div><a className="top" href="#about">Back to top <ArrowUp size={15}/></a></footer>
+      </>}
     </main>
-    {item&&<Detail item={item} key={item.id} close={close}/>}
+    {!onProjects&&item&&<Detail item={item} key={item.id} close={close}/>}
   </>
 }
 
