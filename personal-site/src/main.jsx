@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
-  FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
+  Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
 import {brand, contact, images, labs} from "./links.json";
 import {work} from "./work";
 import scholarships from "./scholarships.json";
@@ -151,6 +151,10 @@ function News({expanded,onExpand}) {
   </div>
 }
 
+function Cue({icon:Icon, children}){
+  return <span className="cue"><Icon aria-hidden="true" strokeWidth={1.6}/>{children}</span>;
+}
+
 function Intro(){
   const [expanded, setExpanded]=useState(location.hash==="#news");
   useEffect(()=>{
@@ -166,8 +170,8 @@ function Intro(){
       </a>
     </div>
     <Portrait className="mobile-portrait"/>
-    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/">Seoul National University</External>, where I work in the <External href={labs.let}>{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#library">Korea University</a>, where I studied smart TV usability with <External href={labs.idsq}>ID Square Lab</External>. As a research intern at KAIST’s <External href={labs.ic}>ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
-    <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a sound or a visual cue help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="#news" onClick={()=>setExpanded(true)}>how drivers use conversational AI</a> and which tasks they still find difficult.</p>
+    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#library" className="institution ku">Korea University</a>, where I studied smart TV usability with <External href={labs.idsq} className="institution idsq">ID Square Lab</External>. As a research intern at <span className="institution kaist">KAIST’s</span> <External href={labs.ic} className="institution ic">ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
+    <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="#news" onClick={()=>setExpanded(true)}>how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
     <ul className="topics"><li>Automotive HCI</li><li>Motion sickness</li><li>Human factors</li></ul>
     <p className="extra">I also design maps. Try finding a <a href="./demos/library/index.html">library seat</a> 📚 or checking the schedule for a <a href="./demos/delivery/index.html">food truck</a> 🌮.</p>
     <News expanded={expanded} onExpand={setExpanded}/>

@@ -216,6 +216,33 @@ h1 em{font-style:normal;color:var(--navy);font-weight:530}
 #about p{margin:0 0 25px;line-height:1.62;font-size:16px;letter-spacing:-.003em;color:var(--copy)}
 #about p a{color:var(--navy);font-weight:570;text-decoration-color:currentColor}
 #about p a:hover{text-decoration-thickness:2px}
+#about p:first-of-type {text-wrap:pretty}
+.institution,.cue {white-space:nowrap}
+.institution::before,.cue svg {
+  display:inline-block;
+  vertical-align:-.14em;
+  margin-inline-end:.25em;
+  width:1em;
+  height:1em;
+}
+.institution::before {
+  content:"";
+  background:var(--mark) center / contain no-repeat;
+}
+.institution.snu {--mark:url("/affiliations/snu.png")}
+.institution.ku {--mark:url("/affiliations/korea.gif")}
+.institution.let {--mark:url("/affiliations/let.png")}
+.institution.idsq {--mark:url("/affiliations/idsq.png")}
+.institution.ic {--mark:url("/affiliations/iclab.ico")}
+.institution.kaist {--mark:url("/affiliations/kaist.gif")}
+/* Keep the native white margins of the supplied wordmarks outside the text line. */
+.institution.kaist::before {width:2.77em;background-size:232% auto;margin-inline-end:.19em}
+.institution.let::before {width:2.63em;background-size:111% auto}
+.institution.ku::before {width:.88em;height:1.13em;vertical-align:-.2em}
+.institution.ic::before {width:1.23em;background-size:100% auto}
+.institution.idsq::before {width:.91em;height:.91em;vertical-align:-.095em}
+.cue svg {color:#657b93}
+
 #about strong {font-weight:580;color:var(--navy)}
 #about p:nth-of-type(2){margin-bottom:14px}
 .topics {display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:8px;margin:0 0 24px}
