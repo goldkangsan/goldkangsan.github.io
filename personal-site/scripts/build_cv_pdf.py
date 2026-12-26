@@ -359,7 +359,7 @@ def build_story():
             "Selected Research & Projects",
             [
                 entry(
-                    "<b>KAIST Interactive Computing Laboratory</b>, Daejeon / Seoul, Korea",
+                    "<b>KAIST Interactive Computing Laboratory</b>, Daejeon,&#160;Korea",
                     "Jul 2025 - Feb 2026",
                     "Undergraduate research intern; Advisor: Prof. Uichin Lee",
                     [
