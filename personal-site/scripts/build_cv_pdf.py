@@ -314,7 +314,14 @@ def build_story():
             Spacer(1, 4),
         ])
     story.append(section("Project\nLinks", portfolio))
-    story.append(Spacer(1, 17))
+    story.append(Spacer(1, 12))
+
+    talk = json.loads((ROOT / "src" / "conference.json").read_text(encoding="utf-8"))
+    story.append(section("Oral\nPresentation", [
+        P(f"<b>Kangsan Keum</b> and {safe(talk['coauthor'])}. {safe(talk['title'])}.", "body"),
+        P(linked("ESK Fall Conference", talk["url"]) + f" · Session {talk['session']} · {talk['city']}, {talk['country']} · Nov 20, 2026", "small_italic"),
+    ]))
+    story.append(Spacer(1, 13))
 
     story.append(
         section(
