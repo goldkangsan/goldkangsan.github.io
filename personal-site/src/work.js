@@ -47,6 +47,27 @@ export const work = [
     links: [["Call for applications", cupCall],["Finals preview", "https://zdnet.co.kr/view/?no=20260605082447"]]
   },
   {
+    id: "ucd",
+    shortTitle: "UCD · AI coding agents",
+    focus: "Human–AI interaction",
+    title: "Can users explain what their coding agent built?",
+    venue: "Seoul National University · User-Centered Design (UCD)", date: "2026", type: "Research",
+    intro: "Five people built shuttle apps with Claude Code. All five apps passed 27 tests, yet one user’s explanation missed a rule they had helped shape.",
+    question: "When a coding agent can delegate work to subagents, which decisions does the user still get to make?",
+    figures: [
+      ["ucdShuttle", "Example employee and administrator screens for looking up a shuttle assignment and recalculating routes.", "The shuttle task · Employee and administrator views from our course report, Figure 3."]
+    ],
+    body: [
+      "In this team pilot, each participant had up to 60 minutes to build a shuttle service for employees. Claude Code could delegate work to subagents in two sessions. We blocked those calls in the other three. Afterward, they answered four questions with the code and interface in front of them, without access to the agent or chat history.",
+      "I helped analyze the sessions and draft the report. We traced five kinds of implementation decisions across chat logs, submitted code and written explanations.",
+      "Two apps recalculated routes the same way. In one session, the user chose between two options before the agent wrote the code. In the other, the agent reported its choice after implementation. The first user left the follow-up question blank, so their understanding of that choice was unclear.",
+      "Another user asked for a minimum occupancy setting. Their explanation omitted the rule that excluded routes below the minimum. With only five sessions and overlapping scores, we could not tell whether subagent access affected code understanding."
+    ],
+    example: "Try the shuttle example",
+    links: [],
+    action: "View pilot study"
+  },
+  {
     id: "carla",
     shortTitle: "CARLA",
     focus: "Driving scenarios and response metrics",

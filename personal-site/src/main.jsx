@@ -156,7 +156,7 @@ function Intro(){
     <Portrait className="mobile-portrait"/>
     <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#library" className="institution ku">Korea University</a>, where I studied smart TV usability with <External href={labs.idsq} className="institution idsq">ID Square Lab</External>. As a research intern at <span className="institution kaist">KAIST’s</span> <External href={labs.ic} className="institution ic">ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
     <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="#news" onClick={()=>setExpanded(true)}>how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
-    <ul className="topics"><li>Automotive HCI</li><li>Motion sickness</li><li>Human factors</li></ul>
+    <ul className="topics"><li>Automotive HCI</li><li>Motion sickness</li><li>Human factors</li><li>Human–AI interaction</li></ul>
     <p className="extra">I also design maps. Try finding a <a href="./demos/library/index.html">library seat</a> 📚 or checking the schedule for a <a href="./demos/delivery/index.html">food truck</a> 🌮.</p>
     <News expanded={expanded} onExpand={setExpanded}/>
   </section>
@@ -212,10 +212,43 @@ function Work({item}){
       <h3><a href={"#"+item.id}>{item.title}</a></h3>
       <p>{item.intro}</p>
       <div className="resources"><a className="open-study" href={"#"+item.id}>{item.action || "View project"} <ArrowRight/></a>
-        <External href={item.links[0][1]}>{item.links[0][0]} <ArrowUpRight/></External>
+        {item.links.length>0&&<External href={item.links[0][1]}>{item.links[0][0]} <ArrowUpRight/></External>}
+        {item.example&&<a href={`/project/${item.id}/#example`}>{item.example} <ArrowRight/></a>}
       </div>
     </div>
   </article>
+}
+
+function ShuttleExample(){
+  const [minimum,setMinimum]=useState(50);
+  const riders=6;
+  const seats=10;
+  const occupancy=riders/seats*100;
+  const keep=occupancy>=minimum;
+  return <section className="shuttle-example" id="example" aria-labelledby="shuttle-title">
+    <h3 id="shuttle-title">Would this shuttle still run?</h3>
+    <p>We proposed that coding agents let users test a decision against an example when reviewing the code. Try changing the minimum occupancy below. The numbers are illustrative.</p>
+    <div className="shuttle-review">
+      <div className="shuttle-route">
+        <b>{riders} of {seats} seats filled</b>
+        <div className="seat-strip" aria-hidden="true">
+          {Array.from({length:seats},(_,i)=><span key={i} className={i<riders?"filled":undefined}/>)}
+        </div>
+        <small>{occupancy}% occupancy</small>
+      </div>
+      <div className="shuttle-rule">
+        <label htmlFor="minimum-occupancy">Minimum occupancy <b>{minimum}%</b></label>
+        <input id="minimum-occupancy" type="range" min="40" max="80" step="10"
+          value={minimum} aria-valuetext={minimum+" percent"} onChange={e=>setMinimum(e.target.valueAsNumber)}/>
+        <div aria-hidden="true"><span>40%</span><span>80%</span></div>
+      </div>
+      <p role="status">
+        <strong>{keep?"Keep the route.":"Exclude the route."}</strong>{" "}
+        {occupancy}% {occupancy===minimum?"meets":keep?"exceeds":"falls below"} the {minimum}% minimum.
+      </p>
+    </div>
+    <p>Compare 60% with 70%. The same six riders keep their route at 60% and lose it at 70%. A coding tool could show this example next to the line that enforces the rule.</p>
+  </section>
 }
 
 function CaseStudy({item,standalone=false}) {
@@ -252,6 +285,7 @@ function CaseStudy({item,standalone=false}) {
           </figcaption>
         </figure>
         {item.body.map(line=><p key={line}>{line}</p>)}
+        {item.id==="ucd"&&<ShuttleExample/>}
         {item.materials&&<section className="project-materials" aria-label="Project materials">
           {item.materials.map(({image,title,alt,caption,credit,source})=>
             <figure key={image}>
@@ -265,7 +299,7 @@ function CaseStudy({item,standalone=false}) {
               </figcaption>
             </figure>)}
         </section>}
-        <div className="resources">{item.links.map(([s,u])=><External href={u} key={u}>{s}<ArrowUpRight/></External>)}</div>
+        {item.links.length>0&&<div className="resources">{item.links.map(([s,u])=><External href={u} key={u}>{s}<ArrowUpRight/></External>)}</div>}
   </div>
 }
 
@@ -368,11 +402,11 @@ function App(){
   const [hash,update]=useState(location.hash);
   const item=work.find(x=>"#"+x.id===hash);
   useEffect(()=>{
+    const target=document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView({behavior:"instant"});
     if(onProjects)return;
     const changed=()=>update(location.hash);
     window.addEventListener("hashchange",changed);
-    const target=document.getElementById(location.hash.slice(1));
-    target?.scrollIntoView({behavior:"instant"});
     return ()=>window.removeEventListener("hashchange",changed);
   },[]);
   useEffect(()=>{if(!onProjects)document.title=item?item.title+" · "+name:name+" · Automotive HCI";},[item]);

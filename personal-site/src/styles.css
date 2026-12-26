@@ -477,3 +477,20 @@ footer small{margin:0;font-size:12px}
   .project-materials {grid-template-columns:minmax(0,1fr);margin-top:26px}
   .project-materials img {max-width:370px;margin:auto}
 }
+
+/* User-Centered Design pilot */
+.ucd img {object-fit:contain}
+.shuttle-example {border-top:1px solid var(--line);margin-top:26px;padding-top:24px;scroll-margin-top:86px}
+.shuttle-example h3 {font-size:21px;line-height:1.25;letter-spacing:-.024em}
+.shuttle-review {display:grid;grid-template-columns:1fr 1fr;gap:18px 7%;margin:18px 0;background:var(--wash);padding:22px 24px;color:var(--ink);font-size:15px}
+.shuttle-rule label,.shuttle-rule>div {display:flex;justify-content:space-between;gap:4px}
+.shuttle-rule input {width:100%;height:32px;margin:0;accent-color:var(--navy);cursor:pointer}
+.shuttle-rule input:focus-visible {outline:2px solid var(--link);outline-offset:2px}
+.shuttle-rule>div,.shuttle-route small {color:var(--muted);font-size:13px}
+.seat-strip {display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}
+.seat-strip span {background:white;border-radius:3px;border:1px solid #91a5bf;height:19px}
+.seat-strip .filled {border-color:var(--navy);background:var(--navy)}
+.case-main .shuttle-review p[role=status] {margin:0;border-top:1px solid var(--line);padding-top:13px;grid-column:1/-1}
+@media(max-width:690px){
+  .shuttle-review {grid-template-columns:minmax(0,1fr);padding:18px;gap:16px}
+}
