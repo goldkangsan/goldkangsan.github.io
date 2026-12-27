@@ -330,8 +330,12 @@ function Experience(){
 const latest = [...work].sort((a,b)=>parseInt(b.date)-parseInt(a.date));
 
 function ProjectCard({item}) {
+  function rememberPosition(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    history.replaceState({...history.state,projectScroll:window.scrollY},"");
+  }
   return <article className="project-card">
-    <a href={"/project/"+item.id+"/"} target="_blank" rel="noopener" aria-label={item.shortTitle+": "+item.title+" (opens in a new tab)"}>
+    <a href={"/project/"+item.id+"/"} onClick={rememberPosition} aria-label={item.shortTitle+": "+item.title}>
       <header>
         <h3>{item.shortTitle}</h3>
         <span className="category"># {item.type}</span>
@@ -346,7 +350,11 @@ function ProjectCard({item}) {
 }
 
 function Projects({preview=false}){
-  const [kind,setKind]=useState("All");
+  const [kind,setKind]=useState(()=>history.state?.projectFilter ?? "All");
+  function selectKind(value){
+    history.replaceState({...history.state,projectFilter:value},"");
+    setKind(value);
+  }
   const shown=preview ? latest.filter(x=>x.type!=="Research").slice(0,2)
     : latest.filter(x=>kind==="All"||kind===x.type);
   const Heading=preview?"h2":"h1";
@@ -356,7 +364,7 @@ function Projects({preview=false}){
       {preview ? <a href="/projects/">All projects <ArrowRight size={16}/></a> :
         <div className="filter" role="group" aria-label="Filter projects">
           {["All",...new Set(work.map(x=>x.type))].map(k=>
-            <button key={k} onClick={()=>setKind(k)} aria-pressed={kind===k}>{k}</button>)}
+            <button key={k} onClick={()=>selectKind(k)} aria-pressed={kind===k}>{k}</button>)}
         </div>}
     </div>
     <div className="project-grid" aria-live="polite">
@@ -404,8 +412,12 @@ function App(){
   const [hash,update]=useState(location.hash);
   const item=work.find(x=>"#"+x.id===hash);
   useEffect(()=>{
-    const target=document.getElementById(location.hash.slice(1));
-    target?.scrollIntoView({behavior:"instant"});
+    const y=history.state?.projectScroll;
+    if(y!=null && performance.getEntriesByType("navigation")[0]?.type==="back_forward"){
+      window.scrollTo({top:y,behavior:"instant"});
+    }else{
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
+    }
     if(onProjects)return;
     const changed=()=>update(location.hash);
     window.addEventListener("hashchange",changed);
