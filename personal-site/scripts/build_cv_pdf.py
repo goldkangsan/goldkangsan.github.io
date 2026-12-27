@@ -188,7 +188,7 @@ def entry(title_html, date, role=None, bullets=None, after=7, role_lab=None):
     )
     flow = [title_row]
     if role:
-        role_html = safe(role)
+        role_html = safe(role).replace("\n", "<br/>")
         if role_lab:
             label, url = role_lab
             role_html = role_html.replace(safe(label), linked(label, url))
@@ -276,7 +276,7 @@ def build_story():
                 entry(
                     "<b>Korea University</b>, Seoul, Korea",
                     "Mar 2020 - Aug 2026",
-                    "B.S. in Industrial & Management Engineering, Great Honors",
+                    "B.S. in Industrial & Management Engineering\nGraduated with Great Honors",
                     [],
                     after=6,
                 ),

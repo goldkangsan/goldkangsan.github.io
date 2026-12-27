@@ -376,7 +376,7 @@ function CV(){
         Undergraduate research intern · Prof. Sangwon Lee<br/>
         Studied motion sickness in a driving simulator and supported Samsung Electronics’ smart TV usability study.
       </dd></div>
-      <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering, <em>Great Honors</em></dd></div>
+      <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering<br/><em>Graduated with Great Honors</em></dd></div>
     </dl>
     <h3>Scholarships</h3>
     <dl>
