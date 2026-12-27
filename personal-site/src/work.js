@@ -217,6 +217,27 @@ export const work = [
     links:[["Conference slides (PDF excerpt)", "./work/kubig-animation-slides.pdf"],["Code",repos[5]],["Result videos",repos[5]+"/tree/main/results"]]
   },
   {
+    id:"shorts-rocket",
+    shortTitle:"Shorts Rocket",
+    title:"Shorts Rocket: Turning Financial News into YouTube Shorts",
+    venue:b.kubig+" Conference · Space Y", date:"2025", period:"Fall 2025", type:"Computing",
+    role:"YouTube upload integration",
+    intro:"Our four-person team built a tool that turns stock news into short videos. I wrote the YouTube uploader so the team could publish a batch of clips after signing in once.",
+    question:"If one upload fails, how can we tell which videos made it onto YouTube?",
+    body:[
+      "The user chooses a stock ticker and how many articles to cover. The system collects Yahoo Finance articles and turns each one into a four-scene script. Imagen creates a starting frame for each scene, Veo generates the clips and the editor joins them into a 1080 × 1920 MP4.",
+      "I connected the editor to the YouTube Data API using OAuth 2.0. The uploader sends the video with its title, description and tags. It sets the requested visibility and returns the video ID and watch link when YouTube accepts the file.",
+      "For a batch, the uploader records a result for each file and continues after a failed upload. The team can check which videos need another attempt without resending the entire batch."
+    ],
+    figures:[
+      ["rocketFlow","Shorts Rocket workflow from a stock news article to a script, keyframes, clips and a finished vertical video","One stock news article becomes a sequence of scenes and a single vertical video."],
+      ["rocketUpload","YouTube upload flow showing OAuth authorization, video metadata and the returned video ID","My contribution · YouTube authentication, upload settings and results for each file."],
+      ["rocketStory","Four scenes for introducing a story, explaining key data and closing the video","The four scenes introduce the story, explain a key number, add context and close with a prompt for the viewer."],
+      ["rocketEdit","Scene files, editing steps and the assembled portrait video","The editor combines the scene clips and exports a vertical MP4 for YouTube Shorts."]
+    ],
+    links:[["My upload code",repos[9]+"/commit/90aea5f346289c302046594bad7b43595046787b"],["Team repository",repos[9]],["Conference slides (PDF excerpt)", "./work/shorts-rocket/shorts-rocket.pdf"]]
+  },
+  {
     id:"goodreads",
     shortTitle: "Goodreads",
     focus: "Web scraping and data validation",

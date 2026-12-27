@@ -8,7 +8,8 @@
     "https://github.com/goldkangsan/anime-action-scene",
     "https://github.com/goldkangsan/carebridge-prototype",
     "https://github.com/goldkangsan/goldkangsan/tree/main/projects/wrtn-campus-leader",
-    "https://github.com/goldkangsan/goldkangsan/tree/main/projects/field-camp"
+    "https://github.com/goldkangsan/goldkangsan/tree/main/projects/field-camp",
+    "https://github.com/joo-none/shorts_rocket"
   ],
   "sopoongUrl": "https://soconnect.co.kr/",
   "contact": {
@@ -41,6 +42,10 @@
     "truck": "./work/walkthrough.mp4",
     "wrtn": "./work/wrtn.png",
     "persona": "./work/persona.png",
+    "rocketFlow": "./work/shorts-rocket/pipeline.png",
+    "rocketStory": "./work/shorts-rocket/storyboard.png",
+    "rocketEdit": "./work/shorts-rocket/editing.png",
+    "rocketUpload": "./work/shorts-rocket/upload.png",
     "kubig": "./work/kubig-motion.png",
     "kubig2": "./work/kubig-unianimate.png",
     "kubigNoise": "./work/kubig-noise.png",
