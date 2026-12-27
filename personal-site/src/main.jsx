@@ -279,10 +279,10 @@ function CaseStudy({item,standalone=false}) {
         {item.id==="ucd"&&<CodingWorkspace/>}
         {item.body.map(line=><p key={line}>{line}</p>)}
         {item.materials&&<section className={"project-materials "+item.id} aria-label="Project materials">
-          {item.materials.map(({image,title,alt,caption,credit,source})=>
+          {item.materials.map(({image,original,title,alt,caption,credit,source})=>
             <figure key={image}>
               <h3>{title}</h3>
-              <External href={images[image]} aria-label={"Open "+title+" in a new tab"}>
+              <External href={images[original ?? image]} aria-label={"Open "+title+" in a new tab"}>
                 <img src={images[image]} alt={alt} loading="lazy"/>
               </External>
               <figcaption>

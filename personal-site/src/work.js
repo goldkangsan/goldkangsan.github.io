@@ -32,7 +32,7 @@ export const work = [
       "I used those search terms to identify teams to invite. After the written reviews and pitch evaluations, I helped organize the kickoff for the 10 finalists. The final took place in Daejeon on June 10."
     ],
     materials: [
-      {image:"roboticsCall", title:"Call for teams",
+      {image:"roboticsCall", original:"roboticsCallOriginal", title:"Call for teams",
        alt:"2026 K-Robotics Startup Cup recruitment poster with the April 5 deadline and June 10 final.",
        caption:"Applications ran from March 16 to April 5. The call was open to aspiring founders and early-stage robotics companies.",
        credit:"Sopoong Connect · K-Startup (KISED) · KOGL Type 1", source:cupCall},
