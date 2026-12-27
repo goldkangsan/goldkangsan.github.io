@@ -327,7 +327,10 @@ function Experience(){
   </div>
 }
 
-const latest = [...work].sort((a,b)=>parseInt(b.date)-parseInt(a.date));
+const orderedProjects = [...work].sort((a,b)=>{
+  const researchFirst = Number(b.type==="Research") - Number(a.type==="Research");
+  return researchFirst || parseInt(b.date)-parseInt(a.date);
+});
 
 function ProjectCard({item}) {
   function rememberPosition(e){
@@ -355,15 +358,15 @@ function Projects({preview=false}){
     history.replaceState({...history.state,projectFilter:value},"");
     setKind(value);
   }
-  const shown=preview ? latest.filter(x=>x.type!=="Research").slice(0,2)
-    : latest.filter(x=>kind==="All"||kind===x.type);
+  const shown=preview ? orderedProjects.slice(0,2)
+    : orderedProjects.filter(x=>kind==="All"||kind===x.type);
   const Heading=preview?"h2":"h1";
   return <section id="projects" className="gallery">
     <div className="project-head">
       <Heading>Projects</Heading>
       {preview ? <a href="/projects/">All projects <ArrowRight size={16}/></a> :
         <div className="filter" role="group" aria-label="Filter projects">
-          {["All",...new Set(work.map(x=>x.type))].map(k=>
+          {["All",...new Set(orderedProjects.map(x=>x.type))].map(k=>
             <button key={k} onClick={()=>selectKind(k)} aria-pressed={kind===k}>{k}</button>)}
         </div>}
     </div>
