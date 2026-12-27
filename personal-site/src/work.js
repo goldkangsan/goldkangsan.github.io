@@ -198,15 +198,23 @@ export const work = [
   },
   {
     id:"animation",
-    shortTitle: "Character Animation", cover: 1,
-    focus: "Motion transfer and video comparison",
-   title:"Transferring human motion to animated characters",
-    venue:b.kubig+" · Multimodal team",date:"2026",type:"Computing",
-    intro:"Our team compared 2D pose and 3D body guidance by inspecting motion jitter and changes in character appearance across video frames.",
-    question:"Can a character follow a motion clip while keeping its appearance?",
-    body:["We ran three pretrained models using a reference image and a motion sequence. In the examples, Champ showed frame-to-frame jitter, while facial features changed in some longer UniAnimate clips. Inputs differed across demonstrations, limiting comparisons across models."],
-    figures:[["kubig","2D and 3D motion guidance","Pose and body guidance for character animation."],["kubig2","Reference and generated character frames","Appearance over time in a UniAnimate example."]],
-    links:[["Code",repos[5]],["Result videos",repos[5]+"/tree/main/results"]]
+    shortTitle: "Character Animation", cover: 0,
+    role: "Conference presenter",
+    title:"Multimodal Character Animation",
+    venue:b.kubig+" Conference · Multimodal team",date:"2026",type:"Computing",
+    intro:"Our team used Moore, Champ and UniAnimate to transfer a person’s movements to an anime character. I presented examples of jitter and changes in the character’s face over time.",
+    question:"Can an animated character follow a person’s movements and still look like itself?",
+    body:[
+      "Moore follows 2D keypoints. Champ adds a 3D body mesh that describes depth and body shape. In our examples, the Champ character jittered between frames. We used different driving clips, so the comparison cannot isolate the effect of 3D guidance.",
+      "In some longer UniAnimate clips, facial features changed over time. We also tried changing how Champ initialized noise. Jitter persisted in the FreeNoise example. A follow-up comparison would keep the reference image and movement fixed."
+    ],
+    figures:[
+      ["kubig","Moore and Champ outputs for the same character with different driving clips","Moore uses 2D keypoints. Champ adds a 3D mesh to represent body shape and depth."],
+      ["kubig2","UniAnimate reference image, pose sequence and two output frames","UniAnimate · The character’s face changes between the early and late frames."],
+      ["kubigNoise","Champ output frames with independent, repeated and rescheduled noise","Champ · We tested three ways to initialize noise without retraining the model."],
+      ["kubigFindings","KUBIG team summary of model reproduction, limitations and next steps","Limitations · The numerical scores came from published papers. We assessed our own clips visually."]
+    ],
+    links:[["Conference slides (PDF excerpt)", "./work/kubig-animation-slides.pdf"],["Code",repos[5]],["Result videos",repos[5]+"/tree/main/results"]]
   },
   {
     id:"goodreads",
