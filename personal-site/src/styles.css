@@ -524,3 +524,19 @@ footer small{margin:0;font-size:12px}
   .coding-actions button {width:100%}
   .coding-checks th,.coding-checks td {font-size:13px}
 }
+
+/* ESK talk · portrait figures and full-width use-case table */
+.entry:has(.thumb.esk)>div {align-self:center}
+.entry .byline {margin-bottom:8px}
+.byline strong {font-weight:600;color:var(--ink)}
+.thumb.esk,.preview.esk,.plate.esk {background:white}
+.thumb.esk {aspect-ratio:1200 / 1365;align-self:start;outline:none}
+.preview.esk {aspect-ratio:1200 / 1365}
+.preview.esk img {width:100%;max-height:100%;box-shadow:none}
+.plate.esk>img,.study .plate.esk>img {height:auto;max-width:540px}
+.project-materials.esk {display:block}
+.project-materials.esk img {max-width:100%;box-shadow:none}
+.event-details a+a {margin-left:14px}
+@media(max-width:610px){
+  .thumb.esk {width:min(100%,275px);margin:auto}
+}

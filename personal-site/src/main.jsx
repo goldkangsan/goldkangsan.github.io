@@ -16,6 +16,7 @@ const study = work.find(item=>route==="/project/"+item.id);
 const gallery = route==="/projects";
 const onProjects = gallery || Boolean(study);
 const name = brand.first;
+const talk = work.find(item=>item.id==="esk");
 const nav = {about:"About",research:"Research",projects:"Projects",cv:"CV"};
 const idsqDates = "Jan 2024 – Jul 2024";
 const experience = [
@@ -127,7 +128,8 @@ function News({expanded,onExpand}) {
           <b>{conference.title}</b>
           <div lang="ko">{conference.korean}</div>
           <p>{name} and {conference.coauthor} · Oral presentation · Session {conference.session}</p>
-          <p>We surveyed 30 drivers who had spoken to an AI assistant while driving. We asked what they used it for, when it fell short and what they wished it could do.</p>
+          <p>{talk.intro}</p>
+          <a href="/project/esk/">Study figures and tables <ArrowRight size={13}/></a>
           <External href={conference.url}>Ergonomics Society of Korea · Fall Conference <ArrowUpRight size={13}/></External>
         </div>
       </div>
@@ -159,7 +161,7 @@ function Intro(){
     </div>
     <Portrait className="mobile-portrait"/>
     <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#idsq" className="institution ku">Korea University</a>, where I studied motion sickness as an undergraduate research intern at <External href={labs.idsq} className="institution idsq">IDSQ Lab</External>. As a research intern at <span className="institution kaist">KAIST’s</span> <External href={labs.ic} className="institution ic">ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
-    <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="#news" onClick={()=>setExpanded(true)}>how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
+    <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="/project/esk/">how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
     <ul className="topics"><li>Automotive HCI</li><li>Motion sickness</li><li>Human factors</li><li>Human–AI interaction</li></ul>
     <p className="extra">I also design maps. Try finding a <a href="./demos/library/index.html">library seat</a> 📚 or checking the schedule for a <a href="./demos/delivery/index.html">food truck</a> 🌮.</p>
     <News expanded={expanded} onExpand={setExpanded}/>
@@ -194,10 +196,10 @@ function Cover({item,figure=0}) {
     : <img src={images[id]} alt={alt} loading="lazy"/>;
 }
 
-function Thumbnail({item}) {
+function Thumbnail({item,href}) {
   const [id,alt]=item.figures[0];
   if(id==="carla")return <Clip src={images[id]} alt={alt}/>;
-  return <a href={'#'+item.id} className={'thumb '+item.id} aria-label={"View "+item.title}>
+  return <a href={href} className={'thumb '+item.id} aria-label={"View "+item.title}>
     <Cover item={item}/>
   </a>
 }
@@ -208,15 +210,24 @@ function Venue({item}) {
     : item.venue;
 }
 
+function Byline({authors}){
+  return <p className="byline">{authors.map((author,idx)=>
+    <React.Fragment key={author}>{idx>0&&", "}{author===name?<strong>{author}</strong>:author}</React.Fragment>
+  )}</p>
+}
+
 function Work({item}){
+  const href=item.authors ? "/project/"+item.id+"/" : "#"+item.id;
   return <article className="entry">
-    <Thumbnail item={item}/>
+    <Thumbnail item={item} href={href}/>
     <div>
       <div className="venue"><Venue item={item}/> <span>·</span> {item.date}</div>
-      <h3><a href={"#"+item.id}>{item.title}</a></h3>
+      <h3><a href={href}>{item.title}</a></h3>
+      {item.authors&&<Byline authors={item.authors}/>}
       <p>{item.intro}</p>
-      <div className="resources"><a className="open-study" href={"#"+item.id}>{item.action || "View project"} <ArrowRight/></a>
-        {item.links.length>0&&<External href={item.links[0][1]}>{item.links[0][0]} <ArrowUpRight/></External>}
+      <div className="resources"><a className="open-study" href={href}>{item.action || "View project"} <ArrowRight/></a>
+        {item.links.slice(0,item.authors ? 3 : 1).map(([label,url])=>
+          <External href={url} key={url}>{label} <ArrowUpRight/></External>)}
         {item.example&&<a href={`/project/${item.id}/#example`}>{item.example} <ArrowRight/></a>}
       </div>
     </div>
@@ -242,12 +253,13 @@ function CaseStudy({item,standalone=false}) {
         {standalone ? <>
           <h1>{item.title}</h1>
           <dl className="study-meta">
-            <div><dt>Affiliation</dt><dd><Venue item={item}/></dd></div>
-            <div><dt>{item.role?"Role":"Focus"}</dt><dd>{item.role || item.focus}</dd></div>
+            <div><dt>{item.authors?"Venue":"Affiliation"}</dt><dd><Venue item={item}/></dd></div>
+            <div><dt>{item.authors?"Format":item.role?"Role":"Focus"}</dt><dd>{item.role || item.focus}</dd></div>
             <div><dt>Period</dt><dd>{item.period || item.date}</dd></div>
           </dl>
           <p>{item.intro}</p>
         </> : <h2 id="project-title">{item.title}</h2>}
+        {item.authors&&<Byline authors={item.authors}/>}
         <p className="question">{item.question}</p>
         <figure>
           <div className={"plate "+item.id}>{src.endsWith(".gif") ? <Clip key={src} src={src} alt={alt}/> : <img src={src} alt={alt}/>}</div>
@@ -259,7 +271,7 @@ function CaseStudy({item,standalone=false}) {
         </figure>
         {item.id==="ucd"&&<CodingWorkspace/>}
         {item.body.map(line=><p key={line}>{line}</p>)}
-        {item.materials&&<section className="project-materials" aria-label="Project materials">
+        {item.materials&&<section className={"project-materials "+item.id} aria-label="Project materials">
           {item.materials.map(({image,title,alt,caption,credit,source})=>
             <figure key={image}>
               <h3>{title}</h3>
@@ -351,7 +363,7 @@ function Projects({preview=false}){
 function CV(){
   return <section id="cv"><div className="project-head"><h2>Curriculum vitae</h2>
     <External className="cvfile" href={contact.cv}><FileText size={16}/> CV (PDF) <ArrowUpRight size={15}/></External></div>
-    <div className="cv-oral"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b>{conference.title}</b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
+    <div className="cv-oral"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b><a href="/project/esk/">{conference.title}</a></b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
     <dl>
       <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External></dd></div>
       <div><dt>{sopoong.dates}</dt><dd><b><External href={sopoong.url}>{sopoong.company}</External></b><br/>

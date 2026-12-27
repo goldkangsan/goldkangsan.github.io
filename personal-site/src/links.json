@@ -18,6 +18,10 @@
     "cv": "./cv/kangsan-keum-cv.pdf"
   },
   "images": {
+    "eskTaxonomy": "./work/esk-taxonomy.png",
+    "eskExamples": "./work/esk-examples.png",
+    "eskDrivers": "./work/esk-drivers.png",
+    "eskRequests": "./work/esk-requests.png",
     "ucdWorkspace": "./work/ucd-workspace.png",
     "ucdShuttle": "./work/ucd-shuttle.png",
     "roboticsScouting": "./work/robotics-cup/scouting.jpg",

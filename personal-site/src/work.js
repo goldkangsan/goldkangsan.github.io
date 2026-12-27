@@ -1,3 +1,4 @@
+import conference from "./conference.json" with {type:"json"};
 import links from "./links.json" with {type:"json"};
 
 const { study: repos, brand: b, demo, labName, labs, ride }=links;
@@ -45,6 +46,36 @@ export const work = [
        credit:"June 19, 2026 · Slide 9, excerpt in Korean"}
     ],
     links: [["Call for applications", cupCall],["Finals preview", "https://zdnet.co.kr/view/?no=20260605082447"]]
+  },
+  {
+    id: "esk",
+    shortTitle: "In-car voice assistants",
+    title: conference.title,
+    authors: [b.first, conference.coauthor],
+    venue: "ESK Fall Conference", venueUrl: conference.url,
+    date: conference.date.slice(0,4), type: "Research",
+    role: "Oral presentation · Session "+conference.session,
+    period: "Nov 20, 2026",
+    intro: "Twenty-six drivers recalled 162 requests to in-car voice assistants. Navigation and place search accounted for 53 requests, followed by vehicle control with 45.",
+    question: "What do drivers ask their cars to do?",
+    figures: [
+      ["eskTaxonomy", "Six categories of voice requests. Navigation and place search accounted for 53, vehicle control 45, information 25, music 18, communication and services 13, and conversation and learning 8.", "We grouped 162 requests by purpose. The numbers count requests, and each request appears once."],
+      ["eskExamples", "Examples for nine subtypes, including finding a toll-free route, finding a charger within range and switching on the seat heater.", "Examples paraphrased in English from drivers’ recollections. Of 53 navigation and place requests, 30 concerned routes and 23 concerned places."]
+    ],
+    body: [
+      "In an online survey, we asked drivers to recall what they asked a built-in voice assistant to do, how they judged the outcome and what they did next.",
+      "One driver asked for public parking and got a list of nearby lots. The driver considered the search complete, even though they used a phone to check parking fees and lot sizes.",
+      "Nine drivers described 18 cases in which they checked information or took an extra step themselves. Five of those drivers counted 10 of the 18 tasks as complete. They reported difficulties with all 10.",
+      "A follow-up question could distinguish finding options from choosing one. Could the driver pick a parking lot using just the information the car provided?"
+    ],
+    materials: [
+      {image:"eskRequests",title:"Requests and drivers by task",
+       alt:"Of 26 drivers, 24 asked about routes or places and 22 used voice control for vehicle features. The table lists example requests and counts for each subtype.",
+       caption:"Each driver counts once per row and can appear in several rows. For example, 24 drivers made the 53 navigation and place requests.",
+       credit:"Table 2 · Study 1"}
+    ],
+    action: "View study",
+    links: [["Task examples",links.images.eskExamples],["Participants",links.images.eskDrivers],["Task counts",links.images.eskRequests],["Conference",conference.url]]
   },
   {
     id: "ucd",
