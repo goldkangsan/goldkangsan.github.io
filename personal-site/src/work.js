@@ -217,6 +217,27 @@ export const work = [
     links:[["Conference slides (PDF excerpt)", "./work/kubig-animation-slides.pdf"],["Code",repos[5]],["Result videos",repos[5]+"/tree/main/results"]]
   },
   {
+    id:"stock-forecasting",
+    shortTitle:"Stock Price Forecasting",
+    title:"Stock Price Forecasting with Financial News and Trading Volume",
+    venue:b.kubig+" Contest · Deep Learning team", date:"2026", period:"Feb 2026", type:"Computing",
+    role:"Time-series data pipeline and CNN integration",
+    intro:"Weighting financial news by trading volume improved our stock price forecasts for TSMC in five of six tests. For Walmart, it raised the error in all six.",
+    question:"Should a positive news story count more when trading volume spikes?",
+    body:[
+      "Our team aligned financial news with daily stock prices for five companies in the FNSPID dataset. We averaged sentiment scores by day and increased their weight when trading volume exceeded its recent average. We tested two lookback windows and three weighting strengths.",
+      "I wrote a shared Python data loader that sorted records by date, split training and test periods before creating windows, and normalized selected inputs. I connected it to the CNN training script and documented the comparison with the original sentiment scores.",
+      "We trained on the first 85% of each series and tested on the remaining 15%. With a 20-day window and a weight of 0.3, test R² rose from 0.516 to 0.667 for TSMC and fell from 0.351 to −0.311 for Walmart. The same weighting rule helped one stock and hurt the other."
+    ],
+    figures:[
+      ["stockCnn","Changes in CNN test R² for five stocks across six sentiment weighting settings","Each cell shows the change in R² from the original CNN. Positive values indicate a better fit on the test period."],
+      ["stockNews","News sentiment centered at zero and weighted by a rolling measure of trading volume","We centered the sentiment score at zero and used the stock’s recent trading volume to adjust its weight."],
+      ["stockSetup","Experiment setup with five stocks, a chronological split and six combinations of window length and sensitivity","We tested 10- and 20-day windows. For each window we tried weights of 0.1, 0.3 and 0.6."],
+      ["stockModels","Comparison of RNN, LSTM and GRU scores on five stocks","The team also compared recurrent models. LSTM had the highest reported R² for TSMC and AMD across these three models."]
+    ],
+    links:[["Contest slides (PDF excerpt)", "./work/stock-forecasting/stock-forecasting.pdf"],["My code",repos[10]],["Team repository",repos[11]]]
+  },
+  {
     id:"shorts-rocket",
     shortTitle:"Shorts Rocket",
     title:"Shorts Rocket: Turning Financial News into YouTube Shorts",
