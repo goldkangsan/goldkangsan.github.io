@@ -336,11 +336,11 @@ def build_story():
             "Selected Research & Projects",
             [
                 entry(
-                    f"<b>{linked('AI Coding Agents and Code Understanding', 'https://goldkangsan.github.io/project/ucd/')}</b>",
+                    f"<b>{linked('Coding with AI: A Browser-Based Workspace', 'https://goldkangsan.github.io/project/ucd/')}</b>",
                     "Fall 2026",
                     "User-Centered Design, Seoul National University · Team pilot",
                     [
-                        "Compared agent chats, code and written explanations for five participants who built a shuttle service with subagent calls enabled or blocked.",
+                        "Piloted a VS Code workspace with Claude Code, tested both subagent settings and traced coding decisions across five sessions.",
                     ],
                     after=7,
                 ),

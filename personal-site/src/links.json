@@ -18,6 +18,7 @@
     "cv": "./cv/kangsan-keum-cv.pdf"
   },
   "images": {
+    "ucdWorkspace": "./work/ucd-workspace.png",
     "ucdShuttle": "./work/ucd-shuttle.png",
     "roboticsScouting": "./work/robotics-cup/scouting.jpg",
     "roboticsKickoff": "./work/robotics-cup/kickoff.jpg",

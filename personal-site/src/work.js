@@ -48,24 +48,25 @@ export const work = [
   },
   {
     id: "ucd",
-    shortTitle: "UCD · AI coding agents",
+    shortTitle: "UCD · Coding workspace",
     focus: "Human–AI interaction",
-    title: "Can users explain what their coding agent built?",
+    role: "Pilot testing, session analysis and writing",
+    title: "A coding workspace for studying AI delegation",
     venue: "Seoul National University · User-Centered Design (UCD)", date: "2026", type: "Research",
-    intro: "Five people built shuttle apps with Claude Code. All five apps passed 27 tests, yet one user’s explanation missed a rule they had helped shape.",
-    question: "When a coding agent can delegate work to subagents, which decisions does the user still get to make?",
+    intro: "Our team set up VS Code in the browser so participants could build a shuttle service with Claude Code. I piloted the task with delegation to subagents both enabled and blocked.",
+    question: "When the app passes every test, can the person who built it explain the rules?",
     figures: [
-      ["ucdShuttle", "Example employee and administrator screens for looking up a shuttle assignment and recalculating routes.", "The shuttle task · Employee and administrator views from our course report, Figure 3."]
+      ["ucdWorkspace", "VS Code in a browser with the project files, TASK.md and the integrated terminal, followed by the Claude Code launch screen.", "The coding workspace · Participants read TASK.md and launched Claude Code in the terminal. Course report, Figure 2."],
+      ["ucdShuttle", "Employee and administrator views for looking up an assigned stop and recalculating shuttle routes.", "The resulting app · An example submission from our course report, Figure 3."]
     ],
     body: [
-      "In this team pilot, each participant had up to 60 minutes to build a shuttle service for employees. Claude Code could delegate work to subagents in two sessions. We blocked those calls in the other three. Afterward, they answered four questions with the code and interface in front of them, without access to the agent or chat history.",
-      "I helped analyze the sessions and draft the report. We traced five kinds of implementation decisions across chat logs, submitted code and written explanations.",
-      "Two apps recalculated routes the same way. In one session, the user chose between two options before the agent wrote the code. In the other, the agent reported its choice after implementation. The first user left the follow-up question blank, so their understanding of that choice was unclear.",
-      "Another user asked for a minimum occupancy setting. Their explanation omitted the rule that excluded routes below the minimum. With only five sessions and overlapping scores, we could not tell whether subagent access affected code understanding."
+      "I documented where the instructions needed clarification during pilot testing. In the study, five participants opened TASK.md, started Claude Code in the terminal and had 60 minutes to build the service for 500 fictional employees. Two participants could delegate work to subagents and three could not.",
+      "Each app passed all 27 functional tests. Participants then answered four questions with their code and app available, but without the agent or chat history. I helped analyze the sessions and write the report.",
+      "We traced decisions across chats, code and written answers. One user asked for a minimum occupancy setting but left out what happened to routes below it. Five sessions were too few to tell whether subagent access affected understanding."
     ],
-    example: "Try the shuttle example",
-    links: [],
-    action: "View pilot study"
+    example: "Try the coding demo",
+    links: [["Demo source", "https://github.com/goldkangsan/goldkangsan.github.io/blob/main/personal-site/src/CodingWorkspace.jsx"]],
+    action: "See experiment screens"
   },
   {
     id: "carla",

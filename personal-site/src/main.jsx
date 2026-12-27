@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from "react";
+import CodingWorkspace from "./CodingWorkspace";
 import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
@@ -222,44 +223,13 @@ function Work({item}){
   </article>
 }
 
-function ShuttleExample(){
-  const [minimum,setMinimum]=useState(50);
-  const riders=6;
-  const seats=10;
-  const occupancy=riders/seats*100;
-  const keep=occupancy>=minimum;
-  return <section className="shuttle-example" id="example" aria-labelledby="shuttle-title">
-    <h3 id="shuttle-title">Would this shuttle still run?</h3>
-    <p>We proposed that coding agents let users test a decision against an example when reviewing the code. Try changing the minimum occupancy below. The numbers are illustrative.</p>
-    <div className="shuttle-review">
-      <div className="shuttle-route">
-        <b>{riders} of {seats} seats filled</b>
-        <div className="seat-strip" aria-hidden="true">
-          {Array.from({length:seats},(_,i)=><span key={i} className={i<riders?"filled":undefined}/>)}
-        </div>
-        <small>{occupancy}% occupancy</small>
-      </div>
-      <div className="shuttle-rule">
-        <label htmlFor="minimum-occupancy">Minimum occupancy <b>{minimum}%</b></label>
-        <input id="minimum-occupancy" type="range" min="40" max="80" step="10"
-          value={minimum} aria-valuetext={minimum+" percent"} onChange={e=>setMinimum(e.target.valueAsNumber)}/>
-        <div aria-hidden="true"><span>40%</span><span>80%</span></div>
-      </div>
-      <p role="status">
-        <strong>{keep?"Keep the route.":"Exclude the route."}</strong>{" "}
-        {occupancy}% {occupancy===minimum?"meets":keep?"exceeds":"falls below"} the {minimum}% minimum.
-      </p>
-    </div>
-    <p>Compare 60% with 70%. The same six riders keep their route at 60% and lose it at 70%. A coding tool could show this example next to the line that enforces the rule.</p>
-  </section>
-}
-
 function CaseStudy({item,standalone=false}) {
   const [idx,setIdx]=useState(0);
   const next=(step)=>setIdx(x=>(x+step+item.figures.length)%item.figures.length);
   useEffect(()=>{
     if(item.figures.length<2)return;
     function arrows(e) {
+      if(e.target instanceof HTMLInputElement)return;
       if(e.key==="ArrowLeft")next(-1);
       if(e.key==="ArrowRight")next(1);
     }
@@ -287,8 +257,8 @@ function CaseStudy({item,standalone=false}) {
             <External href={src} aria-label="Open full-size figure in a new tab" title="Open full-size figure"><Maximize2 size={16}/></External>
           </figcaption>
         </figure>
+        {item.id==="ucd"&&<CodingWorkspace/>}
         {item.body.map(line=><p key={line}>{line}</p>)}
-        {item.id==="ucd"&&<ShuttleExample/>}
         {item.materials&&<section className="project-materials" aria-label="Project materials">
           {item.materials.map(({image,title,alt,caption,credit,source})=>
             <figure key={image}>
