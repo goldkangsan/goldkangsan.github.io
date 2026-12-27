@@ -276,7 +276,7 @@ def build_story():
                 entry(
                     "<b>Korea University</b>, Seoul, Korea",
                     "Mar 2020 - Aug 2026",
-                    "B.S. in Industrial & Management Engineering",
+                    "B.S. in Industrial & Management Engineering, Great Honors",
                     [],
                     after=6,
                 ),

@@ -134,7 +134,7 @@ function News({expanded,onExpand}) {
         </div>
       </div>
       <div><time dateTime="2026-09">Sep 2026</time><span>Started my master’s at Seoul National University. <span aria-hidden="true">🌱</span></span></div>
-      <div><time dateTime="2026-08">Aug 2026</time><span>Graduated from Korea University. <span aria-hidden="true">🎓</span></span></div>
+      <div><time dateTime="2026-08">Aug 2026</time><span>Graduated with Great Honors from Korea University. <span aria-hidden="true">🎓</span></span></div>
       <div><time dateTime="2026-02">Feb 2026</time><span>Completed my research internship at KAIST <External href={labs.ic}>ICLab</External>. <span aria-hidden="true">🚗</span></span></div>
       <div><time dateTime="2023-08">Aug 2023</time><span>Our team received an Excellence Award at <a href="#field">FIELD CAMP</a>. <span aria-hidden="true">🏆</span></span></div>
     </div>
@@ -376,7 +376,7 @@ function CV(){
         Undergraduate research intern · Prof. Sangwon Lee<br/>
         Studied motion sickness in a driving simulator and supported Samsung Electronics’ smart TV usability study.
       </dd></div>
-      <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering</dd></div>
+      <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering, <em>Great Honors</em></dd></div>
     </dl>
     <h3>Scholarships</h3>
     <dl>
