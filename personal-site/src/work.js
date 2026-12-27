@@ -25,7 +25,7 @@ export const work = [
     intro: "At Sopoong Connect, I scouted robotics startups and helped review applications and pitches. Of 69 teams that applied, 10 advanced to the final.",
     question: "What would you search for besides “robotics”?",
     figures: [
-      ["roboticsKickoff", "Startup teams and organizers gathered in front of the KAIST stage at kickoff.", "Kickoff at KAIST · Photo from my internship presentation, slide 9."]
+      ["roboticsKickoff", "Startup teams and organizers gathered in front of the KAIST stage at kickoff.", "Kickoff at KAIST"]
     ],
     body: [
       "A company building warehouse robots might advertise faster order picking. I classified robotics and physical AI technologies by function so I could search for the capabilities behind the product, from object detection to navigation.",
@@ -37,13 +37,11 @@ export const work = [
        caption:"Applications ran from March 16 to April 5. The call was open to aspiring founders and early-stage robotics companies.",
        credit:"Sopoong Connect · K-Startup (KISED) · KOGL Type 1", source:cupCall},
       {image:"roboticsScouting", title:"How I searched for teams",
-       alt:"피지컬 AI 산업 키워드 리서치 장표. 인식, 제어, 하드웨어 등 기술 분류별로 한영 검색어와 참고 문헌을 나눈 표.",
-       caption:"I paired Korean and English search terms with references. For example, I listed object detection under computer vision and SLAM (simultaneous localization and mapping) under localization.",
-       credit:"My scouting worksheet · Internship presentation, slide 9"},
+       alt:"인식, 제어, 하드웨어 등 기술 분류별로 한영 검색어와 참고 문헌을 나눈 표.",
+       caption:"I paired Korean and English search terms with references. For example, I listed object detection under computer vision and SLAM (simultaneous localization and mapping) under localization."},
       {image:"roboticsReflection", title:"Internship retrospective",
-       alt:"회고 9쪽 발췌. 프로그램의 시작과 끝을 모두 경험하며 여러 기관의 소통과 분야별 생태계를 이해하는 기획의 중요성을 배웠다.",
-       caption:"I joined as an engineering student interested in robotics. Looking back, I wrote about the time it took to coordinate the different organizations and the value of understanding the industry before planning recruitment.",
-       credit:"June 19, 2026 · Slide 9, excerpt in Korean"}
+       alt:"프로그램의 시작과 끝을 모두 경험하며 여러 기관의 소통과 분야별 생태계를 이해하는 기획의 중요성을 배웠다.",
+       caption:"I joined as an engineering student interested in robotics. Looking back, I wrote about the time it took to coordinate the different organizations and the value of understanding the industry before planning recruitment."}
     ],
     links: [["Call for applications", cupCall],["Finals preview", "https://zdnet.co.kr/view/?no=20260605082447"]]
   },
@@ -182,7 +180,7 @@ export const work = [
     question:"What is the cost of keeping an extra period of demand in reserve?",
     body:["Our team compared two reorder points, 44 and 51 units, for Saudi crude. We held average lead time fixed while changing shipping variability, oil prices and storage costs to reflect prewar and wartime conditions.",
     "I reran the two policies 1,000 times per condition. Ordering earlier raised mean costs by 3.8% in the prewar scenario and lowered them by 2.1% in the wartime scenario. The replay accounts for deliveries that arrive together in one period."],
-    figures:[["field","Shortage risk before and after the supply disruption","New simulation · 4,000 runs across two policies and two scenarios."],["original","Original cost example from the competition","Team presentation · slide 35, August 2023."]],
+    figures:[["field","Shortage risk before and after the supply disruption","New simulation · 4,000 runs across two policies and two scenarios."],["original","Original cost example from the competition","Inventory cost example from FIELD CAMP · August 2023"]],
     links:[["Python & results",repos[8]],["10 slides",repos[8]+"/slides"]]
   },
   {
@@ -195,7 +193,7 @@ export const work = [
     question:"At midnight, where should you leave a taxi to catch the last bus home?",
     body:["I presented our team’s model for selecting a route and boarding and exit stops. We combined taxi fares, bus times and walking time, subject to a maximum taxi fare and a walking limit.",
     `In the route ${b.route} example, the two options reached the destination at ${b.start} and ${b.end}. Both allowed two minutes to transfer. A three-minute delay in finding a taxi would have missed the bus.`],
-    figures:[["chart","Timeline comparing two stops","Recalculated from the 2024 stop data, including the two-minute wait."],["bus","Competition results for two routes","Team presentation · slide 10."]],
+    figures:[["chart","Timeline comparing two stops","Recalculated from the 2024 stop data, including the two-minute wait."],["bus","Competition results for two routes","Travel time and fare for the two routes."]],
     links:[["Model & data",repos[1]],["12 slides",repos[1]+"/tree/main/docs/slides"]]
   },
   {

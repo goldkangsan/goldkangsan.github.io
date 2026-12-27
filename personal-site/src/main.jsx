@@ -287,7 +287,7 @@ function CaseStudy({item,standalone=false}) {
               </External>
               <figcaption>
                 {caption}
-                <small>{source ? <External href={source}>{credit}</External> : credit}</small>
+                {credit&&<small>{source ? <External href={source}>{credit}</External> : credit}</small>}
               </figcaption>
             </figure>)}
         </section>}
