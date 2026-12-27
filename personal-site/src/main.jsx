@@ -177,21 +177,18 @@ function Intro(){
 
 
 function Clip({src,alt}){
-  const still=useRef(null);
-  const animated=useRef(null);
-  const [playing,change]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  function freeze(){
-    const frame=still.current;
-    const img=animated.current;
-    if(!img?.naturalWidth||!frame)return;
-    frame.width=img.naturalWidth;
-    frame.height=img.naturalHeight;
-    frame.getContext("2d").drawImage(img,0,0);
+  const player=useRef(null);
+  const [playing,change]=useState(false);
+  const autoPlay=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function toggle(){
+    const video=player.current;
+    if(video.paused) video.play().catch(()=>change(false));
+    else video.pause();
   }
   return <div className="clip">
-    <img src={src} alt={alt} ref={animated} onLoad={freeze} className={playing?"":"paused"}/>
-    <canvas aria-hidden="true" ref={still} hidden={playing}/>
-    <button type="button" className="motion" aria-label={playing?"Pause simulation":"Play simulation"} onClick={()=>{if(playing)freeze();change(!playing)}}>{playing?<Pause size={13}/>:<Play size={13}/>}</button>
+    <video src={src} aria-label={alt} ref={player} autoPlay={autoPlay} muted loop playsInline preload="metadata"
+      onPlay={()=>change(true)} onPause={()=>change(false)}/>
+    <button type="button" className="motion" aria-label={playing?"Pause simulation":"Play simulation"} onClick={toggle}>{playing?<Pause size={13}/>:<Play size={13}/>}</button>
   </div>
 }
 
@@ -269,7 +266,7 @@ function CaseStudy({item,standalone=false}) {
         {item.authors&&<Byline authors={item.authors}/>}
         <p className="question">{item.question}</p>
         <figure>
-          <div className={"plate "+item.id}>{src.endsWith(".gif") ? <Clip key={src} src={src} alt={alt}/> : <img src={src} alt={alt}/>}</div>
+          <div className={"plate "+item.id}>{src.endsWith(".mp4") ? <Clip key={src} src={src} alt={alt}/> : <img src={src} alt={alt}/>}</div>
           <figcaption aria-live="polite">
             {item.figures.length>1&&<div className="controls"><button type="button" onClick={()=>next(-1)} aria-label="Previous figure"><ChevronLeft/></button>{idx+1} / {item.figures.length}<button type="button" onClick={()=>next(1)} aria-label="Next figure"><ChevronRight/></button></div>}
             <span>{caption}</span>

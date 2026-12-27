@@ -24,7 +24,7 @@ button {background:none;border:0;font:inherit;letter-spacing:inherit;color:inher
 a:hover,button:hover,summary:hover {color:#143769;text-decoration:underline}
 
 b,strong {font-weight:600;color:var(--ink)}
-img,canvas {display:block;max-width:100%}
+img,video {display:block;max-width:100%}
 [hidden] {display:none}
 svg {flex-shrink:0;vertical-align:middle}
 .skip {position:absolute;left:10px;top:-75px;padding:7px;background:#fff;z-index:6}
@@ -72,10 +72,10 @@ h3 a {color:inherit;text-decoration:none}
   background:var(--wash);aspect-ratio:16/9;
 }
 .thumb {gap:3%;outline:1px solid #132c4510;outline-offset:-1px}
-.thumb img,.clip img,canvas {height:100%;width:100%;object-fit:contain}
+.thumb img,.clip video {height:100%;width:100%;object-fit:contain}
 .thumb img {transition:transform .2s ease}
 .thumb:hover img {transform:scale(1.035)}
-.care img,.animation img,.clip img,.clip canvas {object-fit:cover}
+.care img,.animation img,.clip video {object-fit:cover}
 .thumb.library {background:#e7f0ef;gap:6%}
 .thumb.library img {height:90%;width:auto;object-fit:contain;box-shadow:0 1px 4px #14434329}
 .delivery {background:#eef2f9}
@@ -87,7 +87,6 @@ h3 a {color:inherit;text-decoration:none}
 }
 .motion:hover {background:var(--link);color:white}
 .motion:focus-visible {outline-offset:-3px;outline-color:white}
-.paused {position:absolute;visibility:hidden}
 .experience {margin-top:36px}
 .experience h3,#cv h3 {font-size:13px;margin-bottom:15px;letter-spacing:.045em}
 #cv h3 {margin-top:24px;text-transform:uppercase}
@@ -122,7 +121,7 @@ dialog::backdrop {background:rgba(12,28,55,.54)}
 .case-main .question {font-size:18px;line-height:1.4;margin:12px 0 22px;letter-spacing:-.026em;color:var(--link)}
 .plate {width:100%;display:grid;place-items:center;background:#f4f7f8;overflow:hidden}
 .plate>img,.plate .clip {width:100%;height:clamp(240px,43dvh,446px);object-fit:contain}
-.plate .clip img,.plate .clip canvas {object-fit:contain}
+.plate .clip video {object-fit:contain}
 figcaption {display:flex;align-items:center;gap:12px;line-height:1.4;font-size:12.5px;color:#56656b;margin-top:8px}
 figcaption>a {margin-left:auto}
 .controls {display:flex;align-items:center;white-space:nowrap}
