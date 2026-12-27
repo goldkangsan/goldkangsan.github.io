@@ -355,13 +355,13 @@ def build_story():
                     after=8,
                 ),
                 entry(
-                    f"<b>Samsung Electronics / {linked('IDSQ Lab', labs['idsq'])} Project</b>, Korea University",
+                    f"<b>Korea University · {linked('IDSQ Lab', labs['idsq'])}</b>, Seoul, Korea",
                     "Jan 2024 - Jul 2024",
-                    "Undergraduate researcher; Advisor: Prof. Sangwon Lee",
+                    "Undergraduate research intern; Advisor: Prof. Sangwon Lee",
                     [
-                        "Supported Smart TV usability tests and semi-structured interviews with 20 participants in 90-minute sessions.",
-                        "Organized observations, interview notes, and task feedback into comparison-ready summaries for interface improvement.",
-                        "Connected task-based UX factors, SUS-style evaluation, eye-tracking preprocessing, and quantitative satisfaction-modeling logic.",
+                        "Studied how driving skill, speed and vehicle height relate to motion sickness using a driving simulator and symptom questionnaires.",
+                        "Supported smart TV usability tests and interviews for Samsung Electronics. Organized task observations and preprocessed eye-tracking data.",
+                        "Examined how chatbots use conversation history to personalize replies across sessions.",
                     ],
                     after=2,
                 ),

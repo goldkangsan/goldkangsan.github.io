@@ -16,11 +16,14 @@ const gallery = route==="/projects";
 const onProjects = gallery || Boolean(study);
 const name = brand.first;
 const nav = {about:"About",research:"Research",projects:"Projects",cv:"CV"};
+const idsqDates = "Jan 2024 – Jul 2024";
 const experience = [
   ["Seoul National University", "Passenger comfort", <External href={labs.let}>LET Lab</External>, "I help design studies of how visual and auditory cues affect motion sickness while passengers read or use a display. I compare when to present a cue and how to measure discomfort during the ride."],
   [sopoong.company, sopoong.program, <b>{sopoong.role} · {sopoong.dates}</b>,
-    "I built a taxonomy of robotics and physical AI technologies to identify startups to invite. I helped review applications and pitches from a pool of 69 teams, then supported the kickoff for the 10 finalists."],
-  ["Korea University", "Smart TV usability", <External href={labs.idsq}>ID Square Lab</External>, "I supported task-based usability tests and interviews, summarized where people struggled with the remote, and preprocessed eye-tracking records for comparison across tasks."],
+    "I built a taxonomy of robotics and physical AI technologies to identify startups to invite. I helped review applications and pitches from a pool of 69 teams, then supported the kickoff for the 10 finalists.", "sopoong"],
+  ["Korea University", "IDSQ Lab · Undergraduate research intern",
+    <External href={labs.idsq}>Interaction Design and Development Lab</External>,
+    "I used a driving simulator and symptom questionnaires to study how driving skill, speed and vehicle height relate to motion sickness. For a Samsung Electronics project, I helped run smart TV usability tests and interviews and prepared eye-tracking data for analysis.", "idsq"],
   ["Cal State LA", "Motion sickness in virtual reality", <External href={labs.experience}>Experience Lab</External>, "During my exchange year, I studied how movement in a head-mounted display can affect discomfort."]
 ];
 const socials = [["Email", Mail, contact.email],["GitHub", Github,contact.github],["LinkedIn", Linkedin,contact.linkedin],["CV", FileText,contact.cv]];
@@ -154,7 +157,7 @@ function Intro(){
       </a>
     </div>
     <Portrait className="mobile-portrait"/>
-    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#library" className="institution ku">Korea University</a>, where I studied smart TV usability with <External href={labs.idsq} className="institution idsq">ID Square Lab</External>. As a research intern at <span className="institution kaist">KAIST’s</span> <External href={labs.ic} className="institution ic">ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
+    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#idsq" className="institution ku">Korea University</a>, where I studied motion sickness as an undergraduate research intern at <External href={labs.idsq} className="institution idsq">IDSQ Lab</External>. As a research intern at <span className="institution kaist">KAIST’s</span> <External href={labs.ic} className="institution ic">ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
     <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="#news" onClick={()=>setExpanded(true)}>how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
     <ul className="topics"><li>Automotive HCI</li><li>Motion sickness</li><li>Human factors</li><li>Human–AI interaction</li></ul>
     <p className="extra">I also design maps. Try finding a <a href="./demos/library/index.html">library seat</a> 📚 or checking the schedule for a <a href="./demos/delivery/index.html">food truck</a> 🌮.</p>
@@ -321,13 +324,15 @@ function Detail({item,close}) {
 
 function Experience(){
   return <div className="experience"><h3>Lab &amp; industry work</h3>
-    {experience.map(([organization,topic,affiliation,detail])=>{
-      const isSopoong = organization===sopoong.company;
-      return <details key={organization} id={isSopoong?"sopoong":undefined} open={isSopoong}>
+    {experience.map(([organization,topic,affiliation,detail,anchor])=>{
+      const isSopoong = anchor==="sopoong";
+      return <details key={organization} id={anchor} open={Boolean(anchor)}>
         <summary>
-          <span>{isSopoong?<External href={sopoong.url}>{organization}</External>:organization}</span>
+          <span>{isSopoong?<External href={sopoong.url}>{organization}</External>:organization}
+            {anchor==="idsq"&&<><br/>{idsqDates}</>}
+          </span>
           <b>{topic}</b><ChevronRight size={16}/></summary>
-        <p>{affiliation}{isSopoong?<br/>:" · "}{detail}
+        <p>{affiliation}{anchor?<br/>:" · "}{detail}
           {isSopoong&&<>{" "}<a href={`/project/${sopoong.id}/`}>View project <ArrowUpRight size={14}/></a></>}
         </p>
       </details>
@@ -385,6 +390,10 @@ function CV(){
       </dd></div>
       <div><dt>Jul 2025 – Feb 2026</dt><dd><b>KAIST</b><br/>Undergraduate research intern · <External href={labs.ic}>ICLab</External></dd></div>
       <div><dt>Aug 2024 – May 2025</dt><dd><b>Cal State LA</b><br/>Exchange student · Industrial Technology · <External href={labs.experience}>Experience Lab</External></dd></div>
+      <div><dt>{idsqDates}</dt><dd><b>Korea University · <External href={labs.idsq}>IDSQ Lab</External></b><br/>
+        Undergraduate research intern · Prof. Sangwon Lee<br/>
+        Studied motion sickness in a driving simulator and supported Samsung Electronics’ smart TV usability study.
+      </dd></div>
       <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering</dd></div>
     </dl>
     <h3>Scholarships</h3>
