@@ -345,13 +345,14 @@ def build_story():
                     after=7,
                 ),
                 entry(
-                    f"<b>Hyundai Mobis / SNU {linked('LET Lab', labs['let'])} Project</b>, Seoul, Korea",
+                    "<b>UI/UX Development for Motion Sickness Reduction</b>",
                     "2026 - Present",
-                    "Research proposal and study-design support",
+                    "SNU LET Lab · Hyundai Mobis and Hyundai Motor Company",
                     [
-                        "Helped design a study of motion sickness during in-vehicle screen use.",
-                        "Compared visual and auditory motion cues and selected measures of discomfort. ",
+                        "Helped prepare the research proposal and design a study of in-car screen use.",
+                        "Compared visual and auditory cues and selected measures of discomfort.",
                     ],
+                    role_lab=("LET Lab", labs["let"]),
                     after=8,
                 ),
                 entry(
@@ -386,7 +387,7 @@ def build_story():
                     after=8,
                 ),
                 entry(
-                    f"<b>California State University, Los Angeles {linked('Experience Lab', labs['experience'])}</b>, Los Angeles, CA",
+                    f"<b>Cal State LA · {linked('Experience Lab', labs['experience'])}</b>, Los Angeles, CA",
                     "Aug 2024 - May 2025",
                     "Undergraduate research intern; Advisor: Prof. David Krum",
                     [
@@ -398,7 +399,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 15))
+    story.append(Spacer(1, 13))
 
     story.append(
         section(
@@ -418,7 +419,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 15))
+    story.append(Spacer(1, 13))
 
     story.append(
         section(
@@ -454,12 +455,19 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 15))
+    story.append(Spacer(1, 13))
 
     story.append(
         section(
-            "Scholarships",
+            "Awards & Scholarships",
             [
+                entry(
+                    f"<b>{linked('FIELD CAMP', 'https://goldkangsan.github.io/project/field/')} · Team Excellence Award</b>",
+                    "Aug 2023",
+                    "Crude oil inventory management under supply delays",
+                    after=4,
+                ),
+            ] + [
                 entry(
                     f"<b>{safe(award['title'])}</b>",
                     str(award["year"]),

@@ -19,14 +19,21 @@ const name = brand.first;
 const talk = work.find(item=>item.id==="esk");
 const nav = {about:"About",research:"Research",projects:"Projects",cv:"CV"};
 const idsqDates = "Jan 2024 – Jul 2024";
+const exchangeDates = "Aug 2024 – May 2025";
+const motionProject = "UI/UX Development for Motion Sickness Reduction";
+const industryPartners = "Hyundai Mobis and Hyundai Motor Company";
 const experience = [
-  ["Seoul National University", "Passenger comfort", <External href={labs.let}>LET Lab</External>, "I help design studies of how visual and auditory cues affect motion sickness while passengers read or use a display. I compare when to present a cue and how to measure discomfort during the ride."],
+  ["Seoul National University", motionProject,
+    <><External href={labs.let}>{brand.lab} Lab</External> · Joint project with {industryPartners}<br/><span lang="ko">멀미 저감 UI/UX 개발</span></>,
+    "I help prepare the research proposal and design studies on how to reduce motion sickness while passengers use a screen. I compare visual and auditory cues, consider when passengers should receive them and help choose how to measure discomfort.", "snu-motion"],
   [sopoong.company, sopoong.program, <b>{sopoong.role} · {sopoong.dates}</b>,
     "I built a taxonomy of robotics and physical AI technologies to identify startups to invite. I helped review applications and pitches from a pool of 69 teams, then supported the kickoff for the 10 finalists.", "sopoong"],
   ["Korea University", "IDSQ Lab · Undergraduate research intern",
     <External href={labs.idsq}>Interaction Design and Development Lab</External>,
     "I used a driving simulator and symptom questionnaires to study how driving skill, speed and vehicle height relate to motion sickness. For a Samsung Electronics project, I helped run smart TV usability tests and interviews and prepared eye-tracking data for analysis.", "idsq"],
-  ["Cal State LA", "Motion sickness in virtual reality", <External href={labs.experience}>Experience Lab</External>, "During my exchange year, I studied how movement in a head-mounted display can affect discomfort."]
+  ["Cal State LA", "Undergraduate research intern · VR motion sickness",
+    <><External href={labs.experience}>Experience Lab</External> · Prof. David Krum</>,
+    "During my exchange, I studied the link between virtual movement and motion sickness in a Mars exploration simulation using a VR headset. In the InART Journal Club, I reviewed HCI papers with a focus on experimental design, outcome measures and implications for interface design.", "cal-state-la"]
 ];
 const socials = [["Email", Mail, contact.email],["GitHub", Github,contact.github],["LinkedIn", Linkedin,contact.linkedin],["CV", FileText,contact.cv]];
 
@@ -312,6 +319,7 @@ function Experience(){
         <summary>
           <span>{isSopoong?<External href={sopoong.url}>{organization}</External>:organization}
             {anchor==="idsq"&&<><br/>{idsqDates}</>}
+            {anchor==="cal-state-la"&&<><br/>{exchangeDates}</>}
           </span>
           <b>{topic}</b><ChevronRight size={16}/></summary>
         <p>{affiliation}{anchor?<br/>:" · "}{detail}
@@ -365,13 +373,19 @@ function CV(){
     <External className="cvfile" href={contact.cv}><FileText size={16}/> CV (PDF) <ArrowUpRight size={15}/></External></div>
     <div className="cv-oral"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b><a href="/project/esk/">{conference.title}</a></b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
     <dl>
-      <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External></dd></div>
+      <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External><br/>
+        <a href="#snu-motion">{motionProject}</a> · {industryPartners}
+      </dd></div>
       <div><dt>{sopoong.dates}</dt><dd><b><External href={sopoong.url}>{sopoong.company}</External></b><br/>
         {sopoong.role} · {sopoong.team}<br/>
         I consolidated 1,300+ company records and automated industry classification with the Gemini API.
       </dd></div>
       <div><dt>Jul 2025 – Feb 2026</dt><dd><b>KAIST</b><br/>Undergraduate research intern · <External href={labs.ic}>ICLab</External></dd></div>
-      <div><dt>Aug 2024 – May 2025</dt><dd><b>Cal State LA</b><br/>Exchange student · Industrial Technology · <External href={labs.experience}>Experience Lab</External></dd></div>
+      <div><dt>{exchangeDates}</dt><dd><b>Cal State LA</b><br/>
+        Exchange student · Industrial Technology<br/>
+        Undergraduate research intern · <External href={labs.experience}>Experience Lab</External> · Prof. David Krum<br/>
+        Studied motion sickness during a <a href="#cal-state-la">VR simulation of Mars exploration</a>.
+      </dd></div>
       <div><dt>{idsqDates}</dt><dd><b>Korea University · <External href={labs.idsq}>IDSQ Lab</External></b><br/>
         Undergraduate research intern · Prof. Sangwon Lee<br/>
         Studied motion sickness in a driving simulator and supported Samsung Electronics’ smart TV usability study.
