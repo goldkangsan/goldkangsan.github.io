@@ -397,7 +397,7 @@ def build_story():
                     "Undergraduate research intern; Advisor: Prof. David Krum",
                     [
                         linked("Studied how virtual locomotion relates to motion sickness in a headset-based Mars exploration simulation.", "https://goldkangsan.github.io/project/mars/"),
-                        "Participated in the InART Journal Club, reviewing HCI research papers with attention to experimental design, measures, and UX implications.",
+                        "Met with faculty and students every other week in the " + linked("HCI Journal Club", labs["journalClub"]) + " to discuss CHI Best Papers and studies of motion sickness in VR.",
                     ],
                     after=3,
                 ),

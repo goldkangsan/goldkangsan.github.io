@@ -91,7 +91,8 @@
     "let": "https://www.let.snu.ac.kr/",
     "ic": "https://ic.kaist.ac.kr/",
     "idsq": "https://idsq.korea.ac.kr/",
-    "experience": "https://www.calstatela.edu/research/xplab"
+    "experience": "https://www.calstatela.edu/research/xplab",
+    "journalClub": "https://www.calstatela.edu/research/xplab/opportunities"
   },
   "labName": "Interactive Computing Laboratory (ICLab)"
 }

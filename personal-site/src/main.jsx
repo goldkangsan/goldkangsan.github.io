@@ -37,7 +37,8 @@ const experience = [
     "I used a driving simulator and symptom questionnaires to study how driving skill, speed and vehicle height relate to motion sickness. For a Samsung Electronics project, I helped run smart TV usability tests and interviews and prepared eye-tracking data for analysis.", "idsq"],
   ["Cal State LA", "Undergraduate research intern · VR motion sickness",
     <><External href={labs.experience}>Experience Lab</External> · Prof. David Krum</>,
-    "During my exchange, I studied the link between virtual movement and motion sickness in a Mars exploration simulation using a VR headset. In the InART Journal Club, I reviewed HCI papers with a focus on experimental design, outcome measures and implications for interface design.", "cal-state-la", "mars"]
+    <>I studied how virtual movement relates to motion sickness in a <a href="/project/mars/">VR simulation of Mars exploration</a>.<br/>
+      In the <External href={labs.journalClub}>HCI Journal Club</External>, I met with faculty and students every other week to discuss papers, including CHI Best Papers. We looked at how researchers designed experiments and measured motion sickness in VR.</>, "cal-state-la"]
 ];
 const socials = [["Email", Mail, contact.email],["GitHub", Github,contact.github],["LinkedIn", Linkedin,contact.linkedin],["CV", FileText,contact.cv]];
 
@@ -403,7 +404,8 @@ function CV(){
       <div><dt>{exchangeDates}</dt><dd><b>Cal State LA</b><br/>
         Exchange student · Industrial Technology<br/>
         Undergraduate research intern · <External href={labs.experience}>Experience Lab</External> · Prof. David Krum<br/>
-        Studied motion sickness during a <a href="/project/mars/">VR simulation of Mars exploration</a>.
+        Studied motion sickness during a <a href="/project/mars/">VR simulation of Mars exploration</a>.<br/>
+        Discussed CHI Best Papers with faculty and students in the <External href={labs.journalClub}>HCI Journal Club</External>.
       </dd></div>
       <div><dt>{idsqDates}</dt><dd><b>Korea University · <External href={labs.idsq}>IDSQ Lab</External></b><br/>
         Undergraduate research intern · Prof. Sangwon Lee<br/>
