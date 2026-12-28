@@ -19,9 +19,9 @@
 body,h1,h2,h3,p,dl,dd,ul,figure {margin:0}
 
 button,a,summary {cursor:pointer;-webkit-tap-highlight-color:transparent}
-a {color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a {color:var(--link);text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
 button {background:none;border:0;font:inherit;letter-spacing:inherit;color:inherit;padding:0}
-a:hover,button:hover,summary:hover {color:#143769;text-decoration:underline}
+a:is(:hover,:focus-visible),button:hover,summary:hover {text-decoration:underline}
 
 b,strong {font-weight:600;color:var(--ink)}
 img,video {display:block;max-width:100%}
@@ -58,11 +58,10 @@ time {color:var(--link);font-weight:500;font-size:13px}
 .venue,.toolbar {font-size:12.5px;letter-spacing:-.007em;color:var(--link);font-weight:550;line-height:1.45}
 .venue span {margin:0 2px}
 h3 {font-size:19px;font-weight:600;letter-spacing:-.037em;line-height:1.28;margin:5px 0 6px}
-h3 a {color:inherit;text-decoration:none}
+h3 a {color:inherit}
 .entry p,.experience p {font-size:14.5px;line-height:1.52;color:#4c5860}
 .resources {display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:11px}
 .resources a,.cvfile,footer .top {display:inline-flex;gap:4px;align-items:center;font-size:13px;font-weight:550;text-decoration:none}
-.resources a:hover,.cvfile:hover,footer a:hover {text-decoration:underline}
 .resources svg,figcaption svg {width:15px;height:15px;stroke-width:1.8}
 .resources .open-study {color:var(--ink)}
 .open-study:hover svg {transform:translateX(2px)}
@@ -227,8 +226,7 @@ h1 em{font-style:normal;color:var(--navy);font-weight:530}
 .car-mark:hover {text-decoration:none;transform:translateX(-3px) rotate(-5deg)}
 .car-mark span{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:35px;line-height:1}
 #about p{margin:0 0 25px;line-height:1.62;font-size:16px;letter-spacing:-.003em;color:var(--copy)}
-#about p a{color:var(--navy);font-weight:570;text-decoration-color:currentColor}
-#about p a:hover{text-decoration-thickness:2px}
+#about p a{color:var(--navy);font-weight:570}
 #about p:first-of-type {text-wrap:pretty}
 .institution,.cue {white-space:nowrap}
 .institution::before,.cue svg {
@@ -295,6 +293,30 @@ dd,figcaption,small{color:#475775}
 dialog::backdrop{background:rgba(13,29,58,.56)}
 .cv-presentation{font-size:14.5px;margin:7px 0 18px}
 .cv-presentation strong{display:block;color:var(--link);margin-bottom:4px;font-size:13px;font-weight:550}
+dd a,.experience p a {font-weight:510}
+b a {color:inherit;font-weight:inherit}
+.cv-venue::before {content:" · "}
+.cv-resource {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  vertical-align:middle;
+  margin-left:8px;
+  padding:2px 7px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  color:var(--link);
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1.45;
+  white-space:nowrap;
+}
+.cv-resource:is(:hover,:focus-visible) {
+  color:var(--navy);
+  background:var(--wash);
+  border-color:currentColor;
+  text-decoration:none;
+}
 @media(min-width:1360px){
  #root{width:min(calc(100% - 132px),1340px);grid-template-columns:280px minmax(0,1fr);gap:52px}
 }
@@ -334,6 +356,9 @@ dialog::backdrop{background:rgba(13,29,58,.56)}
  .car-mark span{font-size:29px}
 }
 @media(max-width:670px){
+ .cv-venue{display:block}
+ .cv-venue::before{content:none}
+ .cv-resource{display:flex;width:fit-content;margin:5px 0 0}
  .menu-trigger{display:grid;place-items:center;color:var(--link);width:40px;height:40px;margin:-5px -6px -5px 0}
  aside{justify-content:space-between}
  nav{display:none;position:absolute;left:-9px;right:-9px;top:100%;padding:8px 16px 15px;background:white;border-bottom:1px solid var(--line);box-shadow:0 12px 18px -18px #051b3c70;z-index:6}
@@ -400,7 +425,6 @@ footer small{margin:0;font-size:12px}
 .gallery .project-head {margin-bottom:18px}
 .project-head h1 {font-size:20px;line-height:1.4;text-transform:uppercase;letter-spacing:.055em}
 .project-head a,.back-gallery {display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:550}
-.project-head a:hover,.back-gallery:hover {text-decoration:underline}
 .gallery h1+.filter {width:100%}
 .filter {display:flex;flex-wrap:wrap;gap:2px 16px}
 .filter button {font-size:14px;min-height:34px;color:var(--muted);letter-spacing:0;font-weight:430;text-transform:none}

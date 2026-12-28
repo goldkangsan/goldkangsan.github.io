@@ -387,10 +387,16 @@ function Projects({preview=false}){
 function CV(){
   return <section id="cv"><div className="project-head"><h2>Curriculum vitae</h2>
     <External className="cvfile" href={contact.cv}><FileText size={16}/> CV (PDF) <ArrowUpRight size={15}/></External></div>
-    <div className="cv-presentation"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b><a href="/project/esk/">{conference.title}</a></b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
+    <div className="cv-presentation">
+      <strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong>
+      <b><a href="/project/esk/">{conference.title}</a></b><br/>
+      {name} and {conference.coauthor}<span className="cv-venue">{conference.city}, {conference.country}</span>
+      <External className="cv-resource" href={conference.url}>ESK Fall Conference <ArrowUpRight size={13}/></External>
+    </div>
     <div className="cv-presentation"><strong><time dateTime="2026-11-06">{foDrive.period}</time> · Team poster</strong>
       <b><a href={`/project/${foDrive.id}/`}>{foDrive.title}</a></b><br/>
-      Team FoDrive · {foDrive.venue} · <External href="/work/fodrive.pdf">Poster (PDF)</External>
+      Team FoDrive<span className="cv-venue">{foDrive.venue}</span>
+      <External className="cv-resource" href="/work/fodrive.pdf"><FileText size={13}/> Poster (PDF)</External>
     </div>
     <dl>
       <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External><br/>
