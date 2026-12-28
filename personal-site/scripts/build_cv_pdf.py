@@ -250,7 +250,7 @@ def header():
             ]
         )
     )
-    return [tbl, Spacer(1, 31)]
+    return [tbl, Spacer(1, 26)]
 
 
 def build_story():
@@ -290,7 +290,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 16))
+    story.append(Spacer(1, 14))
 
     story.append(
         section(
@@ -305,7 +305,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 18))
+    story.append(Spacer(1, 14))
 
     repos = links["study"]
     projects = [
@@ -331,12 +331,14 @@ def build_story():
     ]))
     story.append(Spacer(1, 13))
 
+    ucd_url = "https://goldkangsan.github.io/project/ucd/"
     story.append(
         section(
             "Selected Research & Projects",
             [
                 entry(
-                    f"<b>{linked('Coding with AI: A Browser-Based Workspace', 'https://goldkangsan.github.io/project/ucd/')}</b>",
+                    f"<b>{linked('Can Users Explain What Their Agent Built?', ucd_url)}<br/>"
+                    f"{linked('Code Understanding and User Agency Across Subagent Delegation Settings', ucd_url)}</b>",
                     "Fall 2026",
                     "User-Centered Design, Seoul National University · Team pilot",
                     [
