@@ -5,7 +5,7 @@ import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
 import {brand, contact, images, posters, labs, labName} from "./links.json";
 import {work, sopoong, foDrive} from "./work";
-import scholarships from "./scholarships.json";
+import honors from "./honors.json";
 import "@fontsource-variable/inter-tight";
 import conference from "./conference.json";
 import "./styles.css";
@@ -417,12 +417,15 @@ function CV(){
       </dd></div>
       <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering<br/><em>Graduated with Great Honors</em></dd></div>
     </dl>
-    <h3>Scholarships</h3>
+    <h3>Awards &amp; Scholarships</h3>
     <dl>
-      {scholarships.map(({year,title,issuer,program})=>
+      {honors.map(({date,title,issuer,program,project})=>
         <div key={title}>
-          <dt>{year}</dt>
-          <dd><b>{title}</b><br/>{issuer}{program&&<> · {program}</>}</dd>
+          <dt>{date}</dt>
+          <dd>
+            <b>{project ? <a href={`/project/${project}/`}>{title}</a> : title}</b><br/>
+            {issuer} {program && <>· {program}</>}
+          </dd>
         </div>)}
     </dl>
   </section>

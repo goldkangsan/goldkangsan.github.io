@@ -136,12 +136,12 @@ def make_styles():
             parent=base["Normal"],
             fontName="Times-Roman",
             fontSize=9.7,
-            leading=11.6,
+            leading=11,
             leftIndent=13,
             firstLineIndent=-8,
             bulletIndent=0,
             textColor=colors.black,
-            spaceAfter=1.8,
+            spaceAfter=1,
         ),
     }
 
@@ -257,7 +257,7 @@ def build_story():
     import json
     links = json.loads((ROOT / "src" / "links.json").read_text())
     labs = links["labs"]
-    scholarships = json.loads((ROOT / "src" / "scholarships.json").read_text(encoding="utf-8"))
+    honors = json.loads((ROOT / "src" / "honors.json").read_text(encoding="utf-8"))
     story = []
     story.extend(header())
 
@@ -390,7 +390,7 @@ def build_story():
                         "Defined measures of lane deviation, braking response time and turn signal timing.",
                         "Prototyped a tablet interface that prompts drivers at specific points on a route and lets an experimenter select a follow-up based on each reply.",
                     ],
-                    after=8,
+                    after=5,
                 ),
                 entry(
                     f"<b>Cal State LA · {linked('Experience Lab', labs['experience'])}</b>, Los Angeles, CA",
@@ -405,7 +405,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 13))
+    story.append(Spacer(1, 9))
 
     story.append(
         section(
@@ -425,7 +425,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 13))
+    story.append(Spacer(1, 9))
 
     story.append(
         section(
@@ -438,7 +438,7 @@ def build_story():
                     [
                         "Helped organize academic exchange activities and structured data-collection/preprocessing criteria for AI-agent project work.",
                     ],
-                    after=6,
+                    after=4,
                 ),
                 entry(
                     "<b>InsightGraphy</b>, SKY Inter-University Presentation Society",
@@ -447,12 +447,12 @@ def build_story():
                     [
                         "Led annual operations and delivered 50+ presentations while coordinating user-research-based UI improvement projects.",
                     ],
-                    after=6,
+                    after=4,
                 ),
                 entry(
                     "<b>Wrtn Technologies</b>, Seoul, Korea",
                     "Mar 2024 - Jul 2024",
-                    "Generative AI Campus Leader; Outstanding Campus Leader",
+                    "Generative AI Campus Leader, 1st cohort",
                     [
                         "Conducted interviews and surveys on GenAI use cases and presented real-world application scenarios as the only student speaker at a 200+ user conference.",
                     ],
@@ -461,30 +461,17 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 13))
+    story.append(Spacer(1, 9))
 
-    story.append(
-        section(
-            "Awards & Scholarships",
-            [
-                entry(
-                    f"<b>{linked('FIELD CAMP', 'https://goldkangsan.github.io/project/field/')} · Team Excellence Award</b>",
-                    "Aug 2023",
-                    "Crude oil inventory management under supply delays",
-                    after=4,
-                ),
-            ] + [
-                entry(
-                    f"<b>{safe(award['title'])}</b>",
-                    str(award["year"]),
-                    role=" · ".join(filter(None, [award["issuer"], award.get("program")])),
-                    after=4,
-                )
-                for award in scholarships
-            ],
-        )
-    )
-    story.append(Spacer(1, 12))
+    awards = []
+    for award in honors:
+        title = safe(award["title"])
+        if "project" in award:
+            title = linked(award["title"], f"https://goldkangsan.github.io/project/{award['project']}/")
+        details = " · ".join(filter(None, [award["issuer"], award.get("program")]))
+        awards.append(entry(f"<b>{title}</b>", award["date"], role=details, after=1.5))
+    story.append(section("Awards & Scholarships", awards))
+    story.append(Spacer(1, 9))
 
     story.append(
         section(
