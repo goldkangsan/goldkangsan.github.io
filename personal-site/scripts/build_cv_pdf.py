@@ -382,12 +382,13 @@ def build_story():
             "Selected Research & Projects",
             [
                 entry(
-                    f"<b>KAIST {linked('Interactive Computing Laboratory', labs['ic'])}</b>, Daejeon,&#160;Korea",
+                    f"<b>KAIST {linked('Interactive Computing Laboratory (ICLab)', labs['ic'])}</b>, Daejeon,&#160;Korea",
                     "Jul 2025 - Feb 2026",
                     "Undergraduate research intern; Advisor: Prof. Uichin Lee",
                     [
-                        "Built CARLA-based driving-simulation scenarios to study alcohol-impaired driving behavior under continuous and discrete control demands.",
-                        "Defined event-level behavioral metrics such as lane deviation, response latency, turn-signal lead time, wiper activation correctness, headway, and jerk.",
+                        linked("Built four CARLA scenarios", "https://goldkangsan.github.io/project/carla/") + " for a pilot study of alcohol-impaired driving.",
+                        "Defined measures of lane deviation, braking response time and turn signal timing.",
+                        "Prototyped a tablet interface that prompts drivers at specific points on a route and lets an experimenter select a follow-up based on each reply.",
                     ],
                     after=8,
                 ),

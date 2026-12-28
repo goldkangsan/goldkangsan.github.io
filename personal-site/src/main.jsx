@@ -400,7 +400,11 @@ function CV(){
         {sopoong.role} · {sopoong.team}<br/>
         I consolidated 1,300+ company records and automated industry classification with the Gemini API.
       </dd></div>
-      <div><dt>{iclabDates}</dt><dd><b>KAIST</b><br/>Undergraduate research intern · <External href={labs.ic}>ICLab</External></dd></div>
+      <div><dt>{iclabDates}</dt><dd><b>KAIST · <External href={labs.ic}>ICLab</External></b><br/>
+        Undergraduate research intern · Prof. Uichin Lee<br/>
+        I built <a href="/project/carla/">four CARLA driving scenarios</a> to study how alcohol affects driving. I defined measures of lane deviation and braking response time.<br/>
+        I prototyped a tablet interface that asks drivers questions at specific points on a route. The experimenter chooses a follow-up based on each answer.
+      </dd></div>
       <div><dt>{exchangeDates}</dt><dd><b>Cal State LA</b><br/>
         Exchange student · Industrial Technology<br/>
         Undergraduate research intern · <External href={labs.experience}>Experience Lab</External> · Prof. David Krum<br/>
