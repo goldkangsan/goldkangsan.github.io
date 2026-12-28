@@ -4,8 +4,7 @@ import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
 import {brand, contact, images, posters, labs} from "./links.json";
-import {work, sopoong, foDrive} from "./work";
-import honors from "./honors.json";
+import {work, foDrive} from "./work";
 import "@fontsource-variable/inter-tight";
 import conference from "./conference.json";
 import "./styles.css";
@@ -17,12 +16,7 @@ const gallery = route==="/projects";
 const onProjects = gallery || Boolean(study);
 const name = brand.first;
 const talk = work.find(item=>item.id==="esk");
-const nav = {about:"About",research:"Research",projects:"Projects",cv:"CV"};
-const iclabDates = "Jul 2025 – Feb 2026";
-const idsqDates = "Jan 2024 – Jul 2024";
-const exchangeDates = "Aug 2024 – May 2025";
-const motionProject = "UI/UX Development for Motion Sickness Reduction";
-const industryPartners = "Hyundai Mobis and Hyundai Motor Company";
+const nav = {about:"About",research:"Research",projects:"Projects"};
 const socials = [["Email", Mail, contact.email],["GitHub", Github,contact.github],["LinkedIn", Linkedin,contact.linkedin],["CV", FileText,contact.cv]];
 
 function External({href, children, ...rest}) {
@@ -43,7 +37,7 @@ function Sidebar(){
     const locate=()=>{
       const line=Math.min(200,window.innerHeight*.32);
       const section=Object.keys(nav).filter(id=>document.getElementById(id).getBoundingClientRect().top <= line).pop();
-      setActive(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight-4 ? "cv" : section || "about");
+      setActive(section || "about");
     };
     const queue=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(locate)};
     locate();
@@ -80,6 +74,7 @@ function Sidebar(){
     </button>
     <nav id="sections" aria-label="Sections" className={menu?"expanded":""}>
       {Object.entries(nav).map(([id,label])=><a key={id} href={id==="projects"?"/projects/":"/#"+id} onClick={()=>toggle(false)} aria-current={id===(onProjects?"projects":active)?"location":undefined}>{label}</a>)}
+      <External href={contact.cv} onClick={()=>toggle(false)} aria-label="CV (PDF)">CV</External>
     </nav>
     <div className="sidefoot"><SocialLinks/><small>© 2026 {name}</small></div>
   </aside>
@@ -164,7 +159,7 @@ function Intro(){
       </a>
     </div>
     <Portrait className="mobile-portrait"/>
-    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. As an undergraduate, I studied motion sickness at <a href="#idsq" className="institution ku">Korea University</a>’s <External href={labs.idsq} className="institution idsq">IDSQ Lab</External> and built <a href="#carla">driving scenarios</a> at <a href="#iclab" className="institution kaist">KAIST</a>’s <External href={labs.ic} className="institution ic">ICLab</External>.</p>
+    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. As an undergraduate, I studied motion sickness at <External href={contact.cv+"#page=1"} title="Research internship · CV (PDF)" className="institution ku">Korea University</External>’s <External href={labs.idsq} className="institution idsq">IDSQ Lab</External> and built <a href="#carla">driving scenarios</a> at <External href={contact.cv+"#page=2"} title="Research internship · CV (PDF)" className="institution kaist">KAIST</External>’s <External href={labs.ic} className="institution ic">ICLab</External>.</p>
     <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="/project/esk/">how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
     <div className="quick-links">
       <a href="#research">Selected research <ArrowDown size={15}/></a>
@@ -409,59 +404,8 @@ function Projects({preview=false}){
   </section>
 }
 
-function CV(){
-  return <section id="cv"><div className="project-head"><h2>Curriculum vitae</h2>
-    <External className="cvfile" href={contact.cv}><FileText size={16}/> CV (PDF) <ArrowUpRight size={15}/></External></div>
-    <div className="cv-presentation">
-      <strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong>
-      <b><a href="/project/esk/">{conference.title}</a></b><br/>
-      {name} and {conference.coauthor}<span className="cv-venue">{conference.city}, {conference.country}</span>
-      <External className="cv-resource" href={conference.url}>ESK Fall Conference <ArrowUpRight size={13}/></External>
-    </div>
-    <div className="cv-presentation"><strong><time dateTime="2026-11-06">{foDrive.period}</time> · Team poster</strong>
-      <b><a href={`/project/${foDrive.id}/`}>{foDrive.title}</a></b><br/>
-      Team FoDrive<span className="cv-venue">{foDrive.venue}</span>
-      <External className="cv-resource" href="/work/fodrive.pdf"><FileText size={13}/> Poster (PDF)</External>
-    </div>
-    <dl>
-      <div id="snu-motion"><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External><br/>
-        {motionProject} · {industryPartners}
-      </dd></div>
-      <div id="sopoong"><dt>{sopoong.dates}</dt><dd><b><External href={sopoong.url}>{sopoong.company}</External></b><br/>
-        {sopoong.role} · {sopoong.team}<br/>
-        <a href={`/project/${sopoong.id}/`}>{sopoong.program}</a><br/>
-        I consolidated 1,300+ company records and automated industry classification with the Gemini API.
-      </dd></div>
-      <div id="iclab"><dt>{iclabDates}</dt><dd><b>KAIST · <External href={labs.ic}>ICLab</External></b><br/>
-        Undergraduate research intern · Prof. Uichin Lee<br/>
-        I built <a href="/project/carla/">four CARLA driving scenarios</a> to study how alcohol affects driving. I defined measures of lane deviation and braking response time.<br/>
-        I prototyped a tablet interface that asks drivers questions at specific points on a route. The experimenter chooses a follow-up based on each answer.
-      </dd></div>
-      <div id="cal-state-la"><dt>{exchangeDates}</dt><dd><b>Cal State LA</b><br/>
-        Exchange student · Industrial Technology<br/>
-        Undergraduate research intern · <External href={labs.experience}>Experience Lab</External> · Prof. David Krum<br/>
-        Studied motion sickness during a <a href="/project/mars/">VR simulation of Mars exploration</a>.<br/>
-        Discussed CHI Best Papers with faculty and students in the <External href={labs.journalClub}>HCI Journal Club</External>.
-      </dd></div>
-      <div id="idsq"><dt>{idsqDates}</dt><dd><b>Korea University · <External href={labs.idsq}>IDSQ Lab</External></b><br/>
-        Undergraduate research intern · Prof. Sangwon Lee<br/>
-        Studied motion sickness in a driving simulator and supported Samsung Electronics’ smart TV usability study.
-      </dd></div>
-      <div><dt>Mar 2020 – Aug 2026</dt><dd><b>Korea University</b><br/>B.S. in Industrial &amp; Management Engineering<br/><em>Graduated with Great Honors</em></dd></div>
-    </dl>
-    <h3>Awards &amp; Scholarships</h3>
-    <dl>
-      {honors.map(({date,title,issuer,program,project})=>
-        <div key={title}>
-          <dt>{date}</dt>
-          <dd>
-            <b>{project ? <a href={`/project/${project}/`}>{title}</a> : title}</b><br/>
-            {issuer} {program && <>· {program}</>}
-          </dd>
-        </div>)}
-    </dl>
-  </section>
-}
+// Preserve bookmarks to the former inline CV and experience rows.
+const cvPages = {"#snu-motion":1, "#sopoong":2, "#iclab":2, "#cal-state-la":2, "#idsq":1};
 
 function App(){
   const [hash,update]=useState(location.hash);
@@ -474,7 +418,15 @@ function App(){
       document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
     }
     if(onProjects)return;
-    const changed=()=>update(location.hash);
+    function changed(){
+      const page=cvPages[location.hash];
+      if(location.hash==="#cv" || page){
+        location.replace(contact.cv+(page?"#page="+page:""));
+        return;
+      }
+      update(location.hash);
+    }
+    changed();
     window.addEventListener("hashchange",changed);
     return ()=>window.removeEventListener("hashchange",changed);
   },[]);
@@ -496,7 +448,6 @@ function App(){
           {featuredResearch.map(o=><Work key={o.id} item={o}/>)}
         </section>
         <Projects preview/>
-        <CV/>
         <footer><div><h2>Get in touch</h2><SocialLinks/></div><a className="top" href="#about">Back to top <ArrowUp size={15}/></a></footer>
       </>}
     </main>
