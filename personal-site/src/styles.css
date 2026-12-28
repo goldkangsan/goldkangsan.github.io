@@ -203,7 +203,7 @@ h1 em{font-style:normal;color:var(--navy);font-weight:530}
 #about p{margin:0 0 25px;line-height:1.62;font-size:16px;letter-spacing:-.003em;color:var(--copy)}
 #about p a{color:var(--navy);font-weight:570}
 #about p:first-of-type {text-wrap:pretty}
-.institution,.cue {white-space:nowrap}
+.institution,.advisor,.cue {white-space:nowrap}
 .institution::before,.cue svg {
   display:inline-block;
   vertical-align:-.14em;

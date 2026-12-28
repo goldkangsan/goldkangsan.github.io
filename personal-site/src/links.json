@@ -95,6 +95,11 @@
     "route": "5500-2",
     "motion": "walkthrough.mp4"
   },
+  "faculty": {
+    "snu": "https://www.let.snu.ac.kr/%EB%B3%B5%EC%A0%9C-people",
+    "ku": "https://idsq.korea.ac.kr/members/",
+    "kaist": "https://ise.kaist.ac.kr/faculty/view/id/107"
+  },
   "labs": {
     "let": "https://www.let.snu.ac.kr/",
     "ic": "https://ic.kaist.ac.kr/",

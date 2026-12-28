@@ -3,7 +3,7 @@ import CodingWorkspace from "./CodingWorkspace";
 import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
-import {brand, contact, images, posters, labs} from "./links.json";
+import {brand, contact, images, posters, labs, faculty} from "./links.json";
 import {work, foDrive} from "./work";
 import "@fontsource-variable/inter-tight";
 import conference from "./conference.json";
@@ -159,7 +159,10 @@ function Intro(){
       </a>
     </div>
     <Portrait className="mobile-portrait"/>
-    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. As an undergraduate, I studied motion sickness at <External href={contact.cv+"#page=1"} title="Research internship · CV (PDF)" className="institution ku">Korea University</External>’s <External href={labs.idsq} className="institution idsq">IDSQ Lab</External> and built <a href="#carla">driving scenarios</a> at <External href={contact.cv+"#page=2"} title="Research internship · CV (PDF)" className="institution kaist">KAIST</External>’s <External href={labs.ic} className="institution ic">ICLab</External>.</p>
+    <p>
+      I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, advised by <External href={faculty.snu} className="advisor">Prof. Woojin Park</External> in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>.
+      As an undergraduate, I studied motion sickness with <External href={faculty.ku} className="advisor">Prof. Sangwon Lee</External> at <External href="https://www.korea.edu/sites/en/index.do" className="institution ku">Korea University</External>’s <External href={labs.idsq} className="institution idsq">IDSQ Lab</External> and built <a href="#carla">driving scenarios</a> with <External href={faculty.kaist} className="advisor">Prof. Uichin Lee</External> at <External href="https://www.kaist.ac.kr/en/" className="institution kaist">KAIST</External>’s <External href={labs.ic} className="institution ic">ICLab</External>.
+    </p>
     <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="/project/esk/">how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
     <div className="quick-links">
       <a href="#research">Selected research <ArrowDown size={15}/></a>
