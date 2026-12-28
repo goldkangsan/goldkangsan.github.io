@@ -167,9 +167,8 @@ def bullet(text):
     return Paragraph(f"<bullet>&bull;</bullet>{text}", S["bullet"])
 
 
-def entry(title_html, date, role=None, bullets=None, after=7, role_lab=None):
-    left_w = BODY_W - 33 * mm
-    date_w = 33 * mm
+def entry(title_html, date, role=None, bullets=None, after=7, role_lab=None, date_w=33 * mm):
+    left_w = BODY_W - date_w
     title_row = Table(
         [[Paragraph(title_html, S["entry"]), Paragraph(safe(date), S["date"])]],
         colWidths=[left_w, date_w],
@@ -469,7 +468,12 @@ def build_story():
         if "project" in award:
             title = linked(award["title"], f"https://goldkangsan.github.io/project/{award['project']}/")
         details = " · ".join(filter(None, [award["issuer"], award.get("program")]))
-        awards.append(entry(f"<b>{title}</b>", award["date"], role=details, after=1.5))
+        if award.get("type") == "scholarship":
+            # Keep each scholarship and its issuer together beside the year.
+            line = f'<b>{title}</b> · <font size="9.1"><i>{safe(details)}</i></font>'
+            awards.append(entry(line, award["date"], date_w=10 * mm, after=3.5))
+        else:
+            awards.append(entry(f"<b>{title}</b>", award["date"], role=details, after=1.5, date_w=21 * mm))
     story.append(section("Awards & Scholarships", awards))
     story.append(Spacer(1, 9))
 

@@ -1,7 +1,7 @@
 [
   {
     "date": "Mar 2025",
-    "title": "Exchange Student Vlog Contest · First Place",
+    "title": "Exchange Student Vlog Contest · Grand Prize",
     "issuer": "Korea University",
     "program": "Cal State LA, Fall 2024"
   },
@@ -13,26 +13,36 @@
     "project": "wrtn"
   },
   {
+    "date": "Jan 2024",
+    "title": "IM:PACT 4 Technology Contest · Encouragement Award",
+    "issuer": "Korea University & Pusan National University",
+    "program": "AI dental inventory system"
+  },
+  {
     "date": "Aug 2023",
     "title": "FIELD CAMP · Team Excellence Award",
-    "issuer": "Crude oil inventory management under supply delays",
-    "project": "field"
+    "issuer": "Korean Institute of Industrial Engineers",
+    "project": "field",
+    "program": "Crude oil inventory management"
   },
   {
     "date": "2023",
     "title": "Jinri Scholarship",
     "issuer": "Korea University",
-    "program": "Crimson Startup Supporters, 3rd cohort"
+    "program": "Crimson Startup Supporters, 3rd cohort",
+    "type": "scholarship"
   },
   {
     "date": "2023",
     "title": "Achievement Scholarship",
-    "issuer": "Anyang City Talent Nurture Foundation"
+    "issuer": "Anyang City Talent Nurture Foundation",
+    "type": "scholarship"
   },
   {
     "date": "2020",
     "title": "Goal Achievement Scholarship",
     "issuer": "Megastudy Education",
-    "program": "16th cohort"
+    "program": "16th cohort",
+    "type": "scholarship"
   }
 ]
