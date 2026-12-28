@@ -77,10 +77,10 @@ export const work = [
   },
   {
     id: "ucd",
-    shortTitle: "UCD · Coding workspace",
+    shortTitle: "Can Users Explain What Their Agent Built?",
     focus: "Human–AI interaction",
     role: "Pilot testing, session analysis and writing",
-    title: "A coding workspace for studying AI delegation",
+    title: "Can Users Explain What Their Agent Built? Code Understanding and User Agency Across Subagent Delegation Settings",
     venue: "Seoul National University · User-Centered Design (UCD)", date: "2026", type: "Research",
     intro: "Our team set up VS Code in the browser so participants could build a shuttle service with Claude Code. I piloted the task with delegation to subagents both enabled and blocked.",
     question: "When the app passes every test, can the person who built it explain the rules?",
