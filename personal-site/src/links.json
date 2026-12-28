@@ -21,6 +21,11 @@
     "cv": "./cv/kangsan-keum-cv.pdf"
   },
   "images": {
+    "marsedge": "./work/marsedge.png",
+    "marsbarrel": "./work/marsbarrel.png",
+    "marslab": "./work/marslab.png",
+    "marsbase": "./work/marsbase.png",
+    "fodrive": "./work/fodrive.png",
     "eskTaxonomy": "./work/esk-taxonomy.png",
     "eskExamples": "./work/esk-examples.png",
     "eskDrivers": "./work/esk-drivers.png",

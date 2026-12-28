@@ -14,6 +14,28 @@ export const sopoong = {
 };
 const cupCall = "https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=176723";
 
+export const foDrive = {
+  id: "fodrive",
+  shortTitle: "FoDrive",
+  title: "Recommending in-car feature bundles by driver preference",
+  korean: "사용자 특성을 반영한 최적 FoD 구독 번들 추천 시스템",
+  venue: "Seoul National University · BK21 Creative Day",
+  date: "2026", period: "Nov 6, 2026", type: "Research",
+  role: "Research planning and poster design · Team FoDrive",
+  intro: "Our team proposed a way to recommend bundles of on-demand features based on how long drivers expect to use them, what they would pay and what their car supports.",
+  question: "Which features would drivers subscribe to, buy outright or skip?",
+  figures: [
+    ["fodrive", "FoDrive poster showing how driver interviews, a choice experiment and vehicle constraints inform feature bundles.", "Team FoDrive · BK21 Creative Day, Seoul National University · Nov 6, 2026"]
+  ],
+  body: [
+    "In one example from our poster, a driver can pay ₩10,000 a month, pay ₩300,000 once or skip a feature. The two prices break even after 30 paid months. For a driver who uses heated seats three months a year, that would take ten winters.",
+    "We designed a survey with 12 choices per driver. By varying the features, prices and trial periods, we could estimate what drivers would pay. We proposed comparing only bundles the vehicle supports, then checking how each option affects driver benefit and manufacturer profit.",
+    "I helped frame the research question and designed the poster with my teammates. My part was to show how the survey choices, vehicle hardware and costs would shape the final recommendations."
+  ],
+  action: "View proposal",
+  links: [["Poster (PDF, Korean)", "/work/fodrive.pdf"]]
+};
+
 export const work = [
   {
     id: sopoong.id,
@@ -75,6 +97,7 @@ export const work = [
     action: "View study",
     links: [["Task examples",links.images.eskExamples],["Participants",links.images.eskDrivers],["Task counts",links.images.eskRequests],["Conference",conference.url]]
   },
+  foDrive,
   {
     id: "ucd",
     shortTitle: "Can Users Explain What Their Agent Built?",
@@ -113,6 +136,27 @@ export const work = [
     figures: [["carla", "A driver follows a scripted motorcycle in CARLA and stops near a crosswalk.", "Sub4 · 8-second simulator recording, November 2025."]],
     links: [["Code & protocol", repos[0]], ["Sub4 source", repos[0] + "/blob/main/" + ride]],
     action: "Study design"
+  },
+  {
+    id: "mars",
+    shortTitle: "Mars in VR",
+    title: "Moving through a Mars base in virtual reality",
+    venue: "Cal State LA", date: "2025", period: "Spring 2025", type: "Research",
+    focus: "Virtual locomotion and motion sickness",
+    intro: "At Cal State LA, I studied how movement in a VR headset relates to motion sickness. In my Mars simulation, the player travels from a rover to a base, picks up objects and returns to the rocky terrain.",
+    question: "How does the view change as a player moves across the terrain?",
+    figures: [
+      ["marsbase", "Two controller rays point toward the ground near a rover and an open base on Mars.", "00:03 · A prompt asks the player to teleport to the base."],
+      ["marslab", "A controller ray points toward a glowing ring inside the base.", "00:42 · Inside the base, a circular target marks a destination."],
+      ["marsbarrel", "A controller ray connects to a green canister suspended above the floor.", "01:22 · The player lifts a canister inside the base."],
+      ["marsedge", "A dark vignette narrows the view of the rocky landscape as the player moves.", "02:14 · The edges of the view darken during movement."]
+    ],
+    body: [
+      "Teleportation changes the viewpoint in a jump. Continuous movement makes the ground and rocks appear to flow past the viewer, even when the viewer is standing still. I was interested in how these visual cues relate to the discomfort people feel in a headset.",
+      "In the recording, the player points at a destination to teleport. Later, a dark border narrows the view during continuous movement. The fourth frame shows how much of the terrain remains visible through that opening."
+    ],
+    action: "View VR scenes",
+    links: [["Experience Lab", labs.experience]]
   },
   {
     id: "library",

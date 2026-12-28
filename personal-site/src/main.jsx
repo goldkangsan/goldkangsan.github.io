@@ -4,7 +4,7 @@ import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
 import {brand, contact, images, labs, labName} from "./links.json";
-import {work, sopoong} from "./work";
+import {work, sopoong, foDrive} from "./work";
 import scholarships from "./scholarships.json";
 import "@fontsource-variable/inter-tight";
 import conference from "./conference.json";
@@ -37,7 +37,7 @@ const experience = [
     "I used a driving simulator and symptom questionnaires to study how driving skill, speed and vehicle height relate to motion sickness. For a Samsung Electronics project, I helped run smart TV usability tests and interviews and prepared eye-tracking data for analysis.", "idsq"],
   ["Cal State LA", "Undergraduate research intern · VR motion sickness",
     <><External href={labs.experience}>Experience Lab</External> · Prof. David Krum</>,
-    "During my exchange, I studied the link between virtual movement and motion sickness in a Mars exploration simulation using a VR headset. In the InART Journal Club, I reviewed HCI papers with a focus on experimental design, outcome measures and implications for interface design.", "cal-state-la"]
+    "During my exchange, I studied the link between virtual movement and motion sickness in a Mars exploration simulation using a VR headset. In the InART Journal Club, I reviewed HCI papers with a focus on experimental design, outcome measures and implications for interface design.", "cal-state-la", "mars"]
 ];
 const socials = [["Email", Mail, contact.email],["GitHub", Github,contact.github],["LinkedIn", Linkedin,contact.linkedin],["CV", FileText,contact.cv]];
 
@@ -144,6 +144,7 @@ function News({expanded,onExpand}) {
           <External href={conference.url}>Ergonomics Society of Korea · Fall Conference <ArrowUpRight size={13}/></External>
         </div>
       </div>
+      <div><time dateTime="2026-11-06">Nov 6</time><span>Our team shared a <a href={`/project/${foDrive.id}/`}>poster on vehicle feature subscriptions</a> at SNU’s BK21 Creative Day.</span></div>
       <div><time dateTime="2026-09">Sep 2026</time><span>Started my master’s at Seoul National University. <span aria-hidden="true">🌱</span></span></div>
       <div><time dateTime="2026-08">Aug 2026</time><span>Graduated with Great Honors from Korea University. <span aria-hidden="true">🎓</span></span></div>
       <div><time dateTime="2026-02">Feb 2026</time><span>Completed my research internship at KAIST <External href={labs.ic}>ICLab</External>. <span aria-hidden="true">🚗</span></span></div>
@@ -260,8 +261,9 @@ function CaseStudy({item,standalone=false}) {
   return <div className="case-main">
         {standalone ? <>
           <h1>{item.title}</h1>
+          {item.korean&&<p className="original-title" lang="ko">{item.korean}</p>}
           <dl className="study-meta">
-            <div><dt>{item.authors?"Venue":"Affiliation"}</dt><dd><Venue item={item}/></dd></div>
+            <div><dt>{item.authors||item.id===foDrive.id?"Venue":"Affiliation"}</dt><dd><Venue item={item}/></dd></div>
             <div><dt>{item.authors?"Format":item.role?"Role":"Focus"}</dt><dd>{item.role || item.focus}</dd></div>
             <div><dt>Period</dt><dd>{item.period || item.date}</dd></div>
           </dl>
@@ -384,7 +386,11 @@ function Projects({preview=false}){
 function CV(){
   return <section id="cv"><div className="project-head"><h2>Curriculum vitae</h2>
     <External className="cvfile" href={contact.cv}><FileText size={16}/> CV (PDF) <ArrowUpRight size={15}/></External></div>
-    <div className="cv-oral"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b><a href="/project/esk/">{conference.title}</a></b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
+    <div className="cv-presentation"><strong><time dateTime={conference.date}>Nov 20, 2026</time> · Oral presentation</strong><b><a href="/project/esk/">{conference.title}</a></b><br/>{name} and {conference.coauthor} · <External href={conference.url}>ESK Fall Conference</External> · {conference.city}, {conference.country}</div>
+    <div className="cv-presentation"><strong><time dateTime="2026-11-06">{foDrive.period}</time> · Team poster</strong>
+      <b><a href={`/project/${foDrive.id}/`}>{foDrive.title}</a></b><br/>
+      Team FoDrive · {foDrive.venue} · <External href="/work/fodrive.pdf">Poster (PDF)</External>
+    </div>
     <dl>
       <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External><br/>
         <a href="#snu-motion">{motionProject}</a> · {industryPartners}
@@ -397,7 +403,7 @@ function CV(){
       <div><dt>{exchangeDates}</dt><dd><b>Cal State LA</b><br/>
         Exchange student · Industrial Technology<br/>
         Undergraduate research intern · <External href={labs.experience}>Experience Lab</External> · Prof. David Krum<br/>
-        Studied motion sickness during a <a href="#cal-state-la">VR simulation of Mars exploration</a>.
+        Studied motion sickness during a <a href="/project/mars/">VR simulation of Mars exploration</a>.
       </dd></div>
       <div><dt>{idsqDates}</dt><dd><b>Korea University · <External href={labs.idsq}>IDSQ Lab</External></b><br/>
         Undergraduate research intern · Prof. Sangwon Lee<br/>

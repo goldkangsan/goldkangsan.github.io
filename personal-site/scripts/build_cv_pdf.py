@@ -250,7 +250,7 @@ def header():
             ]
         )
     )
-    return [tbl, Spacer(1, 26)]
+    return [tbl, Spacer(1, 15)]
 
 
 def build_story():
@@ -290,7 +290,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 10))
 
     story.append(
         section(
@@ -305,7 +305,7 @@ def build_story():
             ],
         )
     )
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 10))
 
     repos = links["study"]
     projects = [
@@ -319,17 +319,20 @@ def build_story():
         portfolio.extend([
             P(f'<b>{linked(title,link)}</b>', "body"),
             P(safe(description), "small_italic"),
-            Spacer(1, 4),
+            Spacer(1, 2),
         ])
     story.append(section("Project\nLinks", portfolio))
-    story.append(Spacer(1, 12))
+    story.append(Spacer(1, 9))
 
     talk = json.loads((ROOT / "src" / "conference.json").read_text(encoding="utf-8"))
-    story.append(section("Oral\nPresentation", [
+    story.append(section("Presentations", [
         P(f"<b>Kangsan Keum</b> and {safe(talk['coauthor'])}. {safe(talk['title'])}.", "body"),
-        P(linked("ESK Fall Conference", talk["url"]) + f" · Session {talk['session']} · {talk['city']}, {talk['country']} · Nov 20, 2026", "small_italic"),
+        P(linked("ESK Fall Conference", talk["url"]) + f" · Oral session {talk['session']} · {talk['city']}, {talk['country']} · Nov 20, 2026", "small_italic"),
+        Spacer(1, 5),
+        P("<b>Team FoDrive.</b> " + linked("Recommending in-car feature bundles by driver preference", "https://goldkangsan.github.io/project/fodrive/") + ".", "body"),
+        P(linked("Team poster", "https://goldkangsan.github.io/work/fodrive.pdf") + " · BK21 Creative Day · Seoul National University · Nov 6, 2026", "small_italic"),
     ]))
-    story.append(Spacer(1, 13))
+    story.append(Spacer(1, 10))
 
     ucd_url = "https://goldkangsan.github.io/project/ucd/"
     story.append(
@@ -393,7 +396,7 @@ def build_story():
                     "Aug 2024 - May 2025",
                     "Undergraduate research intern; Advisor: Prof. David Krum",
                     [
-                        "Studied the relationship between virtual locomotion and motion sickness in a Mars exploration simulation using a head-mounted display.",
+                        linked("Studied how virtual locomotion relates to motion sickness in a headset-based Mars exploration simulation.", "https://goldkangsan.github.io/project/mars/"),
                         "Participated in the InART Journal Club, reviewing HCI research papers with attention to experimental design, measures, and UX implications.",
                     ],
                     after=3,

@@ -293,8 +293,8 @@ h2{line-height:1.4;letter-spacing:.058em;font-size:16px;font-weight:600;margin-b
 dd,figcaption,small{color:#475775}
 .toolbar button:hover,.controls button:hover,figcaption>a:hover,.plate{background:var(--wash)}
 dialog::backdrop{background:rgba(13,29,58,.56)}
-.cv-oral{font-size:14.5px;margin:7px 0 18px}
-.cv-oral strong{display:block;color:var(--link);margin-bottom:4px;font-size:13px;font-weight:550}
+.cv-presentation{font-size:14.5px;margin:7px 0 18px}
+.cv-presentation strong{display:block;color:var(--link);margin-bottom:4px;font-size:13px;font-weight:550}
 @media(min-width:1360px){
  #root{width:min(calc(100% - 132px),1340px);grid-template-columns:280px minmax(0,1fr);gap:52px}
 }
@@ -528,6 +528,14 @@ footer small{margin:0;font-size:12px}
 .entry:has(.thumb.esk)>div {align-self:center}
 .entry .byline {margin-bottom:8px}
 .byline strong {font-weight:600;color:var(--ink)}
+.study .case-main .original-title {margin:-12px 0 26px;text-align:center;word-break:keep-all;color:var(--muted)}
+.preview.mars img {height:100%;width:100%;max-height:100%;object-fit:contain;box-shadow:none}
+.plate.mars img {max-width:100%;aspect-ratio:1}
+.thumb.fodrive,.preview.fodrive {aspect-ratio:13/9;background:white}
+.preview.fodrive img,.study .plate.fodrive img {width:100%;height:auto;max-height:none}
+@media(max-width:640px){
+  .study .case-main .original-title {text-align:left}
+}
 .thumb.esk,.preview.esk,.plate.esk {background:white}
 .thumb.esk {aspect-ratio:1200 / 1365;align-self:start;outline:none}
 .preview.esk {aspect-ratio:1200 / 1365}
