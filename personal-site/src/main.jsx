@@ -3,7 +3,7 @@ import CodingWorkspace from "./CodingWorkspace";
 import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
-import {brand, contact, images, labs, labName} from "./links.json";
+import {brand, contact, images, posters, labs, labName} from "./links.json";
 import {work, sopoong, foDrive} from "./work";
 import scholarships from "./scholarships.json";
 import "@fontsource-variable/inter-tight";
@@ -182,7 +182,7 @@ function Intro(){
 }
 
 
-function Clip({src,alt}){
+function Clip({id,alt}){
   const player=useRef(null);
   const [playing,change]=useState(false);
   const autoPlay=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -192,7 +192,7 @@ function Clip({src,alt}){
     else video.pause();
   }
   return <div className="clip">
-    <video src={src} aria-label={alt} ref={player} autoPlay={autoPlay} muted loop playsInline preload="metadata"
+    <video src={images[id]} poster={posters[id]} aria-label={alt} ref={player} autoPlay={autoPlay} muted loop playsInline preload="metadata"
       onPlay={()=>change(true)} onPause={()=>change(false)}/>
     <button type="button" className="motion" aria-label={playing?"Pause simulation":"Play simulation"} onClick={toggle}>{playing?<Pause size={13}/>:<Play size={13}/>}</button>
   </div>
@@ -203,12 +203,12 @@ function Cover({item,figure=0}) {
   const screens={library:["car","car2"],delivery:["map01","map07","map11"]};
   return screens[item.id]
     ? screens[item.id].map(key=><img src={images[key]} key={key} alt="" loading="lazy"/>)
-    : <img src={images[id]} alt={alt} loading="lazy"/>;
+    : <img src={posters[id] ?? images[id]} alt={alt} loading="lazy"/>;
 }
 
 function Thumbnail({item,href}) {
   const [id,alt]=item.figures[0];
-  if(id==="carla")return <Clip src={images[id]} alt={alt}/>;
+  if(images[id].endsWith(".mp4"))return <Clip id={id} alt={alt}/>;
   return <a href={href} className={'thumb '+item.id} aria-label={"View "+item.title}>
     <Cover item={item}/>
   </a>
@@ -273,7 +273,7 @@ function CaseStudy({item,standalone=false}) {
         {item.authors&&<Byline authors={item.authors}/>}
         <p className="question">{item.question}</p>
         <figure>
-          <div className={"plate "+item.id}>{src.endsWith(".mp4") ? <Clip key={src} src={src} alt={alt}/> : <img src={src} alt={alt}/>}</div>
+          <div className={"plate "+item.id}>{src.endsWith(".mp4") ? <Clip key={src} id={key} alt={alt}/> : <img src={src} alt={alt}/>}</div>
           <figcaption aria-live="polite">
             {item.figures.length>1&&<div className="controls"><button type="button" onClick={()=>next(-1)} aria-label="Previous figure"><ChevronLeft/></button>{idx+1} / {item.figures.length}<button type="button" onClick={()=>next(1)} aria-label="Next figure"><ChevronRight/></button></div>}
             <span>{caption}</span>

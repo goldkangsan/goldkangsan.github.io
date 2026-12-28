@@ -20,6 +20,9 @@
     "email": "mailto:juniorgold9@gmail.com",
     "cv": "./cv/kangsan-keum-cv.pdf"
   },
+  "posters": {
+    "carla": "./work/carla-preview.webp"
+  },
   "images": {
     "marsedge": "./work/marsedge.png",
     "marsbarrel": "./work/marsbarrel.png",
