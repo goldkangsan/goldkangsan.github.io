@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import CodingWorkspace from "./CodingWorkspace";
 import {createRoot} from "react-dom/client";
-import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Github, Linkedin,
+import {ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
 import {brand, contact, images, posters, labs, labName} from "./links.json";
 import {work, sopoong, foDrive} from "./work";
@@ -168,13 +168,25 @@ function Intro(){
   return <section id="about" tabIndex={-1}>
     <div className="greeting">
       <h1>Hi, I’m {name.split(" ")[0]} <span lang="ko">금강산</span>. <em>I study motion sickness and voice interaction in cars.</em></h1>
-      <a className="car-mark" href="#carla" aria-label="See my CARLA driving scenarios" title="Watch the driving study">
-        <span aria-hidden="true">🚙</span>
+      <a className="car-mark" href="/project/carla/" aria-label="Watch the CARLA driving simulation">
+        <svg viewBox="0 0 84 56" fill="none" aria-hidden="true">
+          <path d="M17 56V38Q17 15 40 15H84" stroke="var(--wash)" strokeWidth="24"/>
+          <path d="M17 56V38Q17 15 40 15H84" stroke="#a8bad0" strokeWidth="1.5" strokeDasharray="5 4"/>
+          <path className="turn-cue" d="m60 10 5 5-5 5m9-10 5 5-5 5" stroke="#117672" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          <g className="turn-car">
+            <rect x="-6" y="-10" width="12" height="20" rx="4" fill="currentColor"/>
+            <path d="M-4-4Q0-6 4-4L3-1H-3ZM-3 4H3L4 6H-4Z" fill="#d9eafb"/>
+          </g>
+        </svg>
       </a>
     </div>
     <Portrait className="mobile-portrait"/>
-    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. I earned my bachelor’s degree at <a href="#idsq" className="institution ku">Korea University</a>, where I studied motion sickness as an undergraduate research intern at <External href={labs.idsq} className="institution idsq">IDSQ Lab</External>. As a research intern at <a href="#iclab" className="institution kaist">KAIST’s</a> <External href={labs.ic} className="institution ic">ICLab</External>, I built <a href="#carla">driving scenarios</a>.</p>
+    <p>I’m a master’s student in <b>Industrial Engineering</b> at <External href="https://en.snu.ac.kr/" className="institution snu">Seoul National University</External>, where I work in the <External href={labs.let} className="institution let">{brand.lab} Lab</External>. As an undergraduate, I studied motion sickness at <a href="#idsq" className="institution ku">Korea University</a>’s <External href={labs.idsq} className="institution idsq">IDSQ Lab</External> and built <a href="#carla">driving scenarios</a> at <a href="#iclab" className="institution kaist">KAIST</a>’s <External href={labs.ic} className="institution ic">ICLab</External>.</p>
     <p>When you’re reading in the back seat, a sharp turn can catch you by surprise. Can a <Cue icon={Volume2}>sound</Cue> or a <Cue icon={Eye}>visual cue</Cue> help you anticipate the turn and <strong>feel less carsick</strong>? I also study <a href="/project/esk/">how drivers use <Cue icon={MessagesSquare}>conversational AI</Cue></a> and which tasks they still find difficult.</p>
+    <div className="quick-links">
+      <a href="#research">Selected research <ArrowDown size={15}/></a>
+      <External href={contact.cv}><FileText size={15}/> CV (PDF)</External>
+    </div>
     <ul className="topics"><li>Automotive HCI</li><li>Motion sickness</li><li>Human factors</li><li>Human–AI interaction</li></ul>
     <p className="extra">I also design maps. Try finding a <a href="./demos/library/index.html">library seat</a> 📚 or checking the schedule for a <a href="./demos/delivery/index.html">food truck</a> 🌮.</p>
     <News expanded={expanded} onExpand={setExpanded}/>
@@ -198,11 +210,34 @@ function Clip({id,alt}){
   </div>
 }
 
+function requestCount(requests){
+  return requests.reduce((sum,[,count])=>sum+count,0);
+}
+
+function RequestChart({requests}) {
+  const total=requestCount(requests);
+  const largest=Math.max(...requests.map(([,n])=>n));
+  return <div className="request-chart">
+    <strong>{total} voice requests</strong>
+    {requests.map(([task,count])=>
+      <div key={task}>
+        <span>{task}</span>
+        <span aria-hidden="true" style={{width:count/largest*100+"%"}}/>
+        <b>{count}</b>
+      </div>
+    )}
+  </div>
+}
+
 function Cover({item,figure=0}) {
   const [id,alt]=item.figures[figure];
+  if(item.requests)return <RequestChart requests={item.requests}/>;
+  if(item.id===foDrive.id)return <span className="poster-flow">
+    <img src={images[id]} alt="Poster detail showing the four steps in the recommendation process." loading="lazy"/>
+  </span>;
   const screens={library:["car","car2"],delivery:["map01","map07","map11"]};
   return screens[item.id]
-    ? screens[item.id].map(key=><img src={images[key]} key={key} alt="" loading="lazy"/>)
+    ? screens[item.id].map((key,i)=><img src={images[key]} key={key} alt={i===0?alt:""} loading="lazy"/>)
     : <img src={posters[id] ?? images[id]} alt={alt} loading="lazy"/>;
 }
 
@@ -227,16 +262,16 @@ function Byline({authors}){
 }
 
 function Work({item}){
-  const href=item.authors ? "/project/"+item.id+"/" : "#"+item.id;
+  const href=`/project/${item.id}/`;
   return <article className="entry">
     <Thumbnail item={item} href={href}/>
     <div>
       <div className="venue"><Venue item={item}/> <span>·</span> {item.date}</div>
       <h3><a href={href}>{item.title}</a></h3>
       {item.authors&&<Byline authors={item.authors}/>}
-      <p>{item.intro}</p>
+      <p>{item.highlight || item.intro}</p>
       <div className="resources"><a className="open-study" href={href}>{item.action || "View project"} <ArrowRight/></a>
-        {item.links.slice(0,item.authors ? 3 : 1).map(([label,url])=>
+        {item.links.slice(0,1).map(([label,url])=>
           <External href={url} key={url}>{label} <ArrowUpRight/></External>)}
         {item.example&&<a href={`/project/${item.id}/#example`}>{item.example} <ArrowRight/></a>}
       </div>
@@ -259,19 +294,27 @@ function CaseStudy({item,standalone=false}) {
   },[standalone,item]);
   const [key,alt,caption]=item.figures[idx];
   const src=images[key];
+  const resources=item.links.map(([label,url])=>
+    <External href={url} key={url}>{label}<ArrowUpRight/></External>);
   return <div className="case-main">
         {standalone ? <>
           <h1>{item.title}</h1>
           {item.korean&&<p className="original-title" lang="ko">{item.korean}</p>}
-          <dl className="study-meta">
-            <div><dt>{item.authors||item.id===foDrive.id?"Venue":"Affiliation"}</dt><dd><Venue item={item}/></dd></div>
-            <div><dt>{item.authors?"Format":item.role?"Role":"Focus"}</dt><dd>{item.role || item.focus}</dd></div>
-            <div><dt>Period</dt><dd>{item.period || item.date}</dd></div>
-          </dl>
-          <p>{item.intro}</p>
         </> : <h2 id="project-title">{item.title}</h2>}
         {item.authors&&<Byline authors={item.authors}/>}
+        {item.method&&<p className="study-event">
+          <Venue item={item}/>{item.format&&<> · {item.format} · {item.period}</>}
+        </p>}
+        <dl className="study-meta">
+          {item.method
+            ? <div><dt>Method</dt><dd>{item.method}</dd></div>
+            : <div><dt>{item.id===foDrive.id?"Venue":"Affiliation"}</dt><dd><Venue item={item}/></dd></div>}
+          <div><dt>{item.teamRole?"Team role":"My role"}</dt><dd>{item.teamRole || item.role}</dd></div>
+          <div><dt>{item.requests?"Requests":"Period"}</dt><dd>{item.requests?requestCount(item.requests):item.period || item.date}</dd></div>
+        </dl>
+        <p>{item.lead || item.intro}</p>
         <p className="question">{item.question}</p>
+        {resources.length>0&&<div className="resources">{resources}</div>}
         <figure>
           <div className={"plate "+item.id}>{src.endsWith(".mp4") ? <Clip key={src} id={key} alt={alt}/> : <img src={src} alt={alt}/>}</div>
           <figcaption aria-live="polite">
@@ -295,7 +338,7 @@ function CaseStudy({item,standalone=false}) {
               </figcaption>
             </figure>)}
         </section>}
-        {item.links.length>0&&<div className="resources">{item.links.map(([s,u])=><External href={u} key={u}>{s}<ArrowUpRight/></External>)}</div>}
+
   </div>
 }
 
@@ -335,25 +378,44 @@ function Experience(){
   </div>
 }
 
+const pickProject=id=>work.find(item=>item.id===id);
+const featuredResearch = ["esk", "carla", "ucd"].map(pickProject);
+const featuredProjects = ["library", "wrtn"].map(pickProject);
+
 const orderedProjects = [...work].sort((a,b)=>{
   const researchFirst = Number(b.type==="Research") - Number(a.type==="Research");
   return researchFirst || parseInt(b.date)-parseInt(a.date);
 });
 
 function ProjectCard({item}) {
+  const preview=useRef(null);
+  function playPreview(){
+    if(preview.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      preview.current.play().catch(()=>{});
+    }
+  }
+  function stopPreview(){
+    if(!preview.current)return;
+    preview.current.pause();
+    preview.current.currentTime=0;
+  }
   function rememberPosition(e){
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     history.replaceState({...history.state,projectScroll:window.scrollY},"");
   }
   return <article className="project-card">
-    <a href={"/project/"+item.id+"/"} onClick={rememberPosition} aria-label={item.shortTitle+": "+item.title}>
+    <a href={"/project/"+item.id+"/"} onClick={rememberPosition}
+      onMouseEnter={playPreview} onMouseLeave={stopPreview} onFocus={playPreview} onBlur={stopPreview}
+      aria-label={item.shortTitle+": "+item.title}>
       <header>
         <h3>{item.shortTitle}</h3>
         <span className="category"># {item.type}</span>
         <span className="year">{item.date}</span>
       </header>
       <div className={"preview "+item.id}>
-        <Cover item={item} figure={item.cover ?? 0}/>
+        {item.id==="carla"
+          ? <video ref={preview} muted playsInline preload="none" poster={posters.carla} src={images.carla} aria-label={item.figures[0][1]}/>
+          : <Cover item={item} figure={item.cover ?? 0}/>}
       </div>
       <p>{item.intro}</p>
     </a>
@@ -366,7 +428,7 @@ function Projects({preview=false}){
     history.replaceState({...history.state,projectFilter:value},"");
     setKind(value);
   }
-  const shown=preview ? orderedProjects.slice(0,2)
+  const shown=preview ? featuredProjects
     : orderedProjects.filter(x=>kind==="All"||kind===x.type);
   const Heading=preview?"h2":"h1";
   return <section id="projects" className="gallery">
@@ -467,7 +529,7 @@ function App(){
       </article> : gallery ? <Projects/> : <>
         <Intro/>
         <section id="research"><h2>Selected research</h2>
-          {work.filter(q=>q.type==="Research").map(o=><Work key={o.id} item={o}/>)}
+          {featuredResearch.map(o=><Work key={o.id} item={o}/>)}
           <Experience/>
         </section>
         <Projects preview/>

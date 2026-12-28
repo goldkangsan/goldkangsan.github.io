@@ -183,7 +183,7 @@ aside .identity{flex:0 0 auto}
 .name{font-size:28px;margin:0 0 12px 12px;display:block;color:#102949;line-height:1.18;letter-spacing:-.043em;font-weight:570;text-decoration:none;}
 .name:hover{text-decoration:none;color:var(--link)}
 .campus-portrait {position:relative;aspect-ratio:5/6;width:100%;overflow:hidden;background:var(--wash)}
-.campus-portrait img {width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+.campus-portrait img {width:100%;height:100%;object-fit:cover;filter:contrast(1.08)}
 @media (prefers-reduced-motion:no-preference) {
   .campus-portrait img {transition:transform .45s cubic-bezier(.2,.7,.24,1)}
   .campus-portrait[data-framing] img {
@@ -222,9 +222,6 @@ section+section{margin-top:46px}
 h1{font-size:30px;font-weight:570;line-height:1.20;letter-spacing:-.02em;text-wrap:pretty;margin:0;max-width:630px}
 h1 span {font-size:.9em;font-weight:600;letter-spacing:-.068em}
 h1 em{font-style:normal;color:var(--navy);font-weight:530}
-.car-mark {display:grid;place-items:center;text-decoration:none;flex:none;width:49px;height:50px;margin-top:1px}
-.car-mark:hover {text-decoration:none;transform:translateX(-3px) rotate(-5deg)}
-.car-mark span{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:35px;line-height:1}
 #about p{margin:0 0 25px;line-height:1.62;font-size:16px;letter-spacing:-.003em;color:var(--copy)}
 #about p a{color:var(--navy);font-weight:570}
 #about p:first-of-type {text-wrap:pretty}
@@ -352,8 +349,6 @@ b a {color:inherit;font-weight:inherit}
  .entry{grid-template-columns:32% minmax(0,1fr);gap:20px}
  .entry h3{font-size:18px}
  .entry p {font-size:14px}
- .car-mark{width:40px;height:38px}
- .car-mark span{font-size:29px}
 }
 @media(max-width:670px){
  .cv-venue{display:block}
@@ -368,8 +363,6 @@ b a {color:inherit;font-weight:inherit}
  .greeting{padding-right:0;margin-bottom:26px}
  h1{font-size:26px;line-height:1.2;letter-spacing:-.028em}
  h1 span{font-size:.87em}
- .car-mark{width:34px;height:36px}
- .car-mark span{font-size:28px}
  #about p{font-size:16px;line-height:1.59;margin-bottom:21px}
  #about p:nth-of-type(2){margin-bottom:14px}
  .topics{gap:6px;margin:0 0 24px}
@@ -430,18 +423,27 @@ footer small{margin:0;font-size:12px}
 .filter button {font-size:14px;min-height:34px;color:var(--muted);letter-spacing:0;font-weight:430;text-transform:none}
 .filter button[aria-pressed=true] {font-weight:640;color:var(--navy)}
 .project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px clamp(24px,2.5vw,38px)}
-.project-card a {display:block;text-decoration:none;color:inherit;transition:transform .21s ease}
+@supports (grid-template-rows:subgrid) {
+  .project-grid {row-gap:0}
+  .project-card,.project-card a {display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  .project-card {padding-bottom:38px}
+  .project-card header {align-self:end}
+  .project-card p {align-self:start}
+}
+.project-card a {text-decoration:none;color:inherit;transition:transform .21s ease}
 .project-card a:is(:hover,:focus-visible) {transform:translateY(-4px)}
 .project-card header {display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .project-card h3 {font-weight:610;font-size:17px;margin:0 auto 0 0;line-height:1.25;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
 .category {border:1px solid currentColor;border-radius:4px;color:var(--navy);font-size:11px;letter-spacing:.045em;text-transform:uppercase;padding:4px 9px;line-height:1.45;font-weight:530}
 .year {font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .project-card :is(.category,.year){white-space:nowrap}
-.preview {display:flex;align-items:center;justify-content:center;gap:3%;aspect-ratio:4/3;overflow:hidden;background:#f5f7fb}
+.preview {display:flex;align-items:center;justify-content:center;gap:3%;aspect-ratio:16/10;overflow:hidden;background:#f5f7fb}
 .preview img {width:84%;height:auto;max-height:86%;object-fit:contain;box-shadow:0 2px 9px #0b25410b}
 .preview.library img {width:41%;height:78%}
 .preview.delivery img {width:27%;height:86%}
-.preview.carla img {height:auto}
+.preview.carla video {width:100%;height:100%;object-fit:cover}
+.preview.wrtn img {width:100%;max-height:100%;box-shadow:none}
+
 .project-card p {font-size:14.5px;letter-spacing:-.01em;line-height:1.38;color:#53627a;margin-top:12px;text-wrap:pretty}
 .study .case-main {padding:0}
 .study h1 {margin:39px auto 28px;max-width:780px;text-align:center;font-size:clamp(23px,2vw,29px);line-height:1.24}
@@ -462,7 +464,7 @@ footer small{margin:0;font-size:12px}
  .year {font-size:13px}
 }
 @media(max-width:700px){
- .project-grid {grid-template-columns:minmax(0,1fr);row-gap:42px}
+ .project-grid {grid-template-columns:minmax(0,1fr)}
  .project-card h3{font-size:17px}
  .project-card p{font-size:14.5px}
  .category{font-size:11px;padding:4px 8px}
@@ -548,26 +550,78 @@ footer small{margin:0;font-size:12px}
   .coding-checks th,.coding-checks td {font-size:13px}
 }
 
-/* ESK talk · portrait figures and full-width use-case table */
-.entry:has(.thumb.esk)>div {align-self:center}
+/* Use the compact charts on cards and keep the source figures in the study. */
 .entry .byline {margin-bottom:8px}
 .byline strong {font-weight:600;color:var(--ink)}
 .study .case-main .original-title {margin:-12px 0 26px;text-align:center;word-break:keep-all;color:var(--muted)}
 .preview.mars img {height:100%;width:100%;max-height:100%;object-fit:contain;box-shadow:none}
 .plate.mars img {max-width:100%;aspect-ratio:1}
-.thumb.fodrive,.preview.fodrive {aspect-ratio:13/9;background:white}
-.preview.fodrive img,.study .plate.fodrive img {width:100%;height:auto;max-height:none}
 @media(max-width:640px){
   .study .case-main .original-title {text-align:left}
 }
-.thumb.esk,.preview.esk,.plate.esk {background:white}
-.thumb.esk {aspect-ratio:1200 / 1365;align-self:start;outline:none}
-.preview.esk {aspect-ratio:1200 / 1365}
-.preview.esk img {width:100%;max-height:100%;box-shadow:none}
 .plate.esk>img,.study .plate.esk>img {height:auto;max-width:540px}
 .project-materials.esk {display:block}
 .project-materials.esk img {max-width:100%;box-shadow:none}
 .event-details a+a {margin-left:14px}
-@media(max-width:610px){
-  .thumb.esk {width:min(100%,275px);margin:auto}
+
+/* A passenger gets a cue just before the car turns. */
+.car-mark {flex:none;display:block;width:clamp(60px,7vw,84px);color:var(--navy)}
+.car-mark svg {display:block;width:100%}
+.turn-car {transform:translate(17px,40px)}
+@media (prefers-reduced-motion:no-preference) {
+  .car-mark:is(:hover,:focus-visible) .turn-cue {animation:signal .38s ease-in-out 2}
+  .car-mark:is(:hover,:focus-visible) .turn-car {animation:corner 1.6s .38s ease-in-out}
+}
+@keyframes signal {50% {opacity:.12}}
+@keyframes corner {
+  0%,100% {transform:translate(17px,40px)}
+  32% {transform:translate(23px,21px) rotate(45deg)}
+  67% {transform:translate(48px,15px) rotate(90deg);opacity:1}
+  85% {transform:translate(75px,15px) rotate(90deg);opacity:0}
+  86% {transform:translate(17px,47px);opacity:0}
+}
+.quick-links {display:none}
+@media(max-width:900px){
+  .quick-links {display:flex;align-items:center;gap:22px;margin:18px 0}
+  .quick-links a {display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:560}
+}
+@media(max-width:609px) {
+  .greeting {margin-bottom:20px}
+  .mobile-portrait {float:right;width:clamp(76px,24vw,110px);margin:4px 0 10px 16px}
+  .car-mark {width:48px}
+  #about p:nth-of-type(2){clear:both}
+  .topics {margin-bottom:15px}
+  #about .extra {margin-bottom:24px}
+}
+
+.thumb.esk,.preview.esk {container-type:inline-size;background:#f2f6fb}
+.request-chart {
+  width:90%;color:var(--ink);font-size:clamp(9px,3.85cqw,16px);
+  font-variant-numeric:tabular-nums;line-height:1.4;text-align:left;
+}
+.request-chart strong {display:block;color:var(--navy);font-size:1.2em;margin-bottom:.38em}
+.request-chart>div {display:grid;grid-template-columns:46% 1fr 2ch;align-items:center;gap:3%;margin-top:.22em}
+.request-chart>div span:nth-child(2) {height:.64em;background:#93abc8;border-radius:0 2px 2px 0}
+.request-chart>div:nth-child(-n+2) span:nth-child(2) {background:var(--navy)}
+.request-chart b {text-align:right;color:var(--navy)}
+@container (max-width:250px) {
+  .request-chart {width:93%;line-height:1.16}
+  .request-chart>div {grid-template-columns:55% 1fr 2ch;margin-top:.14em}
+  .request-chart strong {margin-bottom:.22em}
+}
+/* The methods panel occupies the lower left of the poster. */
+.preview.fodrive {background:var(--wash)}
+.poster-flow {position:relative;width:93%;aspect-ratio:1.88;overflow:hidden}
+.poster-flow img {position:absolute;left:-1%;bottom:-4%;width:147%;max-width:none;max-height:none;box-shadow:none}
+.study .plate.fodrive img {width:100%;height:auto;max-height:none}
+.plate.esk {background:white}
+
+.study-event {text-align:center}
+.case-main .study-event {margin:8px 0 19px;font-size:14px;color:var(--muted)}
+.case-main .resources {margin:14px 0 20px}
+.case-main>h2+.study-meta {margin:20px 0 18px;padding-bottom:14px}
+@media(max-width:670px){
+  .study-event {text-align:left}
+  .study-meta div {min-width:0}
+  .study-meta dd {overflow-wrap:anywhere}
 }

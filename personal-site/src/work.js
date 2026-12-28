@@ -74,17 +74,28 @@ export const work = [
     authors: [b.first, conference.coauthor],
     venue: "ESK Fall Conference", venueUrl: conference.url,
     date: conference.date.slice(0,4), type: "Research",
-    role: "Oral presentation · Session "+conference.session,
+    role: "First author and presenter",
+    method: "Survey of 26 drivers",
+    format: "Oral presentation · Session "+conference.session,
     period: "Nov 20, 2026",
     intro: "Twenty-six drivers recalled 162 requests to in-car voice assistants. Navigation and place search accounted for 53 requests, followed by vehicle control with 45.",
-    question: "What do drivers ask their cars to do?",
+    highlight: "Nine of 26 drivers described 18 times they checked information or took an extra step. They still counted 10 of those requests as complete.",
+    lead: "One driver asked for public parking and got a list of nearby lots. The driver considered the search complete, even though they used a phone to check parking fees and lot sizes.",
+    question: "When does a driver consider a voice request complete?",
+    requests: [
+      ["Navigation & places", 53],
+      ["Vehicle control", 45],
+      ["Information", 25],
+      ["Music", 18],
+      ["Calls & services", 13],
+      ["Chat & learning", 8]
+    ],
     figures: [
       ["eskTaxonomy", "Six categories of voice requests. Navigation and place search accounted for 53, vehicle control 45, information 25, music 18, communication and services 13, and conversation and learning 8.", "We grouped 162 requests by purpose. The numbers count requests, and each request appears once."],
       ["eskExamples", "Examples for nine subtypes, including finding a toll-free route, finding a charger within range and switching on the seat heater.", "Examples paraphrased in English from drivers’ recollections. Of 53 navigation and place requests, 30 concerned routes and 23 concerned places."]
     ],
     body: [
       "In an online survey, we asked drivers to recall what they asked a built-in voice assistant to do, how they judged the outcome and what they did next.",
-      "One driver asked for public parking and got a list of nearby lots. The driver considered the search complete, even though they used a phone to check parking fees and lot sizes.",
       "Nine drivers described 18 cases in which they checked information or took an extra step themselves. Five of those drivers counted 10 of the 18 tasks as complete. They reported difficulties with all 10.",
       "A follow-up question could distinguish finding options from choosing one. Could the driver pick a parking lot using just the information the car provided?"
     ],
@@ -101,8 +112,8 @@ export const work = [
   {
     id: "ucd",
     shortTitle: "Can Users Explain What Their Agent Built?",
-    focus: "Human–AI interaction",
     role: "Pilot testing, session analysis and writing",
+    method: "Five coding sessions with subagents enabled or blocked",
     title: "Can Users Explain What Their Agent Built? Code Understanding and User Agency Across Subagent Delegation Settings",
     venue: "Seoul National University · User-Centered Design (UCD)", date: "2026", type: "Research",
     intro: "Our team set up VS Code in the browser so participants could build a shuttle service with Claude Code. I piloted the task with delegation to subagents both enabled and blocked.",
@@ -123,7 +134,8 @@ export const work = [
   {
     id: "carla",
     shortTitle: "CARLA",
-    focus: "Driving scenarios and response metrics",
+    role: "Scenario scripting and response measurement",
+    method: "Driving simulator pilot study",
     title: "Measuring driver response to sudden stops in CARLA",
     venue: "KAIST · " + labName, venueUrl: labs.ic, date: "2025–26", type: "Research",
     intro: "I built four driving scenarios for a pilot study. We compared how each driver reacted to the same traffic events when sober and after drinking alcohol.",
@@ -140,9 +152,9 @@ export const work = [
   {
     id: "mars",
     shortTitle: "Mars in VR",
+    role: "Research intern · VR locomotion",
     title: "Moving through a Mars base in virtual reality",
     venue: "Cal State LA", date: "2025", period: "Spring 2025", type: "Research",
-    focus: "Virtual locomotion and motion sickness",
     intro: "At Cal State LA, I studied how movement in a VR headset relates to motion sickness. In my Mars simulation, the player travels from a rover to a base, picks up objects and returns to the rocky terrain.",
     question: "How does the view change as a player moves across the terrain?",
     figures: [
@@ -161,7 +173,7 @@ export const work = [
   {
     id: "library",
     shortTitle: b.library,
-    focus: "Usability testing and Figma redesign",
+    role: "User research and seat map redesign",
     title: "Finding a seat in a university library",
     venue: "Korea University · Human factors", date: "2024", type: "Research",
     intro: "I redesigned the seat map and reservation flow in Figma. In a paired study, 30 students completed all three tasks faster with the redesign.",
@@ -178,7 +190,7 @@ export const work = [
   {
     id:"care",
     shortTitle: b.care,
-    focus: "Referral workflow and prototype",
+    teamRole: "Referral prototype and study design",
    title:b.care + ": following a referral through the first visit",
     venue:"Seoul National University · Healthcare services",date:"2026",type:"Research",
     intro:"Our team built a prototype that lets patients and two clinics track a referral from the initial request to the first appointment.",
@@ -191,7 +203,7 @@ export const work = [
   {
     id:"delivery",
     shortTitle: b.delivery,
-    focus: "Map interaction and Figma prototype",
+   role: "Interactive map design in Figma",
    title:"A neighborhood map for restaurants and food trucks",
     venue:b.club+" · "+b.delivery,date:"2024",type:"Design",
     intro:"I designed an interactive Figma map that lets residents switch food categories and check when a food truck will return.",
@@ -204,7 +216,7 @@ export const work = [
   {
     id:"wrtn",
     shortTitle: "Wrtn",
-    focus: "Interviews and journey mapping",
+   role: "Student interviews and journey mapping in Figma",
    title:"How students use generative AI to write reports",
     venue:"Wrtn · Campus Leader",date:"2024",type:"Design",
     intro:"I interviewed three students and helped turn the interviews and a 58-person survey into a 14-step journey map.",
@@ -217,7 +229,7 @@ export const work = [
   {
     id:"field",
     shortTitle: "Crude Oil Inventory",
-    focus: "Inventory modeling and simulation",
+   role: "Inventory modeling and simulation",
    title:"When to reorder crude oil under supply delays",
     venue:"FIELD CAMP · Team Excellence Award",date:"2023",type:"Analysis",
     intro:"I modeled oil inventories under uncertain delivery times. In the higher-variability scenario, ordering one period earlier reduced the risk of a shortage from 42.7% to 18.0%.",
@@ -230,7 +242,7 @@ export const work = [
   {
     id:"bus",
     shortTitle: "Last Bus",
-    focus: "Route optimization",
+   role: "Team presentation",
    title:"Catching the last bus with a short taxi ride",
     venue:"Undergraduate Project Competition",date:"2024",type:"Analysis",
     intro:"Our route model found a five-minute saving at the same fare. Riding two stops farther added three minutes on the bus and saved eight minutes of walking.",
@@ -326,7 +338,7 @@ export const work = [
   {
     id:"goodreads",
     shortTitle: "Goodreads",
-    focus: "Web scraping and data validation",
+   role: "Web scraping and data validation in R",
    title:"Missing book descriptions on Goodreads",
     venue:"Korea University · Data analysis in R",date:"2020",type:"Computing",
     intro:"I checked 1,413 records from my R scraper. Descriptions were missing in 533 rows (37.7%), while the other five fields were complete.",
@@ -339,7 +351,7 @@ export const work = [
   {
     id:"happiness",
     shortTitle: "World Happiness Report",
-    focus: "Data analysis and visualization",
+   role: "Regional comparisons and visualization",
    title:"Regional trends in the World Happiness Report",
     venue:"Korea University · Data analysis in R",date:"2020",type:"Analysis",
     intro:"I compared regional happiness scores across six annual reports, matching countries across adjacent years to measure change.",
