@@ -3,7 +3,7 @@ import CodingWorkspace from "./CodingWorkspace";
 import {createRoot} from "react-dom/client";
 import {ArrowUpRight, ArrowRight, ArrowUp, ArrowDown, Mail, Github, Linkedin,
   Volume2, Eye, MessagesSquare, FileText, X, ChevronRight, ChevronLeft, Pause, Play, Maximize2, Menu} from "lucide-react";
-import {brand, contact, images, posters, labs, labName} from "./links.json";
+import {brand, contact, images, posters, labs} from "./links.json";
 import {work, sopoong, foDrive} from "./work";
 import honors from "./honors.json";
 import "@fontsource-variable/inter-tight";
@@ -23,23 +23,6 @@ const idsqDates = "Jan 2024 – Jul 2024";
 const exchangeDates = "Aug 2024 – May 2025";
 const motionProject = "UI/UX Development for Motion Sickness Reduction";
 const industryPartners = "Hyundai Mobis and Hyundai Motor Company";
-const experience = [
-  ["Seoul National University", motionProject,
-    <><External href={labs.let}>{brand.lab} Lab</External> · Joint project with {industryPartners}<br/><span lang="ko">멀미 저감 UI/UX 개발</span></>,
-    "I help prepare the research proposal and design studies on how to reduce motion sickness while passengers use a screen. I compare visual and auditory cues, consider when passengers should receive them and help choose how to measure discomfort.", "snu-motion"],
-  [sopoong.company, sopoong.program, <b>{sopoong.role} · {sopoong.dates}</b>,
-    "I built a taxonomy of robotics and physical AI technologies to identify startups to invite. I helped review applications and pitches from a pool of 69 teams, then supported the kickoff for the 10 finalists.", "sopoong", sopoong.id],
-  ["KAIST", "ICLab · Undergraduate research intern",
-    <><External href={labs.ic}>{labName}</External> · Prof. Uichin Lee</>,
-    "I built four driving scenarios in CARLA for a pilot study comparing how drivers responded to the same traffic events when sober and after drinking alcohol. I defined how to measure lane deviation and how long it took drivers to brake when a motorcycle stopped at a crosswalk.", "iclab", "carla"],
-  ["Korea University", "IDSQ Lab · Undergraduate research intern",
-    <><External href={labs.idsq}>Interaction Design and Development Lab</External> · Prof. Sangwon Lee</>,
-    "I used a driving simulator and symptom questionnaires to study how driving skill, speed and vehicle height relate to motion sickness. For a Samsung Electronics project, I helped run smart TV usability tests and interviews and prepared eye-tracking data for analysis.", "idsq"],
-  ["Cal State LA", "Undergraduate research intern · VR motion sickness",
-    <><External href={labs.experience}>Experience Lab</External> · Prof. David Krum</>,
-    <>I studied how virtual movement relates to motion sickness in a <a href="/project/mars/">VR simulation of Mars exploration</a>.<br/>
-      In the <External href={labs.journalClub}>HCI Journal Club</External>, I met with faculty and students every other week to discuss papers, including CHI Best Papers. We looked at how researchers designed experiments and measured motion sickness in VR.</>, "cal-state-la"]
-];
 const socials = [["Email", Mail, contact.email],["GitHub", Github,contact.github],["LinkedIn", Linkedin,contact.linkedin],["CV", FileText,contact.cv]];
 
 function External({href, children, ...rest}) {
@@ -358,26 +341,6 @@ function Detail({item,close}) {
   </dialog>
 }
 
-function Experience(){
-  return <div className="experience"><h3>Lab &amp; industry work</h3>
-    {experience.map(([organization,topic,affiliation,detail,anchor,projectId])=>{
-      const isSopoong = anchor==="sopoong";
-      return <details key={organization} id={anchor} open={Boolean(anchor)}>
-        <summary>
-          <span>{isSopoong?<External href={sopoong.url}>{organization}</External>:organization}
-            {anchor==="iclab"&&<><br/>{iclabDates}</>}
-            {anchor==="idsq"&&<><br/>{idsqDates}</>}
-            {anchor==="cal-state-la"&&<><br/>{exchangeDates}</>}
-          </span>
-          <b>{topic}</b><ChevronRight size={16}/></summary>
-        <p>{affiliation}{anchor?<br/>:" · "}{detail}
-          {projectId&&<>{" "}<a href={`/project/${projectId}/`}>View project <ArrowUpRight size={14}/></a></>}
-        </p>
-      </details>
-    })}
-  </div>
-}
-
 const pickProject=id=>work.find(item=>item.id===id);
 const featuredResearch = ["esk", "carla", "ucd"].map(pickProject);
 const featuredProjects = ["library", "wrtn"].map(pickProject);
@@ -461,25 +424,26 @@ function CV(){
       <External className="cv-resource" href="/work/fodrive.pdf"><FileText size={13}/> Poster (PDF)</External>
     </div>
     <dl>
-      <div><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External><br/>
-        <a href="#snu-motion">{motionProject}</a> · {industryPartners}
+      <div id="snu-motion"><dt>Sep 2026 – present</dt><dd><b>Seoul National University</b><br/>M.S. student in Industrial Engineering · <External href={labs.let}>{brand.lab} Lab</External><br/>
+        {motionProject} · {industryPartners}
       </dd></div>
-      <div><dt>{sopoong.dates}</dt><dd><b><External href={sopoong.url}>{sopoong.company}</External></b><br/>
+      <div id="sopoong"><dt>{sopoong.dates}</dt><dd><b><External href={sopoong.url}>{sopoong.company}</External></b><br/>
         {sopoong.role} · {sopoong.team}<br/>
+        <a href={`/project/${sopoong.id}/`}>{sopoong.program}</a><br/>
         I consolidated 1,300+ company records and automated industry classification with the Gemini API.
       </dd></div>
-      <div><dt>{iclabDates}</dt><dd><b>KAIST · <External href={labs.ic}>ICLab</External></b><br/>
+      <div id="iclab"><dt>{iclabDates}</dt><dd><b>KAIST · <External href={labs.ic}>ICLab</External></b><br/>
         Undergraduate research intern · Prof. Uichin Lee<br/>
         I built <a href="/project/carla/">four CARLA driving scenarios</a> to study how alcohol affects driving. I defined measures of lane deviation and braking response time.<br/>
         I prototyped a tablet interface that asks drivers questions at specific points on a route. The experimenter chooses a follow-up based on each answer.
       </dd></div>
-      <div><dt>{exchangeDates}</dt><dd><b>Cal State LA</b><br/>
+      <div id="cal-state-la"><dt>{exchangeDates}</dt><dd><b>Cal State LA</b><br/>
         Exchange student · Industrial Technology<br/>
         Undergraduate research intern · <External href={labs.experience}>Experience Lab</External> · Prof. David Krum<br/>
         Studied motion sickness during a <a href="/project/mars/">VR simulation of Mars exploration</a>.<br/>
         Discussed CHI Best Papers with faculty and students in the <External href={labs.journalClub}>HCI Journal Club</External>.
       </dd></div>
-      <div><dt>{idsqDates}</dt><dd><b>Korea University · <External href={labs.idsq}>IDSQ Lab</External></b><br/>
+      <div id="idsq"><dt>{idsqDates}</dt><dd><b>Korea University · <External href={labs.idsq}>IDSQ Lab</External></b><br/>
         Undergraduate research intern · Prof. Sangwon Lee<br/>
         Studied motion sickness in a driving simulator and supported Samsung Electronics’ smart TV usability study.
       </dd></div>
@@ -530,7 +494,6 @@ function App(){
         <Intro/>
         <section id="research"><h2>Selected research</h2>
           {featuredResearch.map(o=><Work key={o.id} item={o}/>)}
-          <Experience/>
         </section>
         <Projects preview/>
         <CV/>
