@@ -33,7 +33,7 @@ const experience = [
     <><External href={labs.ic}>{labName}</External> · Prof. Uichin Lee</>,
     "I built four driving scenarios in CARLA for a pilot study comparing how drivers responded to the same traffic events when sober and after drinking alcohol. I defined how to measure lane deviation and how long it took drivers to brake when a motorcycle stopped at a crosswalk.", "iclab", "carla"],
   ["Korea University", "IDSQ Lab · Undergraduate research intern",
-    <External href={labs.idsq}>Interaction Design and Development Lab</External>,
+    <><External href={labs.idsq}>Interaction Design and Development Lab</External> · Prof. Sangwon Lee</>,
     "I used a driving simulator and symptom questionnaires to study how driving skill, speed and vehicle height relate to motion sickness. For a Samsung Electronics project, I helped run smart TV usability tests and interviews and prepared eye-tracking data for analysis.", "idsq"],
   ["Cal State LA", "Undergraduate research intern · VR motion sickness",
     <><External href={labs.experience}>Experience Lab</External> · Prof. David Krum</>,
