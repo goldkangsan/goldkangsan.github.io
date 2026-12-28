@@ -11,7 +11,8 @@
     "https://github.com/goldkangsan/goldkangsan/tree/main/projects/field-camp",
     "https://github.com/joo-none/shorts_rocket",
     "https://github.com/kangminhyeok02/FNSPID/commit/fbdaade27838a1910fdaf10e3de454d856697e14",
-    "https://github.com/KU-BIG/KUBIG_2026_SPRING/tree/main/KUBIG%20CONTEST/%EB%B0%A9%EA%B5%AC%EC%84%9D%EB%94%A5%EB%9F%AC%EB%8B%9D"
+    "https://github.com/KU-BIG/KUBIG_2026_SPRING/tree/main/KUBIG%20CONTEST/%EB%B0%A9%EA%B5%AC%EC%84%9D%EB%94%A5%EB%9F%AC%EB%8B%9D",
+    "https://github.com/KU-BIG/KUBIG_2025_FALL/tree/main/KUBIG%20CONTEST/ML%20team"
   ],
   "sopoongUrl": "https://soconnect.co.kr/",
   "contact": {
@@ -56,6 +57,10 @@
     "rocketStory": "./work/shorts-rocket/storyboard.png",
     "rocketEdit": "./work/shorts-rocket/editing.png",
     "rocketUpload": "./work/shorts-rocket/upload.png",
+    "powerUsage": "./work/power-forecasting/usage.png",
+    "powerValidation": "./work/power-forecasting/validation.png",
+    "powerResults": "./work/power-forecasting/public-scores.png",
+    "powerEnsemble": "./work/power-forecasting/ensemble.png",
     "stockCnn": "./work/stock-forecasting/cnn-results.png",
     "stockNews": "./work/stock-forecasting/sentiment.png",
     "stockSetup": "./work/stock-forecasting/setup.png",

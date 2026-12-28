@@ -282,6 +282,27 @@ export const work = [
     links:[["Contest slides (PDF excerpt)", "./work/stock-forecasting/stock-forecasting.pdf"],["My code",repos[10]],["Team repository",repos[11]]]
   },
   {
+    id:"power-forecasting",
+    shortTitle:"Electricity Demand",
+    title:"Forecasting hourly electricity demand for 100 buildings",
+    venue:b.kubig+" Contest · ML Team 1", date:"2025", period:"Aug 2025", type:"Computing",
+    role:"Time-series analysis and validation design",
+    intro:"We forecast a week of hourly electricity use for 100 buildings. When we shortened the validation window from 510 hours to 168, the public error score fell from 20.17 to 11.58.",
+    question:"What changes when the validation window matches the week we need to predict?",
+    body:[
+      "DACON gave us 85 days of hourly readings for 100 buildings across ten categories. We used weather data and building characteristics to forecast electricity use for August 25–31, 2024.",
+      "I analyzed how demand varied by building and time of day and helped set up chronological validation. Each building had 2,040 hours of history. With three splits, the default settings left only 510 hours for training in the first split. Holding out one week at a time left 1,536 hours for training in that split.",
+      "We combined XGBoost forecasts for individual buildings with forecasts for their building types. Public SMAPE fell to 10.56, then to 7.60 after tuning. A separate team model combined XGBoost, ARIMA and a weekly baseline and scored 6.90."
+    ],
+    figures:[
+      ["powerUsage","Electricity use by hour and building, with average daily temperatures below.","Demand rose in the morning and stayed high through the afternoon. The bars show how much average consumption varied across buildings."],
+      ["powerValidation","Two expanding-window validation schedules with 510 and 168 hours held out per split.","Matching each validation window to the forecast week left 1,536 training hours in the first split instead of 510."],
+      ["powerResults","Public SMAPE for four experiments, from 20.17 with the default split to 7.60 after tuning","The team’s public score fell from 20.17 to 11.58 after the window change. Lower SMAPE means less percentage error."],
+      ["powerEnsemble","XGBoost, ARIMA and seasonal baseline forecasts combined and corrected by hour of day.","The second approach left a 24-hour gap between training and validation. The team reported a public SMAPE of 6.90."]
+    ],
+    links:[["Team slides (PDF, 37 pages)", "./work/power-forecasting/power-forecasting.pdf"],["Team repository",repos[12]],["DACON competition","https://dacon.io/competitions/official/236531/overview/description"]]
+  },
+  {
     id:"shorts-rocket",
     shortTitle:"Shorts Rocket",
     title:"Shorts Rocket: Turning Financial News into YouTube Shorts",
